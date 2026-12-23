@@ -1,0 +1,3 @@
+{{- /* The live domains' slugs, from the one definition (domains/list.html). */ -}}
+{{- $out := slice -}}{{- range where (partial "domains/list.html" .) "archived" false }}{{ $out = $out | append .slug }}{{ end -}}
+{{- return $out -}}

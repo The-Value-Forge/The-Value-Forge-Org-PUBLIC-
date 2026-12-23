@@ -1,0 +1,114 @@
+{{ define "main" }}
+{{- /* The archive (rebuilt 21 Nov 2026, from the index-first and many-ways-in
+       page shapes in Hallmark's catalogue, MIT; ideas only). A record is read by
+       finding things, so the page is a set of ways in, typographic, no card
+       walls: the current edition; the latest pieces; the three fields covered,
+       with the two archived ones kept and labelled; and the whole record month
+       by month, each month opening in place to list everything in it (the
+       editor, 21 Nov: a page of signposts read as an empty archive). The twenty
+       pattern cards it used to carry repeated the register; one line now points
+       there instead. Every number is counted from the site at build time. */ -}}
+{{- $sig := (where site.RegularPages "Section" "signal").ByDate.Reverse -}}
+{{- $syn := (where site.RegularPages "Section" "synthesis").ByDate.Reverse -}}
+{{- $mon := (where site.RegularPages "Section" "monthly").ByDate.Reverse -}}
+{{- $all := (where site.RegularPages "Section" "in" (slice "signal" "synthesis" "monthly")).ByDate.Reverse -}}
+{{- $first := index $all.ByDate 0 -}}
+<div class="container exhibition" data-pagefind-ignore>
+
+  <header class="exhibition__masthead">
+    {{ partial "breadcrumb.html" . }}
+    <div class="article-masthead page-masthead">
+      <p class="article-masthead__eyebrow">{{ .Params.eyebrow | default "The Value Forge" }}</p>
+      <h1 class="article-masthead__title">{{ .Title }}</h1>
+      <p class="article-masthead__standfirst exhibition__lede">Everything this publication has published since {{ $first.Date.Format "January 2006" }}, dated and kept: {{ len $sig }} Signals, {{ len $syn }} weekly syntheses and {{ len $mon }} monthly reviews.</p>
+    </div>
+    <nav class="exhibition__util" aria-label="Ways into the archive">
+      <a href="/archive/browse/">The full catalogue</a>
+      <a href="/archive/browse/#archive-search">Search</a>
+      <a href="/synthesis/">Every weekly synthesis</a>
+      <a href="/signal/">Every Signal</a>
+      <a href="/patterns/timeline/">Week by week</a>
+      <a href="/feed/">One at a time</a>
+    </nav>
+  </header>
+
+  {{- with index $mon 0 }}
+  <section class="exhibition__now" aria-labelledby="now-label">
+    <h2 class="arc-head" id="now-label">The latest monthly review <span>{{ .Date.Format "January 2006" }}</span></h2>
+    <a class="now-card" href="{{ .RelPermalink }}">
+      <span class="now-card__title">{{ .Title }}</span>
+      {{ with .Params.description }}<span class="now-card__desc">{{ . }}</span>{{ end }}
+    </a>
+  </section>
+  {{- end }}
+
+  <section class="arc-sec" aria-labelledby="lat-label">
+    <h2 class="arc-head" id="lat-label">Latest</h2>
+    <ul class="latest__list" role="list">
+      {{- range first 6 (where $all "Section" "in" (slice "signal" "synthesis")) }}
+      <li class="latest__row">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+        <span class="latest__domain">{{ with partial "as-slice.html" .Params.domain }}{{ delimit . " · " | upper }}{{ end }}</span>
+        <span class="latest__type">{{ if eq .Section "synthesis" }}Weekly synthesis{{ else }}Signal{{ end }}</span>
+        <a class="latest__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="arc-sec" aria-labelledby="fld-label">
+    <h2 class="arc-head" id="fld-label">By field</h2>
+    {{- range partial "domains/live-slugs.html" . }}{{ $k := . }}
+    {{- with site.GetPage (printf "/domain/%s" .) }}
+    {{- $n := 0 }}{{ $last := "" }}{{ range $sig }}{{ if in (partial "as-slice.html" .Params.domain) $k }}{{ $n = add $n 1 }}{{ if not $last }}{{ $last = .Date }}{{ end }}{{ end }}{{ end }}
+    <a class="collection-row" href="{{ .RelPermalink }}">
+      <span class="collection-row__no">{{ .Params.domain_code }}</span>
+      <span class="collection-row__body">
+        <span class="collection-row__name">{{ .Title }}</span>
+        {{ with .Description }}<span class="collection-row__caption">{{ . }}</span>{{ end }}
+      </span>
+      <span class="collection-row__n">{{ $n }} Signals{{ with $last }}<br>latest {{ .Format "2 Jan" }}{{ end }}</span>
+    </a>
+    {{- end }}{{ end }}
+    <p class="arc-archived">No longer covered, records kept: {{ range $i, $k := partial "domains/archived-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" $k) }}{{ if $i }} and {{ end }}<a href="{{ .RelPermalink }}">{{ .Title }} ({{ .Params.domain_code }})</a>{{ end }}{{ end }}.</p>
+  </section>
+
+  <section class="arc-sec" aria-labelledby="mon-label">
+    <h2 class="arc-head" id="mon-label">Month by month</h2>
+    <p class="arc-lede">The whole record, newest first. Open a month to see everything published in it. The bar is the number of Signals that month.</p>
+    {{- $months := $all.GroupByDate "2006-01" -}}
+    {{- $max := 1 }}{{ range $months }}{{ $c := len (where .Pages "Section" "signal") }}{{ if gt $c $max }}{{ $max = $c }}{{ end }}{{ end }}
+    <div class="arc-months" role="list">
+      <div class="arc-mrow arc-mrow--head" aria-hidden="true"><span>Month</span><span>Signals</span><span>Weekly</span><span>Monthly review</span></div>
+      {{- range $i, $mo := $months }}
+      {{- $ms := where $mo.Pages "Section" "signal" }}{{ $mw := where $mo.Pages "Section" "synthesis" }}{{ $mm := where $mo.Pages "Section" "monthly" }}
+      {{- $d := (index $mo.Pages 0).Date }}
+      <details class="arc-month" id="m-{{ $mo.Key }}" role="listitem"{{ if eq $i 0 }} open{{ end }}>
+        <summary class="arc-mrow">
+          <span class="arc-mname">{{ $d.Format "January 2006" }}</span>
+          <span class="arc-sigwrap"><span class="arc-bar" style="--w: {{ div (mul (len $ms) 100) $max }}%" aria-hidden="true"></span><span>{{ len $ms }}<span class="sr-only"> Signals</span></span></span>
+          <span class="arc-n">{{ len $mw }}<span class="sr-only"> weekly syntheses</span></span>
+          <span class="arc-ed">{{ range $j, $e := $mm }}{{ if $j }}<br>{{ end }}{{ $e.Title }}{{ else }}<span class="arc-none">None</span>{{ end }}</span>
+        </summary>
+        <ul class="latest__list arc-items" role="list">
+          {{- range $mo.Pages }}
+          <li class="latest__row">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+            <span class="latest__domain">{{ with partial "as-slice.html" .Params.domain }}{{ delimit . " · " | upper }}{{ end }}</span>
+            <span class="latest__type">{{ if eq .Section "synthesis" }}Weekly synthesis{{ else if eq .Section "monthly" }}Monthly review{{ else }}Signal{{ end }}</span>
+            <a class="latest__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+          {{- end }}
+        </ul>
+        <p class="arc-more"><a href="/archive/browse/#m-{{ $mo.Key }}">This month in the catalogue, with filters</a></p>
+      </details>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with partial "patterns/graded.html" (site.Data.patterns.patterns | default slice) }}
+  <p class="arc-patterns">Across fields: <a href="/patterns/">{{ len . }} patterns in the register</a>, each with its history.</p>
+  {{- end }}
+
+</div>
+{{ end }}

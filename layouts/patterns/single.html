@@ -1,0 +1,162 @@
+{{ define "main" }}
+{{- /* Pattern permalink page — the pattern as citable object. Rendered from the
+       page params injected by content/patterns/_content.gotmpl. Rebuilt 18 Oct
+       2026 (T-83): where the pattern stands in the lifecycle, its month-by-month
+       path, and a record that names each change (entered, reconfirmed,
+       promoted, narrowed) rather than repeating the status line. */ -}}
+{{- $p := partial "patterns/graded-one.html" .Params.pattern -}}
+{{- $states := site.Data.pattern_lifecycle.states -}}
+{{- $months := partial "patterns/months.html" . -}}
+{{- $cur := lower ($p.status | default "provisional") -}}
+{{- $sk := dict -}}{{- range $states }}{{ $sk = merge $sk (dict .key .) }}{{ end -}}
+{{- $curDef := index $sk $cur -}}
+{{- $since := $p.first_appeared -}}
+{{- if not $since }}{{ with $p.history }}{{ with index . 0 }}{{ $since = .date }}{{ end }}{{ end }}{{ end -}}
+{{- $vat := false -}}
+{{- with site.Data.vat_patterns }}{{ with .ids }}{{ if in . $p.id }}{{ $vat = true }}{{ end }}{{ end }}{{ end -}}
+{{- $doms := partial "domains/list.html" . -}}
+<div class="container">
+  <article class="content-body single--pattern reading-list" data-pagefind-body>
+    {{ with .Parent }}<a class="back-link" href="{{ .RelPermalink }}"><svg class="back-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>The register</a>{{ end }}
+    <header class="content-header article-masthead">
+      {{ partial "breadcrumb.html" . }}
+      <p class="article-masthead__eyebrow">Pattern · {{ $p.id }}{{ with $since }} · On the register since {{ (time (printf "%s-01" .)).Format "January 2006" }}{{ end }}</p>
+      <h1 class="article-masthead__title">{{ $p.title }}</h1>
+      {{- if and $p.grade_current $p.grade }}
+      <p class="article-masthead__standfirst">{{ $p.grade.claim }}</p>
+      {{ with $p.confirmation_level }}<p class="pstand-register">Register's basis, before re-grading: {{ . }}</p>{{ end }}
+      {{- else }}
+      {{ with $p.confirmation_level }}<p class="article-masthead__standfirst">{{ . }}</p>{{ end }}
+      {{- end }}
+    </header>
+
+    <section class="pstand" aria-label="Where this pattern stands">
+      <div class="pstand-now">
+        <p class="pstand-label">Status now</p>
+        <p class="pstand-status">{{ partial "patterns/status.html" $cur }}{{ if $vat }} <span class="ledger-vat" title="Designated VAT-consequential">VAT</span>{{ end }}</p>
+        {{ with $curDef }}<p class="pstand-def">{{ .long }}</p>{{ end }}
+        {{- with $p.history }}{{ $first := index . 0 }}{{ if eq (lower $first.status) "established" }}
+        {{- /* The seven June 2026 patterns were registered as established before the
+               promotion tests existed (translator v3.7, 17 July 2026). Say so where the
+               status is stated, or the definition beside it claims a test never run. */}}
+        <p class="pstand-founding">Entered the register as established in {{ (time (printf "%s-01" $first.date)).Format "January 2006" }}, before the promotion tests existed. They were not applied on entry.</p>
+        {{- end }}{{ end }}
+        <a class="pstand-how" href="/patterns/grading/">How we grade →</a>
+      </div>
+      <div class="pstand-path">
+        <p class="pstand-label">Path through the register</p>
+        {{ partial "patterns/trajectory.html" (dict "p" $p "months" $months) }}
+        <p class="ptraj-months" aria-hidden="true">{{ range $months }}<span>{{ (time (printf "%s-01" .)).Format "Jan" }}</span>{{ end }}</p>
+      </div>
+      <div class="pstand-span">
+        <p class="pstand-label">Holds across</p>
+        <ul role="list">
+          {{- range $d := $doms }}{{ $code := $d.code }}
+          {{- /* An archived domain is listed only where the pattern spans it, and says so. */ -}}
+          {{- if or (not $d.archived) (in $p.domains $code) }}
+          <li class="{{ if in $p.domains $code }}on{{ end }}{{ if $d.archived }} archived{{ end }}"><i aria-hidden="true"></i><a href="{{ $d.page.RelPermalink }}">{{ $code }} {{ $d.name }}</a>{{ if $d.archived }} <span class="pstand-archived">archived</span>{{ end }}{{ if not (in $p.domains $code) }}<span class="sr-only"> (not spanned)</span>{{ end }}</li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+    </section>
+
+
+    {{- with $p.grade }}{{ $g := . }}
+    <section class="pgrade" aria-labelledby="grade-title">
+      <header class="pgrade-head">
+        <h2 id="grade-title" class="pgrade-title">How it grades</h2>
+        <p class="pgrade-meta">Graded {{ (time site.Data.pattern_grades.graded).Format "January 2006" }} · {{ partial "patterns/confidence-claims.html" $g }} · {{ if eq $g.passes "agreed" }}two independent passes agreed{{ else }}two independent passes{{ end }}</p>
+      </header>
+      {{- with $g.revision }}
+      <p class="pgrade-change pgrade-revised">{{ with $g.revised }}<b>Revised {{ (time .).Format "2 January 2006" }}.</b> {{ end }}{{ . }}</p>
+      {{- end }}
+      {{- if $p.grade_current }}{{ if ne $p.register_status $g.status }}
+      <p class="pgrade-change">The register recorded this pattern as <b>{{ $p.register_status }}</b>. Graded against the <a href="/patterns/grading/">written rules</a>, it is <b>{{ $g.status }}</b>. The register moves at its next monthly review.</p>
+      {{- end }}{{ else }}
+      <p class="pgrade-change">This grade was made against the record up to {{ (time (printf "%s-01" $g.graded_through)).Format "January 2006" }}. The register has moved since, so the status shown is the register's own until the next grade.</p>
+      {{- end }}
+      <dl class="pgrade-list">
+        <div><dt>The claim the evidence supports</dt><dd>{{ $g.claim }}
+          {{- with $g.claims }}
+          <ul role="list" class="pgrade-claims">
+            {{- range . }}
+            <li><span class="pgrade-claim">{{ .text }}</span> {{ partial "patterns/confidence.html" .confidence }}{{ with .note }}<span class="pgrade-claim-note">{{ . }}</span>{{ end }}</li>
+            {{- end }}
+          </ul>
+          {{- end }}</dd></div>
+        <div><dt>Starting point</dt><dd><ul role="list" class="pgrade-start">
+          {{- range $g.starting }}<li><a href="/domain/{{ lower .d }}/">{{ .d }}</a> <span class="pgrade-v pgrade-v--{{ .v }}">{{ .v }}</span> {{ .note }}</li>{{ end }}
+        </ul></dd></div>
+        <div><dt>The evidence</dt><dd>
+          <span class="pgrade-n"><b>{{ $g.evidence.fitting }}</b> test or bear on it</span>
+          <span class="pgrade-n"><b>{{ $g.evidence.not_testing }}</b> cited but do not test it</span>
+          <span class="pgrade-n"><b>{{ $g.evidence.unverified }}</b> not yet read at source</span>
+          <span class="pgrade-n"><b>{{ $g.evidence.recognition }}</b> endorsements, not counted</span>
+          <span class="pgrade-span">Domains earned: {{ with $g.evidence.span_earned }}{{ delimit . ", " }}{{ else }}none{{ end }} of the {{ len $p.domains }} it spans</span>
+        </dd></div>
+        <div><dt>What would prove it wrong</dt><dd>{{ $g.disproof }}</dd></div>
+        <div><dt>What the re-grade found</dt><dd>{{ $g.finding }}{{ if ne $g.passes "agreed" }} <span class="pgrade-passes">On the grade: {{ $g.passes }}.</span>{{ end }}</dd></div>
+      </dl>
+      <p class="pgrade-scope">A grade measures how certain the evidence we have assessed makes the claim as worded: its own sources and the settled evidence for its domains. Low means unproven, not implausible. <a href="/patterns/grading/#what-a-confidence-grade-does-and-does-not-mean">What a grade means →</a></p>
+      <a class="pstand-how" href="/patterns/grading/">How we grade →</a>
+    </section>
+    {{- end }}
+
+    {{- with index (partialCached "evidence/pattern-links.html" "pl").by_pattern $p.id }}
+    <section class="pat-claims" aria-labelledby="pat-claims-title">
+      <h2 class="pat-record__label" id="pat-claims-title">Claims on the domain pages that the same papers test</h2>
+      <p class="pat-claims__note">This pattern and these claims cite the same papers. The register grades the pattern each month; each claim moves when a scored paper and the review panel move it. Where the two disagree, the monthly scoring run sends the claim back to the panel.</p>
+      <ul class="pat-claims__list" role="list">
+      {{- range . }}{{ $parts := split . "-" }}{{ $dom := lower (index $parts 0) }}{{ $layer := index $parts 1 }}{{ $i := int (index $parts 2) }}
+        {{- with site.GetPage (printf "/domain/%s" $dom) }}{{ with index (.Params.foundations | default dict) $layer }}{{ with index . $i }}
+        <li><a href="/domain/{{ $dom }}/#{{ lower .id }}">{{ .claim | default .question | default .finding }}</a> {{ partial "patterns/confidence.html" .confidence }}</li>
+        {{- end }}{{ end }}{{ end }}
+      {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{ with $p.history }}
+    <section class="pat-record" aria-labelledby="record-title">
+      <h2 class="pat-record__label" id="record-title">The longitudinal record</h2>
+      <ol class="prec" role="list">
+        {{- $prev := "" -}}
+        {{- range $i, $h := . }}
+        {{- $s := lower $h.status -}}
+        {{- $sd := index $sk $s -}}
+        {{- $pd := index $sk $prev -}}
+        {{- $move := "Reconfirmed" -}}
+        {{- if eq $i 0 }}{{ $move = "Entered the register" }}
+        {{- else if ne $s $prev }}
+          {{- if and $sd (eq $sd.direction "down") }}{{ $move = printf "Downgraded to %s" ($sd.label | lower) }}
+          {{- else if and $sd $pd (gt $sd.rank $pd.rank) }}{{ $move = printf "Promoted to %s" ($sd.label | lower) }}
+          {{- else }}{{ $move = printf "Moved to %s" $s }}{{ end }}
+        {{- end }}
+        <li class="prec-entry prec-entry--{{ $s }}">
+          <div class="prec-when">
+            <time datetime="{{ $h.date }}">{{ (time (printf "%s-01" $h.date)).Format "January 2006" }}</time>
+            {{ partial "patterns/status.html" $s }}
+          </div>
+          <div class="prec-body">
+            <p class="prec-move">{{ $move }}</p>
+            <p class="pat-record__note">{{ partial "pmid-link.html" $h.note }}</p>
+            {{ partial "pattern-evidence.html" $h }}
+            {{- if not (or $h.references $h.supporting) }}
+            {{- /* Entries written before the register required structured references
+                   (translator v3.5, July 2026) carry their sources only as prose. Say so,
+                   rather than letting a missing Evidence line read as a broken one. */}}
+            <p class="prec-unref">Recorded before the register required linked evidence: the sources are as named above{{ if findRE `PMIDs?\s*\d` $h.note }}, with PubMed records linked{{ end }}, and the rest are not individually linked.</p>
+            {{- end }}
+          </div>
+        </li>
+        {{- $prev = $s -}}
+        {{- end }}
+      </ol>
+    </section>
+    {{ end }}
+
+    <p class="pat-cite">Cite as: The Value Forge, pattern {{ $p.id }} — “{{ $p.title }}”{{ with $since }}, tracked since {{ . }}{{ end }}. CC BY 4.0.{{ with .Params.pattern_generated }} Register generated {{ . }}.{{ end }}</p>
+  </article>
+</div>
+{{ end }}

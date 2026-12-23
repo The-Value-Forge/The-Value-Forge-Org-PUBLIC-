@@ -1,0 +1,68 @@
+/* =====================================================================
+   THE VALUE FORGE — canonical design tokens
+   v1 — June 2026. Single source of truth for the WEBSITE.
+
+   These values match what the live site already ships
+   (per TVF-WEBSITE-design-principles-v1.md and the 6 Jun
+   Claude Code correction). Do not fork them. If a value must
+   change, change it HERE and let the site consume it.
+   ===================================================================== */
+
+:root {
+  /* — Ink (primary neutrals; never pure black, never NHS blue) — */
+  --vf-ink:        #1B2D3A;   /* primary text, borders, inverted card bg */
+  --vf-ink-mid:    #3D5466;   /* standfirst, secondary prose */
+  --vf-ink-muted:  #5C6E7C;   /* labels, dates, metadata, footer */
+
+  /* — Surface (warm paper, not white) — */
+  --vf-surface:        #F4F2EC;  /* page background */
+  --vf-surface-raised: #FFFFFF;  /* cards, elevated elements */
+
+  /* — Teal: all analytical + navigational colour — */
+  --vf-teal:        #167684;  /* domain ids, section labels, links */
+  --vf-teal-light:  #E1F5EE;  /* domain tags, "established" pill fill */
+  --vf-teal-dark:   #0F6E56;  /* pattern status text, deep accents */
+
+  /* — Gold: VAT callout only. Rarity is the meaning. — */
+  --vf-gold:        #B8945A;  /* VAT callout accent */
+  --vf-gold-light:  #FAF0E0;  /* VAT callout block background */
+  --vf-gold-dark:   #8B6020;  /* VAT label text */
+
+  /* — Status (sparingly; for evidence/finding pills) — */
+  --vf-contested:       #A32D2D;  /* contested evidence */
+  --vf-contested-light: #FCEBEB;
+
+  /* — Hairline — */
+  --vf-rule: rgba(27, 45, 58, 0.12);
+
+  /* — Type: three registers, each load-bearing — */
+  --vf-font-body:  -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --vf-font-head:  "Jost", "Futura", "Century Gothic", sans-serif;
+  --vf-font-mono:  "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* — Type scale —
+     11 / 13 / 16 / 18 / 20 / 24 / 32 / 44px at a 16px root.
+
+     THESE LIVED IN main.css UNTIL 7 SEP 2026, WHICH IS WHY THEY ARE HERE NOW.
+     The token-sync check in scripts/audit_css.py only polices `--vf-*` names
+     across these two files, so a ramp defined in main.css was outside it — the
+     one part of the type system nothing was checking. That is precisely how
+     `--measure` drifted unnoticed for weeks (a session "corrected" 80ch to 68ch
+     from a stale comment, against the editor's explicit 9 Aug decision), and the
+     August type-scale thread named this gap as its root cause. main.css now
+     aliases `--text-*` onto these, the same bridge pattern already used for
+     --ink / --teal / --gold.
+
+     The DESKTOP endpoints of the fluid heading clamps sit on this ramp on
+     purpose: nothing new enters the type system at the size it is actually read
+     at. The clamps themselves stay in main.css — they are a layout behaviour,
+     not a token. */
+  --vf-text-xs:   0.6875rem;
+  --vf-text-sm:   0.8125rem;
+  --vf-text-base: 1rem;
+  --vf-text-lg:   1.125rem;
+  --vf-text-xl:   1.25rem;
+  --vf-text-2xl:  1.5rem;
+  --vf-text-3xl:  2rem;
+  --vf-text-4xl:  2.75rem;
+}

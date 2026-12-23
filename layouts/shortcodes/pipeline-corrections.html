@@ -1,0 +1,38 @@
+{{- /* Corrections recorded by the pipeline itself (4 November 2026).
+
+       Slot 9 repairs a published article at its Drive original and, beside it,
+       writes correction--YYYY-MM-DD-slug.json; the daily sync validates the note
+       (scripts/drive_sync.py, check_correction) and routes it to data/corrections/.
+       This renders them newest first, one dated heading per day, in the same form
+       as the hand-written entries below it on /corrections/.
+
+       Each note: {"date": "YYYY-MM-DD", "url": "/synthesis/…/", "title": "…",
+       "text": "what it said and what it now says"}. Text is plain; it is escaped,
+       never rendered as HTML. Nil-safe: with no notes it renders nothing. */ -}}
+{{- with site.Data.corrections -}}
+  {{- $notes := slice -}}
+  {{- range $key, $note := . -}}
+    {{- if and (reflect.IsMap $note) $note.date $note.url $note.title $note.text -}}
+      {{- $notes = $notes | append $note -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $last := "" -}}
+  {{- range sort $notes "date" "desc" -}}
+    {{- if ne .date $last -}}
+      {{- if ne $last "" }}</ul>{{ end }}
+{{- $d := time.Format "2 January 2006" (time.AsTime .date) }}
+{{- /* A Markdown heading, not an HTML one: called as {{% %}}, the heading reaches the
+       page's .Fragments, so the routines' correction dates appear in the "On this page"
+       rail beside the hand-written ones (they did not, until 26 November 2026). */}}
+
+## {{ $d }} {#review-{{ $d | urlize }}}
+
+<ul>
+      {{- $last = .date -}}
+    {{- end }}
+  <li><strong><a href="{{ .url }}">{{ .title }}</a>.</strong> {{ .text }}</li>
+  {{- end -}}
+  {{- if ne $last "" }}
+</ul>
+  {{- end -}}
+{{- end -}}

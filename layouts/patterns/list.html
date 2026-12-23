@@ -1,0 +1,127 @@
+{{ define "main" }}
+{{/* The pattern register (rebuilt 18 Oct 2026, thread T-83). It leads with how
+     a pattern moves — because the lifecycle is the register's honesty contract
+     and the old page never said what its states meant, so "Qualified" (a
+     downgrade) read as a step up. Patterns are then grouped by state in
+     lifecycle order, each row carrying its month-by-month trajectory.
+     Definitions: data/pattern_lifecycle.yaml. Per-pattern history lives on the
+     pattern's own page. */}}
+{{- $reg := .Site.Data.patterns -}}
+{{- $pats := partial "patterns/graded.html" ($reg.patterns | default slice) -}}
+{{- $states := .Site.Data.pattern_lifecycle.states -}}
+{{- $months := partial "patterns/months.html" . -}}
+{{- $vatIds := slice -}}
+{{- with site.Data.vat_patterns -}}{{- with .ids -}}{{- $vatIds = . -}}{{- end -}}{{- end -}}
+<div class="container">
+  {{ partial "page-masthead.html" . }}
+  {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+
+  {{ if $pats }}
+  <section class="lifecycle" aria-labelledby="lifecycle-title">
+    <h2 id="lifecycle-title" class="lifecycle-title">How a pattern moves</h2>
+    <p class="lifecycle-lede">A pattern is a claim that holds across domains and across time. It enters low, climbs only on stated tests, and when evidence goes against it the downgrade is published, never made quietly. <a href="/patterns/grading/">How we grade →</a></p>
+
+    <ol class="lifecycle-climb" role="list">
+      {{- range where $states "direction" "in" (slice "entry" "up") }}
+      {{- $n := len (where $pats "status" .key) }}
+      <li class="lifecycle-step{{ if eq .direction "up" }} lifecycle-step--top{{ end }}">
+        <span class="lifecycle-name">{{ partial "patterns/status.html" .key }}</span>
+        <span class="lifecycle-count">{{ $n }}</span>
+        <span class="lifecycle-def">{{ .long }}</span>
+      </li>
+      {{- end }}
+    </ol>
+
+    {{- $founding := slice -}}
+    {{- range $fp := $pats }}{{ with $fp.history }}{{ if eq (lower (index . 0).status) "established" }}{{ $founding = $founding | append $fp.id }}{{ end }}{{ end }}{{ end -}}
+    {{- with $founding }}
+    <div class="lifecycle-notes">
+    <p class="lifecycle-founding"><b>Before these rules.</b> The register's first {{ len . }} patterns were recorded in June 2026 as established on entry, before the promotion tests were written in July. They are marked <span class="ledger-founding">Founding</span> below. Since then every new pattern has entered as provisional.</p>
+    {{- with site.Data.pattern_grades }}
+    <p class="lifecycle-founding"><b>Re-graded {{ (time .graded).Format "January 2006" }}.</b> Every pattern was graded against <a href="/patterns/grading/">written rules</a> by two independent passes, which agreed on {{ .agreement.status }} statuses. Where the pipeline's register has not yet caught up, the statuses below are the re-graded ones, and each pattern's page says what changed. The register itself moves at its next monthly review.</p>
+    {{- end }}
+    <p class="lifecycle-founding"><b>What a grade means.</b> Confidence measures how certain the evidence we have assessed makes each claim as worded: the pattern's own sources and the settled evidence for its domains, not the whole literature. Low means unproven, not implausible; where a claim is strong in principle but thin in trials, its parts are graded apart. <a href="/patterns/grading/#what-a-confidence-grade-does-and-does-not-mean">More →</a></p>
+    </div>
+    {{- end }}
+
+    <div class="lifecycle-down">
+      <p class="lifecycle-down-label">When evidence goes against it</p>
+      <ul class="lifecycle-down-list" role="list">
+        {{- range where $states "direction" "down" }}
+        {{- $n := len (where $pats "status" .key) }}
+        <li class="{{ if eq $n 0 }}is-empty{{ end }}">
+          <span class="lifecycle-name">{{ partial "patterns/status.html" .key }} <span class="lifecycle-count">{{ $n }}</span></span>
+          <span class="lifecycle-def">{{ .short }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+
+  <p class="patreg-meta">
+    {{ len $pats }} patterns · Register as of {{ $reg.intelligence_window }} · Generated {{ $reg.generated }} · <a href="/patterns/grading/">How we grade →</a> · <a href="/patterns/timeline/">The evidence timeline →</a>
+  </p>
+
+  {{ partial "patterns/trajectory-key.html" (dict "open" true) }}
+
+  <div class="patreg-groups" data-pagefind-body>
+    {{- /* Strongest standing first, then the downgrades a reader most needs to
+           see, then what has not yet been tested. */ -}}
+    {{- range $k := slice "established" "qualified" "contested" "provisional" "emerging" "discarded" "superseded" }}
+    {{- $st := index (where $states "key" $k) 0 -}}
+    {{- $group := where $pats "status" $st.key -}}
+    {{- if $group }}
+    <section class="patreg-group" aria-labelledby="grp-{{ $st.key }}">
+      <header class="patreg-group-head">
+        <h2 id="grp-{{ $st.key }}">{{ partial "patterns/status.html" $st.key }} <span class="patreg-group-n">{{ len $group }}</span></h2>
+        <p>{{ $st.short }}</p>
+      </header>
+      <table class="ledger ledger--register">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Pattern</th>
+            <th scope="col">Domains</th>
+            <th scope="col">Trajectory <span class="ptraj-axis" aria-hidden="true">{{ with index $months 0 }}{{ (time (printf "%s-01" .)).Format "Jan" }}{{ end }}–{{ with index (last 1 $months) 0 }}{{ (time (printf "%s-01" .)).Format "Jan" }}{{ end }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range partial "patterns/by-id.html" $group }}
+          {{- $p := . -}}
+          <tr id="{{ lower $p.id }}">
+            <td class="ledger-id">{{ $p.id }}{{ if in $vatIds $p.id }} <span class="ledger-vat" title="Designated VAT-consequential">VAT</span>{{ end }}{{ with $p.history }}{{ if eq (lower (index . 0).status) "established" }} <span class="ledger-founding" title="Recorded as established on entry, June 2026, before the promotion tests existed">Founding</span>{{ end }}{{ end }}</td>
+            <th scope="row" class="ledger-title">
+              <a href="{{ printf "/patterns/%s/" (lower $p.id) | relURL }}">{{ $p.title }}</a>
+              {{- if and $p.grade_current $p.grade }}
+              <span class="ledger-basis ledger-basis--graded">{{ $p.grade.claim }}</span>
+              <span class="ledger-graded">{{ partial "patterns/confidence-claims.html" $p.grade }}</span>
+              {{ with $p.confirmation_level }}<span class="ledger-basis ledger-basis--register">Register's basis, before re-grading: {{ . }}</span>{{ end }}
+              {{- else }}
+              {{ with $p.confirmation_level }}<span class="ledger-basis">{{ . }}</span>{{ end }}
+              {{- end }}
+              {{- /* The full record, collapsed. Slot 3's look-back (STEP THREE-B) reads
+                     this page in one fetch for every pattern's status, basis and dated
+                     history; the history moved to pattern pages in October 2026 and is
+                     carried here again so that one fetch still holds the record. */}}
+              {{ with $p.history }}<details class="ledger-history"><summary>The record, {{ len . }} entr{{ if eq (len .) 1 }}y{{ else }}ies{{ end }}</summary><ol role="list">
+                {{- range . }}<li><span class="ledger-history-when">{{ .date }} · {{ lower .status }}</span> {{ .note }}</li>{{ end }}
+                {{- with $p.grade }}{{ if $p.grade_current }}<li><span class="ledger-history-when">{{ substr site.Data.pattern_grades.graded 0 7 }} · re-graded {{ .status }}, {{ replace .confidence "_" " " }} confidence</span> {{ .claim }}</li>{{ end }}{{ end }}
+              </ol></details>{{ end }}
+            </th>
+            <td class="ledger-span" aria-label="Spans {{ delimit $p.domains ", " }}">
+              {{- range sort $p.domains }}<span>{{ . }}</span>{{ end -}}
+            </td>
+            <td class="ledger-traj">{{ partial "patterns/trajectory.html" (dict "p" $p "months" $months) }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </section>
+    {{- end }}
+    {{- end }}
+  </div>
+  {{ else }}
+  <p class="empty-state">The register is empty. Patterns appear here once the monthly review records one.</p>
+  {{ end }}
+</div>
+{{ end }}

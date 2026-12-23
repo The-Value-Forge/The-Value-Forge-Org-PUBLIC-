@@ -1,0 +1,186 @@
+{{ define "main" }}
+{{/* Front page v2 — "the broadsheet and the loom" (18 Oct 2026).
+     Record: docs/design-system/FRONT-PAGE-V2-2026-10.md. The page leads with
+     the news (the newest Monthly flagship), spends its one signature moment on
+     the Loom — a graphic drawn entirely from the published archive — and lets
+     hairlines, type and real numbers do the rest. No boxed cards, no decorative
+     numbering, no graphic that would look the same with the content shuffled. */}}
+
+{{- $signals := where .Site.RegularPages "Section" "signal" -}}
+{{- $synths := where .Site.RegularPages "Section" "synthesis" -}}
+{{- $monthlies := where .Site.RegularPages "Section" "monthly" -}}
+{{- $patterns := partial "patterns/graded.html" (.Site.Data.patterns.patterns | default (slice)) -}}
+{{- $vatIds := slice -}}
+{{- with site.Data.vat_patterns -}}{{- with .ids -}}{{- $vatIds = . -}}{{- end -}}{{- end -}}
+{{- $latestSig := index (first 1 $signals.ByDate.Reverse) 0 -}}
+{{- $latestSyn := index (first 1 $synths.ByDate.Reverse) 0 -}}
+{{- $updated := $latestSig.Date -}}
+{{- with $latestSyn }}{{ if .Date.After $updated }}{{ $updated = .Date }}{{ end }}{{ end -}}
+{{- $domains := partial "domains/list.html" . -}}
+
+{{/* ─── Dateline: the masthead's second line ─────────────────────────────
+     The date is the newest published artefact, not the build date — the site
+     rebuilds only when content arrives, so a build date would quietly claim
+     freshness it does not have. "New here?" stays first on the page (the editor,
+     24 Jul), folded into the dateline rather than stacked as a second banner. */}}
+<div class="fp-dateline">
+  <div class="container fp-dateline-in">
+    <span class="fp-dateline-date">Updated <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "Monday 2 January 2006" }}</time></span>
+    <span class="fp-motto">What good looks like — and the <em>gap</em> made visible.</span>
+    <a class="fp-dateline-new" href="/method/">New here? How it works <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+{{/* ─── Lead: the week and the month, equal billing (7 Nov 2026) ─────────
+       The editor, 7 November: "the weekly synthesis - that changes - needs equal
+       billing to the monthly." The two are the publication's two axes of
+       synthesis (CLAUDE.md): the week reads across the domains, the month reads
+       across the weeks. So they sit as a pair at the same size, each labelled
+       with the axis it reads, and the latest signals feed the week from below.
+       The page's h1 is the publication's name, hidden visually, because neither
+       piece outranks the other. */}}
+<section class="container fp-lead fp-lead--pair" aria-label="This week and this month">
+  <h1 class="sr-only">The Value Forge: this week and this month</h1>
+  {{- with $latestSyn }}
+  <article class="fp-pane fp-pane--week rise">
+    <p class="fp-kicker"><span>This week · across the domains</span><span><time datetime="{{ .Date.Format "2006-01-02" }}">Week ending {{ .Date.Format "2 January" }}</time></span></p>
+    <h2 class="fp-pane-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Description }}<p class="fp-pane-stand">{{ . }}</p>{{ end }}
+    <p class="fp-lead-meta">
+      <a class="fp-read" href="{{ .RelPermalink }}">Read the synthesis <span class="arr" aria-hidden="true">→</span></a>
+      {{ with .Params.read_time }}<span>{{ . }}</span>{{ end }}
+      <a href="/synthesis/">All weeks</a>
+    </p>
+  </article>
+  {{- end }}
+  {{- with index (first 1 $monthlies.ByDate.Reverse) 0 }}
+  <article class="fp-pane fp-pane--month rise d2">
+    <p class="fp-kicker"><span>This month · across the weeks</span><span>{{ with .Params.edition }}{{ . }} · {{ end }}{{ .Params.month | default (.Date.Format "January 2006") }}</span></p>
+    <h2 class="fp-pane-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Description }}<p class="fp-pane-stand">{{ . }}</p>{{ end }}
+    <p class="fp-lead-meta">
+      <a class="fp-read" href="{{ .RelPermalink }}">Read the review <span class="arr" aria-hidden="true">→</span></a>
+      {{ with .Params.read_time }}<span>{{ . }}</span>{{ end }}
+      <a href="/monthly/">All editions</a>
+    </p>
+  </article>
+  {{- end }}
+</section>
+
+<section class="container fp-sigrow" aria-labelledby="sigrow-title">
+  <header class="fp-sigrow-head">
+    <p class="fp-label" id="sigrow-title">Latest signals, the findings the week is read from</p>
+    <a class="fp-more" href="/signal/">All {{ len $signals }} signals <span class="arr" aria-hidden="true">→</span></a>
+  </header>
+  <ol class="fp-signals" role="list">
+    {{- range first 4 $signals.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <span class="fp-sig-meta">{{ .Date.Format "2 Jan" }} · {{ range $i, $d := partial "as-slice.html" .Params.domain }}{{ if $i }} {{ end }}{{ upper $d }}{{ end }}</span>
+        <span class="fp-sig-title">{{ .Title }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+
+{{/* The Loom left the front page on 7 November 2026: it showed how busy the
+     publication had been, not what the evidence shows. A flow chart of the
+     value-added time readings was tried in its place the same day and taken
+     out again: counts of claims in abstract columns told a reader nothing they
+     could act on. What replaces it is the catalogue entry, one claim at a time
+     (handover, step 3). It lives on /patterns/timeline/ meanwhile. */}}
+{{- $sorted := $signals.ByDate -}}
+{{- $sigCounts := dict -}}
+{{- range $sorted }}{{ $ds := partial "as-slice.html" .Params.domain }}{{ range $domains }}{{ if in $ds .slug }}{{ $sigCounts = merge $sigCounts (dict .slug (add (index $sigCounts .slug | default 0) 1)) }}{{ end }}{{ end }}{{ end -}}
+
+
+{{/* ─── The pattern register, as a ledger ──────────────────────────────
+     Most recently revisited first. Status and dates are the register's own;
+     the span glyph is one cell per domain, filled where the pattern holds.
+     Gold appears once, and only for a pattern editorially designated
+     VAT-consequential in data/vat_patterns.yaml. */}}
+{{- $rows := slice -}}
+{{- range $patterns }}
+{{- $lastDate := .first_appeared | default "" -}}
+{{- with .history }}{{ with index (last 1 .) 0 }}{{ $lastDate = .date }}{{ end }}{{ end -}}
+{{- $num := int (strings.TrimPrefix "VF-P" .id) -}}
+{{- $rows = $rows | append (dict "p" . "key" (printf "%s-%03d" $lastDate $num) "last" $lastDate) -}}
+{{- end }}
+<section class="container fp-register" aria-labelledby="register-title">
+  <header class="fp-sec-head">
+    <h2 id="register-title">The pattern register</h2>
+    <p>Cross-domain patterns, graded and dated. Each carries its status history; nothing is silently dropped.</p>
+    <a class="fp-more" href="/patterns/">All {{ len $patterns }} patterns <span class="arr" aria-hidden="true">→</span></a>
+  </header>
+  <table class="ledger">
+    <thead>
+      <tr><th scope="col">ID</th><th scope="col">Pattern</th><th scope="col">Domains</th><th scope="col">Status</th><th scope="col">Last read</th></tr>
+    </thead>
+    <tbody>
+      {{- range first 7 (sort $rows "key" "desc") }}
+      {{- $p := .p -}}
+      {{- $isVat := in $vatIds $p.id -}}
+      <tr>
+        <td class="ledger-id">{{ $p.id }}{{ if $isVat }} <span class="ledger-vat" title="Designated VAT-consequential">VAT</span>{{ end }}{{ with $p.history }}{{ if eq (lower (index . 0).status) "established" }} <span class="ledger-founding" title="Recorded as established on entry, June 2026, before the promotion tests existed">Founding</span>{{ end }}{{ end }}</td>
+        <th scope="row" class="ledger-title"><a href="/patterns/{{ lower $p.id }}/">{{ $p.title }}</a></th>
+        <td class="ledger-span" aria-label="Spans {{ delimit $p.domains ", " }}">
+          {{- range sort $p.domains }}<span>{{ . }}</span>{{ end -}}
+        </td>
+        <td class="ledger-status-cell">{{ partial "patterns/status.html" $p.status }}</td>
+        <td class="ledger-date">{{ with .last }}{{ (time (printf "%s-01" .)).Format "Jan 2006" }}{{ end }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</section>
+
+{{/* ─── Domains: the three covered (turnaround, November 2026). The loom
+       and the ledger above keep all five lanes, because they record what was
+       published, and that includes clinical psychology and OPAT. */}}
+<section class="container fp-domains" aria-labelledby="domains-title">
+  <header class="fp-sec-head">
+    <h2 id="domains-title">Three clinical domains</h2>
+    <p>Acute frailty care aims to restore function; palliative care, the quality of the time that remains, often through comfort; therapies serve both. For the same person these aims can pull in different directions. Clinical psychology and OPAT are <a href="/domain/#domidx-archived">no longer covered</a>.</p>
+  </header>
+  <ol class="fp-dom-row" role="list">
+    {{- range where $domains "archived" false }}
+    {{- $d := . -}}
+    {{- with $.Site.GetPage (printf "/domain/%s" $d.slug) }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <span class="fp-dom-code">{{ $d.code }}</span>
+        <span class="fp-dom-name">{{ .Title }}</span>
+        <span class="fp-dom-thesis">{{ .Description }}</span>
+        <span class="fp-dom-count">{{ index $sigCounts $d.slug | default 0 }} signals</span>
+      </a>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ol>
+</section>
+
+{{/* ─── Keep receiving the evidence (the return path) ─────────────────── */}}
+{{ partial "subscribe.html" . }}
+
+{{/* ─── Colophon: what this is, and what it is not ─────────────────────── */}}
+<section class="container fp-colophon" aria-label="About this publication">
+  <div>
+    <h2>The archive</h2>
+    <p>Every output is dated, sourced and kept. The front page is an argument made from the record; the record is all there behind it.</p>
+    <a class="fp-more" href="/archive/">Browse the archive <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <h2>The method</h2>
+    <p>Horizon scanning, structured synthesis and cross-domain analysis, held to one standard: value-added time, the difference care makes to the time a person has left, as that person would judge it.</p>
+    <a class="fp-more" href="/value-added-time/">What has cleared the bar <span class="arr" aria-hidden="true">→</span></a>
+    <a class="fp-more" href="/method/">How we work <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <h2>Its limits</h2>
+    <p>This closes two gaps: evidence not synthesised, and evidence not translated to the people it is for. It does not close the gaps of incentive or capacity, and does not claim to.</p>
+    <a class="fp-more" href="/about/">About the publication <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+{{ end }}

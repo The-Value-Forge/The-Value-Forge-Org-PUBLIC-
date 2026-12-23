@@ -1,0 +1,166 @@
+{{ define "main" }}
+{{- /* The process map tab (21 Nov 2026, at the editor's request: "all this should
+       be under a new tab"). Everything a reader sees here is worked out from the
+       site's own data at each build, never written down: when each step last ran,
+       whether each loop is turning, and what each part of the site was last
+       changed by. A step or loop that stops shows as stopped without anyone having
+       to say so. Nothing here names a place or an organisation. */ -}}
+{{- $now := now -}}
+{{- $syns := (where site.RegularPages "Section" "synthesis").ByDate.Reverse -}}
+{{- $sigs := (where site.RegularPages "Section" "signal").ByDate.Reverse -}}
+{{- $mons := (where site.RegularPages "Section" "monthly").ByDate.Reverse -}}
+{{- /* Loop A: the latest synthesis's links back to earlier pieces. */ -}}
+{{- $syn := index $syns 0 -}}
+{{- $synAge := div ($now.Sub $syn.Date).Hours 24 -}}
+{{- $back := 0 }}{{ $sd := $syn.Date.Format "2006-01-02" -}}
+{{- range findRE `\]\(/(?:signal|synthesis|monthly)/(\d{4}-\d{2}-\d{2})[^)]*\)` $syn.RawContent }}{{ with index (findRESubmatch `(\d{4}-\d{2}-\d{2})` .) 0 }}{{ if lt (index . 1) $sd }}{{ $back = add $back 1 }}{{ end }}{{ end }}{{ end -}}
+{{- range findRE `\]\(/patterns/vf-p\d+/?\)` $syn.RawContent }}{{ $back = add $back 1 }}{{ end -}}
+{{- /* Loop B: follow-ups in the last eight syntheses. */ -}}
+{{- $fu := 0 }}{{ range first 8 $syns }}{{ if findRE `(?i)follows? up|follow-up` .RawContent 1 }}{{ $fu = add $fu 1 }}{{ end }}{{ end -}}
+{{- /* Loop C: the register's moves in the month of the latest monthly review. */ -}}
+{{- $mon := index $mons 0 }}{{ $monAge := div ($now.Sub $mon.Date).Hours 24 }}{{ $mk := $mon.Date.Format "2006-01" -}}
+{{- $rank := dict "discarded" 0 "contested" 0 "provisional" 1 "emerging" 1 "qualified" 2 "confirmed" 3 "established" 3 -}}
+{{- $graded := 0 }}{{ $up := 0 }}{{ $down := 0 }}{{ $pats := site.Data.patterns.patterns | default slice -}}
+{{- range $pats }}{{ $prev := "" -}}
+  {{- range .history }}{{ $s := lower (.status | default "") -}}
+    {{- if eq (substr (string .date) 0 7) $mk }}{{ $graded = add $graded 1 -}}
+      {{- if and $prev (isset $rank $s) (isset $rank $prev) }}{{ if gt (index $rank $s) (index $rank $prev) }}{{ $up = add $up 1 }}{{ else if lt (index $rank $s) (index $rank $prev) }}{{ $down = add $down 1 }}{{ end }}{{ end -}}
+    {{- end }}{{ if $s }}{{ $prev = $s }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Loop D: scored papers and claim decisions. */ -}}
+{{- $papers := site.Data.evidence_scores.readings | default slice -}}
+{{- $sc := "" }}{{ range $papers }}{{ if gt .date $sc }}{{ $sc = .date }}{{ end }}{{ end -}}
+{{- $scAge := 9999 }}{{ with $sc }}{{ $scAge = div ($now.Sub (time .)).Hours 24 }}{{ end -}}
+{{- $dec := 0 }}{{ $lastDec := "" }}{{ range partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" .) }}{{ range $k, $v := .Params.foundations }}{{ if reflect.IsSlice $v }}{{ range $v }}{{ range .confidence_history }}{{ $dec = add $dec 1 }}{{ if gt (string .date) $lastDec }}{{ $lastDec = string .date }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- /* Loop E: corrections. */ -}}
+{{- $nc := 0 }}{{ $lc := "" }}{{ range site.Data.corrections }}{{ $nc = add $nc 1 }}{{ if gt .date $lc }}{{ $lc = .date }}{{ end }}{{ end -}}
+{{- $lcAge := 9999 }}{{ with $lc }}{{ $lcAge = div ($now.Sub (time .)).Hours 24 }}{{ end -}}
+{{- /* Loop G: patterns joined to claims. */ -}}
+{{- $pl := partialCached "evidence/pattern-links.html" "pl" -}}
+{{- $linked := len $pl.by_pattern -}}
+{{- /* States. turns | partly | stopped | built */ -}}
+{{- $sA := cond (and (gt $back 0) (le $synAge 9)) "turns" "stopped" -}}
+{{- $sB := cond (eq $fu 0) "stopped" (cond (ge $fu 6) "turns" "partly") -}}
+{{- $sC := cond (and (le $monAge 40) (gt $graded 0)) "turns" "stopped" -}}
+{{- $sD := cond (le $scAge 9) "turns" "built" -}}
+{{- $sE := cond (le $lcAge 30) "turns" "stopped" -}}
+{{- $sG := cond (gt $linked 0) (cond (eq $sD "turns") "turns" "partly") "stopped" -}}
+{{- $word := dict "turns" "Turning" "partly" "Partly" "stopped" "Not turning" "built" "Built, not yet running" -}}
+
+<div class="container proc">
+  {{ with .Parent }}{{ if not .IsHome }}<a class="back-link" href="{{ .RelPermalink }}" data-back><svg class="back-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-back-label>Back to {{ .Title }}</span></a>{{ end }}{{ end }}
+  <header class="proc-head">
+    {{ partial "breadcrumb.html" . }}
+    <p class="proc-eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="proc-lede">{{ .Description }}</p>
+    <nav class="proc-toc" aria-label="On this page"><a href="#week">1 · The week</a><a href="#chain">2 · The chain</a><a href="#map">3 · The process map</a><a href="#loops">4 · How each week feeds the next</a><a href="#site">5 · What changes each part of the site</a><a href="#gaps">6 · Gaps and risks</a><a href="#steps">7 · Every step, written out</a><a href="#rests">8 · What this page rests on</a></nav>
+  </header>
+
+  <section id="week" class="proc-sec">
+    <h2>1 · The week</h2>
+    <p class="proc-p">When each routine is asked to run, in UTC. A run can start hours late. Where a routine leaves something on the site, the date it last did so is shown beside it.</p>
+    {{- $lastD := dict "synthesis" $syn.Date "monthly" $mon.Date -}}
+    {{- with $sc }}{{ $lastD = merge $lastD (dict "scored" (time .)) }}{{ end }}{{ with $lc }}{{ $lastD = merge $lastD (dict "correction" (time .)) }}{{ end }}
+    <div class="proc-week" role="img" aria-label="A week, Monday to Sunday, with each routine's scheduled times; listed in full beneath.">
+      <div class="proc-week__in">
+        <div class="proc-week__days">{{ range $i, $d := slice "Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun" }}<span style="left: {{ div (mul $i 100.0) 7 }}%">{{ $d }}</span>{{ end }}</div>
+        {{- range site.Data.production_flow.schedule }}{{ $hm := split .at ":" }}{{ $h := add (float (index $hm 0)) (div (float (index $hm 1)) 60.0) }}
+        <div class="proc-week__ln"><div class="proc-week__name"><strong>{{ .name }}</strong><span>{{ .at }}{{ with .note }} · {{ . }}{{ end }}{{ with .ran }}{{ with index $lastD . }} · last {{ if .After now }}{{ .Format "January" }}{{ else }}{{ .Format "2 Jan" }}{{ end }}{{ end }}{{ end }}</span></div>
+          <div class="proc-week__track">{{ range .days }}<i style="left: {{ div (mul (add (mul (float .) 24.0) $h) 100.0) 168.0 }}%"></i>{{ end }}</div></div>
+        {{- end }}
+      </div>
+    </div>
+    <ul class="proc-week__list">{{ range site.Data.production_flow.schedule }}<li><b>{{ .name }}</b>: {{ $n := len .days }}{{ if eq $n 7 }}daily{{ else if eq $n 5 }}weekdays{{ else }}{{ index (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday") (index .days 0) }}{{ end }} at {{ .at }}{{ with .note }}, {{ . }}{{ end }}.</li>{{ end }}</ul>
+  </section>
+
+  <section id="chain" class="proc-sec">
+    <h2>2 · The chain, from a paper to a page</h2>
+    <p class="proc-p">The steps in order. Up to the translator, each is an AI routine on a schedule; from the publishing run on, it is code. The articles wait for no one: each week publishes when it arrives, and is reviewed after. A scoring run that a program refuses waits for a person.</p>
+    <ol class="proc-chain" role="list">
+      <li><b>Morning brief</b><span>National bodies, Parliament and journals, every weekday. Internal.</span></li>
+      <li><b>Evidence watch</b><span>PubMed, guidance and journals for the three domains, Friday. Each item labelled.</span></li>
+      <li><b>Weekly synthesis</b><span>Reads the week and the published record; says what each item confirms, narrows or contradicts.</span></li>
+      <li><b>Translator</b><span>Writes the public Signals and synthesis under a written charter.</span></li>
+      <li><b>Publishing run</b><span>A program checks every article and publishes it to the site.</span></li>
+      <li class="proc-chain__site"><b>The site</b><span>Signals, synthesis, archive, feed and front page change together.</span></li>
+      <li><b>Scoring and review</b><span>Sunday the week's papers are scored and claims moved; Monday the week is read against its sources.</span></li>
+    </ol>
+  </section>
+
+  <section id="map" class="proc-sec">
+    <h2>3 · The process map</h2>
+    <p class="proc-p">Each step, who or what does it, and when. Where the process branches, the decision and both of its exits are shown. A date on a step is when its output last appeared in the site's data.</p>
+    {{ partial "process/map.html" . }}
+  </section>
+
+  <section id="loops" class="proc-sec">
+    <h2>4 · How each week feeds the next</h2>
+    <p class="proc-p">The publication only builds knowledge if what it publishes is read back in and changes what it says next. These are the loops meant to do that. Each card's state and figures are read from the site's data now, not written down.</p>
+    {{ partial "process/landscape.html" (dict "A" $sA "C" $sC "D" $sD "E" $sE "G" $sG) }}
+    <div class="proc-loops">
+      <article class="proc-loop proc-loop--{{ $sA }}"><p class="proc-state">{{ index $word $sA }}</p><h3>A · The weekly look-back</h3>
+        <p>Friday's synthesis reads the pattern register and the last three syntheses, and says of each new item whether it confirms, narrows or contradicts something already published. Each earlier piece then lists the later ones that cite it, under <em>Read again later</em>.</p>
+        <p class="proc-fig">The latest synthesis, <a href="{{ $syn.RelPermalink }}">{{ $syn.Date.Format "2 January 2006" }}</a>, links back to {{ $back }} earlier piece{{ if ne $back 1 }}s{{ end }} or patterns.</p></article>
+      <article class="proc-loop proc-loop--{{ $sB }}"><p class="proc-state">{{ index $word $sB }}</p><h3>B · Following up what was forecast</h3>
+        <p>Each week checks the forecasts in the latest monthly review whose date has arrived, a vote or a publication, and records what happened.</p>
+        <p class="proc-fig">A follow-up appears in {{ $fu }} of the last {{ len (first 8 $syns) }} syntheses.</p></article>
+      <article class="proc-loop proc-loop--{{ $sC }}"><p class="proc-state">{{ index $word $sC }}</p><h3>C · The monthly pattern register</h3>
+        <p>On the first Sunday the monthly review reads the month and the domain pages, grades every pattern against <a href="/patterns/grading/">written rules</a>, and records each change. Next week's look-back reads them.</p>
+        <p class="proc-fig">In {{ $mon.Date.Format "January 2006" }}: {{ $graded }} pattern grading{{ if ne $graded 1 }}s{{ end }} recorded, {{ $down }} downgrade{{ if ne $down 1 }}s{{ end }}, {{ $up }} upgrade{{ if ne $up 1 }}s{{ end }}.</p></article>
+      <article class="proc-loop proc-loop--{{ $sD }}"><p class="proc-state">{{ index $word $sD }}</p><h3>D · Each paper moves the claims</h3>
+        <p>Each week's Signals are scored on the <a href="/method/scoring/">ten criteria</a> and linked to the domain claim they bear on. A paper that narrows or contradicts a claim goes to the review panel; its decision can change the claim, under rules a program enforces: down or narrower on the panel's reading, up only if every lens agrees, never to the top grade, and every change listed on the <a href="/corrections/">corrections page</a>.</p>
+        <p class="proc-fig">{{ len (uniq (apply $papers "index" "." "slug")) }} of {{ len $sigs }} Signals scored; the newest scored paper is from {{ with $sc }}{{ (time .).Format "2 January 2006" }}{{ else }}none yet{{ end }}. {{ $dec }} claim decision{{ if ne $dec 1 }}s{{ end }} recorded{{ with $lastDec }}, the latest on {{ (time .).Format "2 January 2006" }}{{ end }}.</p></article>
+      <article class="proc-loop proc-loop--{{ $sE }}"><p class="proc-state">{{ index $word $sE }}</p><h3>E · Corrections</h3>
+        <p>Each Monday a reviewer reads the week's articles against their sources. A confirmed error is corrected at source and a note is published with it.</p>
+        <p class="proc-fig">{{ $nc }} correction note{{ if ne $nc 1 }}s{{ end }} published by the review{{ with $lc }}, the latest on {{ (time .).Format "2 January 2006" }}{{ end }}. All corrections, including those made by hand, are on the <a href="/corrections/">corrections page</a>.</p></article>
+      <article class="proc-loop proc-loop--built"><p class="proc-state">Leaves no trace to read</p><h3>F · Recovery when a step fails</h3>
+        <p>On Friday, Saturday and Sunday evenings a watcher checks that each step's output exists, restarts the earliest one missing, and alerts the editor. The publishing run itself fails, and alerts, if a week has not arrived by Monday or arrives with no Signals. Neither leaves anything on the site to read, so this card cannot show whether they have acted.</p></article>
+      <article class="proc-loop proc-loop--{{ $sG }}"><p class="proc-state">{{ index $word $sG }}</p><h3>G · Patterns and claims read each other</h3>
+        <p>The register grades patterns from the articles; the domain claims move with scored papers. The two are joined through the papers both cite: each claim names its patterns and each pattern page lists its claims. Where the two differ by two steps or more, the claim goes back to the panel with the weekly scoring.</p>
+        <p class="proc-fig">{{ $linked }} of {{ len $pats }} patterns are linked to claims through shared papers.</p></article>
+    </div>
+  </section>
+
+  <section id="site" class="proc-sec">
+    <h2>5 · What changes each part of the site</h2>
+    <div class="proc-tbl"><table>
+      <thead><tr><th>Part of the site</th><th>Changed by</th><th>How often</th><th>Last changed</th></tr></thead>
+      <tbody>
+      <tr><td><a href="/signal/">Signals</a></td><td>The translator, then the publishing run</td><td>Weekly</td><td>{{ (index $sigs 0).Date.Format "2 Jan 2006" }}</td></tr>
+      <tr><td><a href="/synthesis/">Weekly synthesis</a></td><td>Evidence watch, weekly synthesis, translator, publishing run</td><td>Weekly</td><td>{{ $syn.Date.Format "2 Jan 2006" }}</td></tr>
+      <tr><td><a href="/monthly/">Monthly review</a></td><td>The monthly review, then the translator</td><td>Monthly</td><td>{{ $mon.Date.Format "January 2006" }}</td></tr>
+      <tr><td><a href="/patterns/">Pattern register</a> and <a href="/patterns/timeline/">timeline</a></td><td>The monthly review's grading</td><td>Monthly</td><td>{{ $mon.Date.Format "January 2006" }}</td></tr>
+      <tr><td><a href="/domain/">Domain claims</a> and their histories</td><td>The weekly scoring run and the review panel, through the publish gate</td><td>Weekly</td><td>{{ with $lastDec }}{{ (time .).Format "2 Jan 2006" }}{{ else }}No decision yet{{ end }}</td></tr>
+      <tr><td>A Signal's scores and "where this sits"</td><td>The weekly scoring run</td><td>Weekly</td><td>{{ with $sc }}Papers to {{ (time .).Format "2 Jan 2006" }}{{ else }}None yet{{ end }}</td></tr>
+      <tr><td><a href="/corrections/">Corrections</a></td><td>The Monday review, and corrections made by hand</td><td>When an error is confirmed</td><td>{{ with $lc }}{{ (time .).Format "2 Jan 2006" }}{{ end }}</td></tr>
+      <tr><td><a href="/method/value-added-time/">Value-added time profile</a></td><td>A program, from each claim and Signal</td><td>Each publishing run; a month's snapshot is fixed when the month closes</td><td>{{ $m := "" }}{{ range $k, $v := site.Data.vat_history }}{{ if gt $k $m }}{{ $m = $k }}{{ end }}{{ end }}{{ with $m }}{{ (time (printf "%s-01" .)).Format "January 2006" }}{{ end }}</td></tr>
+      <tr><td><a href="/">Front page</a>, <a href="/archive/">archive</a>, <a href="/feed/">feed</a> and search</td><td>Built from everything above</td><td>Every publishing run</td><td>{{ $now.Format "2 Jan 2006" }}</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="gaps" class="proc-sec">
+    <h2>6 · Gaps and risks</h2>
+    <p class="proc-p">What the process does not yet do, or could fail at. The first list is worked out from the loops above at each build; the rest are kept in the same data as the map.</p>
+    <ul class="proc-gaps">
+      {{- range $k, $v := dict "A · The weekly look-back" $sA "B · Following up what was forecast" $sB "C · The monthly pattern register" $sC "D · Each paper moves the claims" $sD "E · Corrections" $sE "G · Patterns and claims read each other" $sG }}{{ if ne $v "turns" }}
+      <li class="proc-gap proc-gap--{{ $v }}"><b>{{ $k }}</b>: {{ index $word $v | lower }}.</li>{{ end }}{{ end }}
+      {{- range $i, $r := site.Data.production_flow.risks }}<li class="proc-gap"><span class="pmap-risk">{{ add $i 1 }}</span> {{ $r.text }}</li>{{ end }}
+      {{- range site.Data.production_flow.gaps }}<li class="proc-gap">{{ . }}</li>{{ end }}
+    </ul>
+  </section>
+
+  <section id="steps" class="proc-sec">
+    <h2>7 · Every step, written out</h2>
+    <p class="proc-p">The same steps as the map, each with who does it, what it gives and what checks it. The rules each step works under, and where a person does and does not sit, are on <a href="/method/production/">how this publication is produced</a>.</p>
+    {{ partial "process/steps.html" . }}
+  </section>
+  <section id="rests" class="proc-sec">
+    <h2>8 · What this page rests on</h2>
+    <p class="proc-p">Everything on this page is read from the site's own published data when the site is built: the Signals, syntheses and monthly reviews, the pattern register, the evidence ledger's scores, each claim's history and the correction notes. Last built {{ $now.Format "2 January 2006, 15:04 UTC" }}.</p>
+    <p class="proc-p">It cannot see the routines' own run records, their internal briefs, or the drafts they pass between them, because none of those is published. A step that leaves no trace on the site is shown by its schedule, never as running. The watcher reads those records on the weekly cycle's three days, repairs what it can, and tells the editor what only he can fix.</p>
+  </section>
+</div>
+{{ end }}

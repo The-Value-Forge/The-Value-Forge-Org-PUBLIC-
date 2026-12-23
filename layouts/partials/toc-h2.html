@@ -1,0 +1,4 @@
+{{- /* The page's level-2 headings, in order, for the contents rail. */ -}}
+{{- $toc := slice -}}
+{{- range .Fragments.Headings }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $toc = $toc | append . }}{{ end }}{{ end }}{{ if eq .Level 2 }}{{ $toc = $toc | append . }}{{ end }}{{ end -}}
+{{- return $toc -}}

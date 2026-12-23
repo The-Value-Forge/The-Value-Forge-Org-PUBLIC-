@@ -1,0 +1,83 @@
+{{- /* How the publication works, in one figure: three cadences (the week, the
+       month, the standing record) and what passes between them. Rewritten 29 Oct
+       2026 from a pipeline diagram that showed only the weekly and monthly
+       articles: it left out the domain assessments, the grading and the
+       value-added time readings, so a reader could not see what the weeks are
+       supposed to add up to, or against what.
+
+       Not a Sankey, deliberately. A Sankey encodes conserved volume, and nothing
+       here flows in fixed proportions: a Signal does not become a fraction of a
+       pattern. The figure shows sequence and dependency instead, and every
+       number on it is counted from the site at build time, never typed. */ -}}
+{{- $sig := where site.RegularPages "Section" "signal" -}}
+{{- $syn := where site.RegularPages "Section" "synthesis" -}}
+{{- $mon := where site.RegularPages "Section" "monthly" -}}
+{{- $pats := 0 }}{{ with site.Data.patterns }}{{ $pats = len .patterns }}{{ end -}}
+{{- $read := 0 }}{{ $doms := 0 }}{{ with site.Data.vat_profile }}{{ range $k, $v := .domains }}{{ $read = add $read $v.read }}{{ $doms = add $doms 1 }}{{ end }}{{ end -}}
+{{- $snaps := 0 }}{{ with site.Data.vat_history }}{{ $snaps = len . }}{{ end -}}
+{{- $since := "" }}{{ with $sig }}{{ $since = (index (sort . "Date") 0).Date.Format "January 2006" }}{{ end -}}
+<figure class="cadence" aria-labelledby="cadence-cap">
+
+  <div class="cad-band">
+    <p class="cad-when">Every week</p>
+    <ol class="cad-steps" role="list">
+      <li class="cad-step cad-step--internal">
+        <h3 class="cad-name">Evidence scan</h3>
+        <p>New research, guidance and official reports in the three domains this publication covers, each labelled by type as it is found. Not published as it stands.</p>
+      </li>
+      <li class="cad-step">
+        <h3 class="cad-name"><a href="/signal/">Signals</a></h3>
+        <p class="cad-count">{{ len $sig }} published{{ with $since }} since {{ . }}{{ end }}</p>
+        <p>One finding each, published only if it clears the evidence bar.</p>
+      </li>
+      <li class="cad-step">
+        <h3 class="cad-name"><a href="/synthesis/">Synthesis</a></h3>
+        <p class="cad-count">{{ len $syn }} published</p>
+        <p>The week read across the domains this publication covers, and against what is already on the record.</p>
+      </li>
+    </ol>
+  </div>
+
+  <p class="cad-link"><span aria-hidden="true">↓</span> A month of Signals and Syntheses feeds each review</p>
+
+  <div class="cad-band">
+    <p class="cad-when">Every month</p>
+    <ol class="cad-steps" role="list">
+      <li class="cad-step">
+        <h3 class="cad-name"><a href="/monthly/">Monthly review</a></h3>
+        <p class="cad-count">{{ len $mon }} edition{{ if ne (len $mon) 1 }}s{{ end }}</p>
+        <p>The month's evidence in depth, set against systems abroad chosen on their outcomes, not their reputations.</p>
+      </li>
+      <li class="cad-step">
+        <h3 class="cad-name"><a href="/patterns/">Pattern register</a></h3>
+        <p class="cad-count">{{ $pats }} patterns</p>
+        <p>Claims that hold across domains and time. Each moves only on written tests, and every downgrade is published.</p>
+      </li>
+      <li class="cad-step">
+        <h3 class="cad-name"><a href="/method/value-added-time/">Value-added time profile</a></h3>
+        <p class="cad-count">{{ $snaps }} monthly snapshot{{ if ne $snaps 1 }}s{{ end }}</p>
+        <p>How far the evidence reaches towards what people would judge. A month's figures are never rewritten.</p>
+      </li>
+    </ol>
+  </div>
+
+  <p class="cad-link"><span aria-hidden="true">↑↓</span> Patterns are graded against the domain assessments; an assessment is revised only from outside evidence, never from the patterns that cite it</p>
+
+  <div class="cad-band">
+    <p class="cad-when">Standing</p>
+    <ol class="cad-steps cad-steps--two" role="list">
+      <li class="cad-step">
+        <h3 class="cad-name"><a href="/domain/">Domain assessments</a></h3>
+        <p class="cad-count">{{ $doms }} domains, each dated and versioned</p>
+        <p>The publication's reading of each field. Earlier versions are kept on the page.</p>
+      </li>
+      <li class="cad-step">
+        <h3 class="cad-name">The evidence beneath them</h3>
+        <p class="cad-count">{{ $read }} claims about the effect of care, each read against value-added time</p>
+        <p>Every claim graded for confidence by the method that suits it, and sourced.</p>
+      </li>
+    </ol>
+  </div>
+
+  <figcaption id="cadence-cap" class="cad-caption">How the publication works. The week produces findings; the month asks what they add up to; the standing record is what both are measured against. Every number is counted from the site when it is built. Everything published passes one translation check, which may change how a finding is worded but never what it says.</figcaption>
+</figure>

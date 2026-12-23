@@ -1,0 +1,16 @@
+{{- /* One set of section names for a domain's evidence (21 Nov 2026). Used by
+       the claims list (evidence/claims.html) and the graded entries
+       (domain-foundations.html), which until then named the same sections
+       differently; cold readers counted three naming schemes on one page.
+       A domain may override any title in `foundations.titles`. Context: the
+       domain's foundations map. Returns a dict, key to title. */ -}}
+{{- $t := merge (dict
+      "first_principles" "What practitioners take as self-evident, tested part by part"
+      "natural_history" "What happens to these patients without anything special being done"
+      "setting_harms" "What the care setting itself does, and how sure we are it is the cause"
+      "settled" "What the trials settle"
+      "experience" "How patients and carers experience it, and what they say matters"
+      "standards" "What the NHS standards ask, and whether anyone has tested them"
+      "abroad" "What other systems show, judged on outcomes"
+      "open" "Not settled, and held apart on purpose") ((. | default dict).titles | default dict) -}}
+{{- return $t -}}

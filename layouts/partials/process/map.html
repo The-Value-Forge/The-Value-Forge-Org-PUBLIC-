@@ -1,0 +1,95 @@
+{{- /* The production system as a process map (21 Nov 2026, at the editor's request,
+       in the swimlane notation of an operational process map). Drawn from the same
+       data as the step list below it (data/production_flow.yaml), so the two
+       cannot disagree. Each step that leaves a trace in the site's own data shows
+       when it last ran, worked out at every build: a step that stops running says
+       so by itself. Lanes are who does the work; columns are when. Arrows are
+       drawn by a small script once the page has laid out; without it the boxes
+       and their "leads to" lines still read in order. */ -}}
+{{- $d := site.Data.production_flow -}}
+{{- $now := now -}}
+{{- /* When each kind of output last appeared on the site. */ -}}
+{{- $last := dict -}}
+{{- with (where site.RegularPages "Section" "synthesis").ByDate.Reverse }}{{ $last = merge $last (dict "synthesis" (index . 0).Date) }}{{ end -}}
+{{- with (where site.RegularPages "Section" "monthly").ByDate.Reverse }}{{ $last = merge $last (dict "monthly" (index . 0).Date) }}{{ end -}}
+{{- $c := "" }}{{ range site.Data.corrections }}{{ if gt .date $c }}{{ $c = .date }}{{ end }}{{ end }}{{ with $c }}{{ $last = merge $last (dict "correction" (time .)) }}{{ end -}}
+{{- $sc := "" }}{{ range site.Data.evidence_scores.readings }}{{ if gt .date $sc }}{{ $sc = .date }}{{ end }}{{ end }}{{ with $sc }}{{ $last = merge $last (dict "scored" (time .)) }}{{ end -}}
+{{- $dc := "" }}{{ range partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" .) }}{{ range $k, $v := .Params.foundations }}{{ if reflect.IsSlice $v }}{{ range $v }}{{ range .confidence_history }}{{ if gt (string .date) $dc }}{{ $dc = string .date }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ with $dc }}{{ $last = merge $last (dict "decision" (time .)) }}{{ end -}}
+{{- $window := dict "synthesis" 9 "correction" 9 "scored" 9 "monthly" 40 "decision" 400 -}}
+{{- $lanes := slice (dict "k" "routine" "name" "Scheduled AI routines") (dict "k" "program" "name" "Programs, no AI") (dict "k" "ai" "name" "AI readers and reviewers") (dict "k" "editor" "name" "The editor") -}}
+{{- $laneOf := dict "routine" "routine" "program" "program" "readers" "ai" "reviewers" "ai" "editor" "editor" -}}
+{{- $names := dict }}{{ range $d.bands }}{{ range .steps }}{{ $names = merge $names (dict .id .name) }}{{ end }}{{ end -}}
+{{- $riskAt := dict }}{{ range $i, $r := $d.risks }}{{ $riskAt = merge $riskAt (dict $r.at (add $i 1)) }}{{ end -}}
+<figure class="pmap" aria-labelledby="pmap-cap">
+  <figcaption id="pmap-cap" class="pmap-cap">{{ $d.title }}: the process map</figcaption>
+  <p class="pmap-key"><span class="pmap-k pmap-k--task">Step</span><span class="pmap-k pmap-k--dec">Decision</span><span class="pmap-k pmap-k--running">Running</span><span class="pmap-k pmap-k--built">Built, not yet on schedule</span><span class="pmap-k pmap-k--stale">Has not run when expected</span><span class="pmap-k pmap-k--risk">1</span> a known risk, explained beneath</p>
+  <p class="pmap-note">A date is when the step's output last appeared in the site's data, read at the last build; a step that misses its expected time turns red by itself. A step marked <em>scheduled, no trace to read</em> leaves nothing on the site, so the map shows its schedule, not a sighting.</p>
+  <div class="pmap-scroll" tabindex="0" role="region" aria-label="Process map; scrolls sideways">
+  <div class="pmap-grid" style="--cols: {{ len $d.bands }}">
+    <div class="pmap-corner"></div>
+    {{- range $d.bands }}<div class="pmap-when">{{ .when }}</div>{{ end }}
+    {{- range $lanes }}{{ $lane := .k }}
+    <div class="pmap-lane">{{ .name }}</div>
+    {{- range $d.bands }}
+    <div class="pmap-cell">
+      {{- range .steps }}{{ if eq (index $laneOf .by) $lane }}
+      {{- $st := .status }}{{ $when := "" -}}
+      {{- with .ran }}{{ with index $last . }}{{ $when = . }}{{ end }}{{ end -}}
+      {{- if $when }}{{ $age := div ($now.Sub $when).Hours 24 }}{{ $w := index $window .ran -}}
+        {{- if and (eq $st "running") (gt $age $w) }}{{ $st = "stale" }}{{ else if and (eq $st "built") (le $age $w) (ne .ran "decision") }}{{ $st = "running" }}{{ end -}}
+      {{- end }}
+      <div class="pmap-node pmap-node--{{ $st }}{{ if eq .shape "decision" }} pmap-node--dec{{ end }}" id="pm-{{ .id }}" data-to="{{ delimit (.to | default slice) " " }}{{ with .yes }}{{ if index $names . }} {{ . }}{{ end }}{{ end }}{{ with .no }}{{ if index $names . }} {{ . }}{{ end }}{{ end }}">
+        {{- with index $riskAt .id }}<span class="pmap-risk" aria-label="Risk {{ . }}">{{ . }}</span>{{ end }}
+        {{ if eq .shape "decision" }}<span class="pmap-dec" aria-hidden="true">◇</span>{{ end }}<span class="pmap-name">{{ .name }}</span>
+        {{- if eq .shape "decision" }}
+        <span class="pmap-branch"><b>Yes</b> → {{ index $names .yes | default .yes }}</span>
+        <span class="pmap-branch"><b>No</b> → {{ index $names .no | default .no }}</span>
+        {{- end }}
+        <span class="pmap-st">{{ if eq .by "editor" }}As needed{{ else if and (eq $st "running") (not $when) }}Scheduled · no trace to read{{ else if eq $st "running" }}Running{{ else if eq $st "built" }}Built{{ else if eq $st "stale" }}Not run when expected{{ else if eq $st "planned" }}Planned{{ end }}{{ with $when }} · last {{ .Format "2 Jan" }}{{ end }}</span>
+      </div>
+      {{- end }}{{ end }}
+    </div>
+    {{- end }}
+    {{- end }}
+    <svg class="pmap-arrows" aria-hidden="true"><defs><marker id="pm-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs></svg>
+  </div>
+  </div>
+  <ol class="pmap-risks" role="list">
+    {{- range $i, $r := $d.risks }}<li><span class="pmap-risk">{{ add $i 1 }}</span> <b>{{ index $names $r.at }}.</b> {{ $r.text }}</li>{{ end }}
+  </ol>
+  <table class="pmap-title" aria-label="About this map">
+    <tr><th>Process</th><td>{{ $d.title }}</td></tr>
+    <tr><th>Version</th><td>{{ $d.version }}</td></tr>
+    <tr><th>Drawn from</th><td>The site's data, at its last build: {{ $now.Format "2 January 2006" }}</td></tr>
+  </table>
+</figure>
+<script>
+(function () {
+  var fig = document.currentScript.previousElementSibling;
+  if (!fig || !fig.classList.contains('pmap')) return;
+  var box = fig.querySelector('.pmap-scroll'), grid = fig.querySelector('.pmap-grid'), svg = fig.querySelector('.pmap-arrows');
+  function draw() {
+    while (svg.lastChild && svg.lastChild.tagName !== 'defs') svg.removeChild(svg.lastChild);
+    var g = grid.getBoundingClientRect();
+    svg.setAttribute('width', grid.scrollWidth); svg.setAttribute('height', grid.scrollHeight);
+    grid.querySelectorAll('.pmap-node[data-to]').forEach(function (a) {
+      (a.dataset.to || '').split(' ').filter(Boolean).forEach(function (id) {
+        var b = document.getElementById('pm-' + id); if (!b) return;
+        var r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+        var x1, y1, x2, y2;
+        if (r2.left >= r1.right - 4) { x1 = r1.right; y1 = r1.top + r1.height / 2; x2 = r2.left; y2 = r2.top + r2.height / 2; }
+        else if (r2.top >= r1.bottom - 4) { x1 = r1.left + r1.width / 2; y1 = r1.bottom; x2 = r2.left + r2.width / 2; y2 = r2.top; }
+        else if (r2.bottom <= r1.top + 4) { x1 = r1.left + r1.width / 2; y1 = r1.top; x2 = r2.left + r2.width / 2; y2 = r2.bottom; }
+        else { x1 = r1.left; y1 = r1.top + r1.height / 2; x2 = r2.right; y2 = r2.top + r2.height / 2; }
+        x1 -= g.left; x2 -= g.left; y1 -= g.top; y2 -= g.top;
+        var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        var mx = (x1 + x2) / 2;
+        p.setAttribute('d', Math.abs(y1 - y2) < 2 || Math.abs(x1 - x2) < 2 ? 'M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 : 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2);
+        p.setAttribute('marker-end', 'url(#pm-head)');
+        svg.appendChild(p);
+      });
+    });
+  }
+  draw(); window.addEventListener('resize', draw); if (document.fonts) document.fonts.ready.then(draw);
+})();
+</script>

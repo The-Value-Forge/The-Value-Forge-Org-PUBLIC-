@@ -1,0 +1,25 @@
+{{- /* The visual key to the rating blocks: what full, half and empty mean, and
+       which criterion each of the five blocks in a row stands for. Used on the
+       domain pages, the Signal block and the scoring page. Context: a dict with
+       optional "open" (bool) to show it expanded. */ -}}
+<details class="evk"{{ if .open }} open{{ end }}>
+  <summary class="evk-sum">How to read the blocks</summary>
+  <ul class="evk-states" role="list">
+    <li><span class="evc-bar" aria-hidden="true"><i class="s2"></i></span> <b>Full</b> met (2 of 2)</li>
+    <li><span class="evc-bar" aria-hidden="true"><i class="s1"></i></span> <b>Half</b> met in part (1 of 2)</li>
+    <li><span class="evc-bar" aria-hidden="true"><i class="s0"></i></span> <b>Empty</b> not met (0 of 2)</li>
+  </ul>
+  <div class="evk-rows">
+    {{- range slice (dict "k" "Evidence" "q" "Can the paper be trusted?" "c" (slice "Design fits the question" "Risk of bias" "Precision" "Consistency" "How we read it")) (dict "k" "Signal strength" "q" "Should it change what you think?" "c" (slice "Population and setting" "Was the person asked?" "Against the baseline" "Against what we have published" "Size that matters")) }}
+    <div class="evk-row">
+      <p class="evk-k">{{ .k }} <span>{{ .q }}</span></p>
+      <ol class="evk-list" role="list">
+        {{- range $i, $c := .c }}
+        <li><span class="evc-bar" aria-hidden="true">{{ range seq 0 4 }}<i{{ if eq . $i }} class="s2"{{ end }}></i>{{ end }}</span><span>{{ $c }}</span></li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+  </div>
+  <p class="evk-note">Evidence also has a band and a total out of 10, shown after its blocks. Signal strength has no total: its five blocks are five separate questions, and a zero names its criterion and why. <a href="/method/scoring/">What each criterion asks</a>. <a href="/method/reading/">Every mark on one page</a>.</p>
+</details>

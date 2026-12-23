@@ -1,0 +1,123 @@
+{{- /* The Loom (T-83), drawn from the archive at build time. Used by the front
+       page and, at full width with its record beneath, by /patterns/timeline/.
+       Context: dict "signals" "monthlies" "patterns" "domains", and optional
+       "full" (true on the timeline page: wider canvas, link to the timeline
+       dropped from the key). Patterns arrive already graded
+       (patterns/graded.html), so their marks show the status the site shows. */ -}}
+{{- $signals := .signals -}}{{- $monthlies := .monthlies -}}{{- $patterns := .patterns -}}{{- $domains := .domains -}}
+{{- $full := .full | default false -}}
+{{- $sorted := $signals.ByDate -}}
+{{- $first := (index (first 1 $sorted) 0).Date -}}
+{{- $last := (index (last 1 $sorted) 0).Date -}}
+{{- $t0 := time (printf "%d-%02d-01" $first.Year (int $first.Month)) -}}
+{{- $t1 := $last.AddDate 0 0 9 -}}
+{{- $span := float (sub $t1.Unix $t0.Unix) -}}
+{{- $W := cond $full 1600.0 1000.0 -}}{{- $PAD := 14.0 -}}
+{{- $laneTop := 96 -}}{{- $laneH := 46 -}}
+{{- $axisY := add $laneTop (mul $laneH 5) 8 -}}
+{{- $H := add $axisY 30 -}}
+{{- /* per-date counts, so signals published together fan out instead of stacking */ -}}
+{{- $perDate := dict -}}
+{{- range $sorted }}{{ $k := .Date.Format "2006-01-02" }}{{ $perDate = merge $perDate (dict $k (add (index $perDate $k | default 0) 1)) }}{{ end -}}
+{{- $seen := dict -}}
+
+{{- $sigCounts := dict -}}
+    <figure class="loom{{ if $full }} loom--full{{ end }}" data-loom>
+      <div class="loom-lanes" aria-hidden="true">
+        <span class="loom-lane-label loom-lane-label--pat" style="top: {{ div (mul 34 100.0) $H }}%">Patterns</span>
+        {{- range $i, $d := $domains }}
+        <span class="loom-lane-label" style="top: {{ div (mul (add $laneTop (mul $i $laneH) (div $laneH 2)) 100.0) $H }}%"><b>{{ $d.code }}</b> {{ $d.name }}</span>
+        {{- end }}
+      </div>
+      <div class="loom-scroll" tabindex="0" role="group" aria-label="Timeline of every published signal by domain, scrollable">
+        <div class="loom-canvas">
+        <svg class="loom-svg" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-labelledby="loom-desc">
+          <desc id="loom-desc">{{ len $signals }} signals published between {{ $first.Format "January 2006" }} and {{ $last.Format "January 2006" }}, plotted by date across five clinical domains, with {{ len $patterns }} cross-domain patterns marked in the month each first appeared.</desc>
+
+          {{- /* month bands and axis */ -}}
+          {{- $months := add (mul (sub $t1.Year $t0.Year) 12) (sub (int $t1.Month) (int $t0.Month)) 1 -}}
+          {{- range $mi := seq 0 (sub $months 1) }}
+          {{- $ms := $t0.AddDate 0 $mi 0 -}}
+          {{- $me := $ms.AddDate 0 1 0 -}}
+          {{- $x0 := add $PAD (mul (div (float (sub $ms.Unix $t0.Unix)) $span) (sub $W (mul 2 $PAD))) -}}
+          {{- $x1 := math.Min (add $PAD (mul (div (float (sub $me.Unix $t0.Unix)) $span) (sub $W (mul 2 $PAD)))) (sub $W $PAD) -}}
+          {{- if modBool $mi 2 }}<rect class="loom-band" x="{{ $x0 }}" y="0" width="{{ sub $x1 $x0 }}" height="{{ $axisY }}"/>{{ end }}
+          <line class="loom-tick" x1="{{ $x0 }}" x2="{{ $x0 }}" y1="{{ sub $laneTop 14 }}" y2="{{ add $axisY 6 }}"/>
+          <text class="loom-month" x="{{ add $x0 6 }}" y="{{ add $axisY 20 }}">{{ upper ($ms.Format "Jan") }}</text>
+          {{- /* a month with a published edition carries its mark on the axis */ -}}
+          {{- range $ei, $e := $monthlies.ByDate }}{{ if eq ($e.Date.Format "2006-01") ($ms.Format "2006-01") }}
+          <a href="{{ $e.RelPermalink }}" tabindex="-1"><title>Monthly review, edition {{ add $ei 1 }} — {{ $e.Title }}</title><text class="loom-ed" x="{{ add $x0 6 }}" y="{{ sub $laneTop 18 }}">ED. {{ add $ei 1 }}</text></a>
+          {{- end }}{{ end }}
+          {{- end }}
+
+          {{- /* lane guides */ -}}
+          {{- range $i, $d := $domains }}
+          <line class="loom-lane" x1="0" x2="{{ $W }}" y1="{{ add $laneTop (mul $i $laneH) (div $laneH 2) }}" y2="{{ add $laneTop (mul $i $laneH) (div $laneH 2) }}"/>
+          {{- end }}
+
+          {{- /* signals */ -}}
+          {{- range $sorted }}
+          {{- $k := .Date.Format "2006-01-02" -}}
+          {{- $n := index $perDate $k -}}
+          {{- $j := index $seen $k | default 0 -}}
+          {{- $seen = merge $seen (dict $k (add $j 1)) -}}
+          {{- $x := add (add $PAD (mul (div (float (sub .Date.Unix $t0.Unix)) $span) (sub $W (mul 2 $PAD)))) (mul (sub (float $j) (div (float (sub $n 1)) 2)) 3.2) -}}
+          {{- $lanes := slice -}}
+          {{- $ds := partial "as-slice.html" .Params.domain -}}
+          {{- range $di, $d := $domains }}{{ if in $ds $d.slug }}{{ $lanes = $lanes | append (add $laneTop (mul $di $laneH) (div $laneH 2)) }}{{ $sigCounts = merge $sigCounts (dict $d.slug (add (index $sigCounts $d.slug | default 0) 1)) }}{{ end }}{{ end -}}
+          {{- if $lanes }}
+          <a class="loom-sig{{ if gt (len $lanes) 1 }} loom-sig--x{{ end }}" href="{{ .RelPermalink }}" tabindex="-1">
+            <title>{{ .Date.Format "2 Jan 2006" }} — {{ .Title }}</title>
+            {{- if gt (len $lanes) 1 }}
+            {{- /* The seam breaks where it crosses a lane the signal does NOT cover, so
+                   a Frailty-and-OPAT finding never reads as touching Psychology. */ -}}
+            {{- $lo := index (sort $lanes) 0 -}}{{- $hi := index (last 1 (sort $lanes)) 0 -}}
+            {{- $from := $lo -}}
+            {{- range $di, $d := $domains }}{{ $ly := add $laneTop (mul $di $laneH) (div $laneH 2) }}{{ if and (gt $ly $lo) (lt $ly $hi) (not (in $ds $d.slug)) }}
+            <line x1="{{ $x }}" x2="{{ $x }}" y1="{{ $from }}" y2="{{ sub $ly 7 }}"/>{{ $from = add $ly 7 }}{{ end }}{{ end }}
+            <line x1="{{ $x }}" x2="{{ $x }}" y1="{{ $from }}" y2="{{ $hi }}"/>
+            {{- end }}
+            {{- range $lanes }}<circle cx="{{ $x }}" cy="{{ . }}" r="3.1"/>{{ end }}
+          </a>
+          {{- end }}
+          {{- end }}
+
+          {{- /* pattern register: one mark per pattern, in its first month, stacked */ -}}
+          {{- $pstack := dict -}}
+          {{- range $patterns }}
+          {{- $fa := .first_appeared | default "" -}}
+          {{- if $fa }}
+          {{- $pm := time (printf "%s-01" $fa) -}}
+          {{- $pi := index $pstack $fa | default 0 -}}
+          {{- $pstack = merge $pstack (dict $fa (add $pi 1)) -}}
+          {{- $px := add $PAD (mul (div (float (sub $pm.Unix $t0.Unix)) $span) (sub $W (mul 2 $PAD))) 10 (mul (mod $pi 6) 13) -}}
+          {{- $py := sub 40 (mul (div $pi 6) 13) -}}
+          <a class="loom-pat loom-pat--{{ .status }}" href="/patterns/{{ lower .id }}/" tabindex="-1">
+            <title>{{ .id }} · {{ .status }} — {{ .title }}</title>
+            {{- /* Same shape language as patterns/status.html: filled = established,
+                   half = qualified, ring = provisional, dashed ring = emerging,
+                   struck ring = discarded. Shape carries the state, not colour. */}}
+            <circle cx="{{ $px }}" cy="{{ $py }}" r="4"/>
+            {{- if eq .status "qualified" }}<path class="loom-pat-half" d="M{{ $px }} {{ sub $py 4 }}A4 4 0 0 0 {{ $px }} {{ add $py 4 }}Z"/>{{ end }}
+            {{- if eq .status "discarded" }}<line x1="{{ sub $px 3 }}" y1="{{ add $py 3 }}" x2="{{ add $px 3 }}" y2="{{ sub $py 3 }}"/>{{ end }}
+          </a>
+          {{- end }}
+          {{- end }}
+          <line class="loom-now" x1="{{ sub $W $PAD }}" x2="{{ sub $W $PAD }}" y1="{{ sub $laneTop 14 }}" y2="{{ add $axisY 6 }}"/>
+        </svg>
+        <div class="loom-cover" aria-hidden="true"><span class="loom-cursor"></span></div>
+        </div>
+      </div>
+      <figcaption class="loom-key">
+        <span><i class="k-dot"></i>Signal</span>
+        <span><i class="k-seam"></i>Spans domains</span>
+        <span><i class="k-pat k-pat--established"></i>Pattern, established</span>
+        <span><i class="k-pat k-pat--qualified"></i>Qualified</span>
+        <span><i class="k-pat k-pat--provisional"></i>Provisional</span>
+        <span><i class="k-pat k-pat--discarded"></i>Discarded</span>
+        {{- if not $full }}
+        <a href="/patterns/timeline/">Open the full timeline <span class="arr" aria-hidden="true">→</span></a>
+        {{- end }}
+      </figcaption>
+    </figure>
+    <script>(function(){var f=document.currentScript.previousElementSibling;var s=f.querySelector('.loom-scroll');if(s&&s.scrollWidth>s.clientWidth)s.scrollLeft=s.scrollWidth;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;f.classList.add('is-armed');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){f.classList.add('is-drawn');o.disconnect();}},{threshold:.35}).observe(f);})();</script>

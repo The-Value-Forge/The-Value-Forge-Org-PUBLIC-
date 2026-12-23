@@ -1,0 +1,115 @@
+{{- /* The value-added time profile, rendered from data/vat_profile.json, which
+       scripts/vat_profile.py computes from the VAT readings stored with each claim
+       (paper 1, sections 7 to 9). Nothing here is typed by hand: CI fails if the
+       JSON no longer matches the readings. Counts only, never a score (rule 5).
+
+       {{< vat-profile >}}            the per-domain and register table
+       {{< vat-profile "history" >}}  the month-by-month headline series
+       {{< vat-profile "signals" >}}  the published-Signal series, honest when unread */ -}}
+{{- /* Withdrawn from the reader's view, November 2026 (the editor, 10 November:
+       the ladder and the per-domain counts read as a ranking). The data and
+       the script stay until the weekly chain stops writing readings. */ -}}
+{{- $p := site.Data.vat_profile -}}
+{{- if site.Data.evidence_scores -}}
+{{- else -}}
+{{- $mode := .Get 0 | default "table" -}}
+{{- $names := dict }}{{ range partial "domains/list.html" . }}{{ $names = merge $names (dict .code .name) }}{{ end -}}
+{{- if not $p -}}
+<p><em>The profile has not been computed yet.</em></p>
+{{- else if eq $mode "table" -}}
+<div class="vat-profile" role="region" aria-label="Value-added time profile" tabindex="0">
+<table class="vat-profile__table">
+  <caption>How far the evidence behind each domain's claims reaches towards the person. Effect claims only; counts, not a score.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Evidence base</th>
+      <th scope="col">Claims read</th>
+      <th scope="col">Person-judged outcome shown</th>
+      <th scope="col">Measured, not shown</th>
+      <th scope="col">Never measured</th>
+      <th scope="col">Highest rung reached (person · harm · place · function · process · none)</th>
+      <th scope="col">Time cost reduced</th>
+      <th scope="col">Carers measured</th>
+      <th scope="col">Results by deprivation or frailty</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{- $rows := slice -}}
+    {{- range $k, $v := $p.domains }}{{ $rows = $rows | append (dict "id" $k "name" (index $names $k | default $k) "link" (printf "/domain/%s/" (lower $k)) "v" $v) }}{{ end -}}
+    {{- $rows = $rows | append (dict "id" "Register" "name" "Pattern register" "link" "/patterns/" "v" $p.patterns) -}}
+    {{- range $rows }}
+    {{- $v := .v }}
+    <tr>
+      <th scope="row"><a href="{{ .link }}">{{ .name }}</a>{{ if ne .id "Register" }} <span class="vat-profile__id">{{ .id }}</span>{{ end }}</th>
+      <td>{{ $v.read }}{{ with $v.unread }} <span class="vat-profile__unread">({{ . }} unread)</span>{{ end }}</td>
+      <td>{{ index $v.person "shown" }}</td>
+      <td>{{ index $v.person "not_shown" }}</td>
+      <td>{{ index $v.person "unmeasured" }}</td>
+      <td class="vat-profile__ladder">{{ index $v.reaches "person" }} · {{ index $v.reaches "harm" }} · {{ index $v.reaches "place" }} · {{ index $v.reaches "function" }} · {{ index $v.reaches "process" }} · {{ index $v.reaches "none" }}</td>
+      <td>{{ index $v.cost "reduced" }}</td>
+      <td>{{ index $v.carers "measured" }}</td>
+      <td>{{ index $v.equity "stratified" }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>
+<ul class="vat-profile__headlines">
+  {{- range $k, $v := $p.domains }}
+  <li><strong>{{ index $names $k | default $k }}.</strong> {{ $v.headline.statement }}</li>
+  {{- end }}
+  <li><strong>Pattern register.</strong> {{ $p.patterns.headline.statement }}</li>
+</ul>
+{{- else if eq $mode "domain" -}}
+{{- /* One domain's profile as a sentence, for its own page: {{< vat-profile "domain" "D01" >}} */ -}}
+{{- $id := .Get 1 -}}
+{{- with index $p.domains $id -}}
+<p class="vat-profile__inline"><strong>Read against the <a href="/method/value-added-time/">value-added time</a> standard:</strong> {{ .read }} claim(s) about the effect of care have been read. {{ .headline.statement }} Their evidence reaches what the person would judge for {{ index .reaches "person" }}, harms the person experiences for {{ index .reaches "harm" }}, being alive and at home for {{ index .reaches "place" }}, daily function for {{ index .reaches "function" }}, and only system measures or nothing for {{ add (index .reaches "process") (index .reaches "none") }}. Carers were measured for {{ index .carers "measured" }}, and results exist for frail or deprived groups for {{ index .equity "stratified" }}.</p>
+{{- end -}}
+{{- else if eq $mode "history" -}}
+{{- $h := site.Data.vat_history -}}
+{{- if $h -}}
+<div class="vat-profile" role="region" aria-label="Value-added time profile over time" tabindex="0">
+<table class="vat-profile__table">
+  <caption>For each month: of the claims graded moderate or high, how many show an outcome the person would judge. A snapshot is never rewritten once its month has closed.</caption>
+  {{- $cols := slice }}{{ range $m, $s := $h }}{{ if not $cols }}{{ range $k, $_ := $s.domains }}{{ $cols = $cols | append $k }}{{ end }}{{ end }}{{ end }}
+  <thead><tr><th scope="col">Month</th>{{ range $cols }}<th scope="col">{{ . }}</th>{{ end }}<th scope="col">Register</th></tr></thead>
+  <tbody>
+    {{- range $m, $s := $h }}
+    <tr>
+      <th scope="row">{{ (time (printf "%s-01" $m)).Format "January 2006" }}</th>
+      {{- range $k, $d := $s.domains }}<td>{{ $d.headline.person_shown }} of {{ $d.headline.strong_claims }}</td>{{ end }}
+      <td>{{ $s.patterns.headline.person_shown }} of {{ $s.patterns.headline.strong_claims }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>
+{{- else -}}
+<p><em>No monthly snapshot has been recorded yet.</em></p>
+{{- end -}}
+{{- else if eq $mode "signals" -}}
+{{- $read := 0 -}}{{- $months := 0 -}}
+{{- range $m, $v := $p.publication }}{{ $months = add $months 1 }}{{ if eq $v.status "read" }}{{ $read = add $read 1 }}{{ end }}{{ end -}}
+{{- if eq $read 0 -}}
+<p class="vat-profile__pending">Of {{ $months }} months of published Signals, none yet carries a VAT reading. This series is <strong>not yet read</strong>, which is not the same as zero. It begins when the routines that write each Signal record a reading for it.</p>
+{{- else -}}
+<div class="vat-profile" role="region" aria-label="Published Signals by month" tabindex="0">
+<table class="vat-profile__table">
+  <caption>Signals published each month, by the highest rung their evidence reached.</caption>
+  <thead><tr><th scope="col">Month</th><th scope="col">Signals</th><th scope="col">Read</th><th scope="col">Person shown</th><th scope="col">person · harm · place · function · process · none</th></tr></thead>
+  <tbody>
+    {{- range $m, $v := $p.publication }}
+    <tr>
+      <th scope="row">{{ (time (printf "%s-01" $m)).Format "January 2006" }}</th>
+      <td>{{ $v.claims }}</td><td>{{ if eq $v.status "read" }}{{ $v.read }}{{ else }}not yet read{{ end }}</td>
+      <td>{{ index $v.person "shown" }}</td>
+      <td class="vat-profile__ladder">{{ index $v.reaches "person" }} · {{ index $v.reaches "harm" }} · {{ index $v.reaches "place" }} · {{ index $v.reaches "function" }} · {{ index $v.reaches "process" }} · {{ index $v.reaches "none" }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>
+{{- end -}}
+{{- end -}}
+{{- end -}}

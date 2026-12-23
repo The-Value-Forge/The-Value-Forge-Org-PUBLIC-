@@ -1,0 +1,55 @@
+# The pattern lifecycle, as the site explains it to readers.
+# Repo-owned and editorial — NOT pipeline-owned (data/patterns.json is).
+# Every definition here restates the published grading rules at
+# /patterns/grading/ (content/patterns/grading.md, "What each status means"),
+# which the translator (v4.5 on) and slot 4 (v10.6 on) both grade against.
+# The two must say the same thing: on 29 Oct 2026 this file still described
+# "established" as "all three tests" while the rules page listed four, so a
+# reader got two definitions of one word. Change both in the same PR — the
+# register page, every pattern page and the front-page ledger read this file.
+#
+# rank orders the climb; direction says whether a move INTO the state is a
+# promotion (up), an entry, or a published downgrade (down).
+states:
+  - key: emerging
+    label: Emerging
+    direction: entry
+    rank: 0
+    short: One fitting source, being watched.
+    long: One fitting source, at any confidence. The register is watching it; it is not yet a pattern.
+  - key: provisional
+    label: Provisional
+    direction: entry
+    rank: 1
+    short: On the register, not yet meeting the tests for established.
+    long: Every pattern enters here, never higher, and most live here. Its confidence is usually low or very low, and its first entry names the result that would prove it wrong. The publication's own inferences stay here until outside evidence moves them.
+  - key: established
+    label: Established
+    direction: up
+    rank: 2
+    short: Moderate or high confidence on every claim, read in two monthly reviews, every domain earned, the rival explanation answered.
+    long: Promoted only when every one of those four tests is met, and the promotion names what earned it.
+  - key: qualified
+    label: Qualified
+    direction: down
+    rank: 1
+    short: Narrowed — evidence limits where or how far it holds.
+    long: A published downgrade. The pattern stands, but on a narrower claim, and the narrowing is stated.
+  - key: contested
+    label: Contested
+    direction: down
+    rank: 1
+    short: Credible contrary evidence is on the record.
+    long: A published downgrade. A source at least as strong points the other way and has not been answered within a month.
+  - key: discarded
+    label: Discarded
+    direction: down
+    rank: 0
+    short: The evidence now favours the opposite, or every outside source it cites has been read and none fits. Kept on the register.
+    long: A published downgrade. A source nobody has read is a reason to read it, never to discard. Nothing is deleted; a discarded pattern stays so decisions built on it can be revisited.
+  - key: superseded
+    label: Superseded
+    direction: down
+    rank: 0
+    short: Replaced by a later pattern.
+    long: Kept on the register, pointing to what replaced it.

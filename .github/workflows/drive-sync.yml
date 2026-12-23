@@ -1,0 +1,396 @@
+name: Drive → GitHub sync
+
+# ─────────────────────────────────────────────────────────────────────────────
+# NOTE FOR READERS OF THE PUBLIC REPOSITORY
+#
+# This file is published so the pipeline that produces the site is inspectable —
+# it is the real workflow, not a sanitised illustration. But it does NOT run
+# here. This repository is a published mirror; the live pipeline runs in the
+# private working repository, which holds the Drive credentials.
+#
+# In the working repo this is scheduled daily:
+#
+#     schedule:
+#       - cron: '0 7 * * *'   # daily 07:00 UTC
+#
+# That trigger is deliberately removed in this copy. Left in, the cron fires
+# here every day, finds no GDRIVE_SERVICE_ACCOUNT_KEY / GDRIVE_FOLDER_ID and
+# fails.
+#
+# workflow_dispatch is kept: on a public repo only users with write access can
+# trigger it, so a visitor cannot run it.
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  workflow_dispatch:  # manual only — see the note above
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      # To start the tests workflow on main after publishing (21 Dec 2026).
+      actions: write
+      # `pull-requests: write` stood here from 12 to 24 September 2026, for the
+      # hold path that committed an editorial cycle to a pipeline/cycle-* branch
+      # and opened a PR. That path is gone and so is the grant: nothing in this
+      # workflow opens a pull request any more. Restoring it needs the
+      # repository setting too — see the 403 note in CLAUDE.md, which is the
+      # part no file here can observe.
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history: the hold step runs the test suite, and its reference
+          # check resolves commits (tests.yml checks out the same way).
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Drive client
+        # pyyaml is installed here, not only in the change step: that step exits early on
+        # the six days a week Drive has nothing new, and validate_cycle.py's register-grading
+        # check needs yaml on every run. Installing it only on changed days turned the sync
+        # red on every quiet day (run 40192620855, 25 Oct 2026: "No module named 'yaml'").
+        run: pip install --quiet google-api-python-client google-auth pyyaml
+
+      - name: Sync Drive output folder
+        id: drive_sync
+        env:
+          GDRIVE_SERVICE_ACCOUNT_KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/drive_sync.py
+
+      - name: Sync Art Pool (assign + download curated images)
+        env:
+          GDRIVE_SERVICE_ACCOUNT_KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+          ART_POOL_FOLDER_ID: ${{ secrets.ART_POOL_FOLDER_ID }}
+        run: python scripts/art_sync.py
+
+      # ---- Change gate: does this cycle publish itself, or get a look first? ----
+      # Added 12 Sep 2026. Until then there was no separation between changing
+      # the pipeline and publishing with it: a routine went live by being pasted
+      # into production, and its FIRST run reached the public site automatically
+      # the next morning, unreviewed. The riskiest run of any change was the
+      # least supervised one. That is what turned a bad run into a corrupted
+      # publication. Reasoning in full: scripts/change_gate.py.
+      - name: Stage, then note what this cycle needs read closely
+        id: gate
+        run: |
+          git config user.name "TVF Pipeline Bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          git add content/signal/ content/synthesis/ content/monthly/ \
+                  data/patterns.json data/card_art.json \
+                  assets/images/cards/
+          # Correction notes from slot 9 (4 Nov 2026). Guarded, because `git add`
+          # on a path that does not exist fails the step, and most days there are none.
+          if [ -d data/corrections ]; then git add data/corrections/; fi
+          if git diff --staged --quiet; then
+            echo "No changes - Drive output folder unchanged since last run."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "notices=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          # The value-added time profile counts every published Signal by month, so a
+          # sync that adds content must regenerate it in the same commit or the
+          # committed profile goes stale (paper 1, section 9.2). It never blocks the
+          # sync: a malformed reading is reported by the script and by validate_cycle.
+          python3 scripts/vat_profile.py --write > /dev/null || true
+          # The scored-paper data copies each Signal's title, so a title the sync
+          # changes leaves it stale and the next push fails its render check
+          # (26 Nov 2026: a corrected Signal title from Drive on 23 November).
+          # Re-rendered here for the same reason as the profile; never blocks.
+          python3 scripts/evidence_ledger.py render data/evidence_scores.json > /dev/null || true
+          git add data/vat_profile.json data/vat_history.json data/evidence_scores.json
+          echo "count=$(git diff --staged --name-only | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "files=$(git diff --staged --name-only | paste -sd, -)" >> "$GITHUB_OUTPUT"
+          echo "cycle=$(git diff --staged --name-only | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1)" >> "$GITHUB_OUTPUT"
+          pip install --quiet pyyaml
+          python3 scripts/change_gate.py \
+            --staged "$(git diff --staged --name-only | paste -sd, -)" \
+            --github-output
+
+      # ---- Leave out any file that would turn main's own tests red (7 Dec 2026) ----
+      # The sync used to check what it published only AFTER pushing it. On 5
+      # December a Signal with a malformed confidence field reached main, every
+      # push was refused until a session repaired it, and Sunday's scoring run
+      # stopped at its green-main check and lost the week. This step runs the
+      # whole tests.yml suite on main plus this run's files BEFORE the push, and
+      # leaves out only a file that fails on its own; the rest publishes today.
+      # A left-out file stays in Drive and publishes on the first run after its
+      # Drive original is repaired. scripts/sync_hold.py has the full rules,
+      # including the cases where it publishes everything, as before.
+      - name: Leave out files that would break main's tests
+        id: hold
+        if: steps.gate.outputs.changed == 'true'
+        run: python3 scripts/sync_hold.py --github-output
+
+      # EVERY cycle publishes. There is no hold path any more. A single file that
+      # would break main's tests is left out by the step above; the cycle is not.
+      #
+      # There was one from 12 to 24 September 2026: an editorial cycle went to a
+      # pipeline/cycle-* branch and reached the site only when a reviewer merged
+      # the PR. On 18 September nothing merged it — the reviewer was refused on a
+      # usage limit before it ran a token — and the site served nine-day-old
+      # content until the owner noticed by looking at it. A hold nobody clears is
+      # indistinguishable from a pipeline that has died, and it is the failure
+      # that makes no noise.
+      #
+      # The checking did not go anywhere: the two guards below still turn this run
+      # RED, which is what the watcher looks for. What went is the hold.
+      - name: Publish
+        if: steps.hold.outputs.changed == 'true'
+        run: |
+          git commit -m "sync: ${{ steps.hold.outputs.count }} file(s) from Drive output folder [$(date -u +%Y-%m-%dT%H:%MZ)]"
+          git push
+
+      # A push made with the workflow's own token starts no other workflow, so
+      # nothing tested main after a sync: the last run on main was a week old when
+      # the 20 December scoring run found it red. workflow_dispatch is the
+      # exception GitHub allows. This never fails the sync, whose content is
+      # already live; the tests report for themselves.
+      - name: Start the tests on main
+        if: steps.hold.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tests.yml --ref main || echo "::warning::Could not start the tests on main."
+
+      # Not a failure, and deliberately not red: this is the reviewer's reading
+      # list for a cycle that is already live, not a problem with the run.
+      #
+      # THE TEXT ARRIVES THROUGH `env:`, NEVER THROUGH ${{ }} INSIDE `run:`.
+      # GitHub pastes ${{ }} into the script as raw text before bash parses it,
+      # so the first version of this step executed its own message: the notice
+      # "has no `activated:` date" ran `activated:` as a command, dropped the
+      # word, and stayed green. The same text carries artefact FILENAMES from
+      # Drive, so a filename containing $(...) would have run as code on a
+      # runner holding contents: write. An environment variable is data to
+      # bash, not code. Caught on 24 Sep 2026 by a cold re-read, before this
+      # step ever ran on main.
+      - name: What to read closely in this cycle
+        if: steps.gate.outputs.changed == 'true' && steps.gate.outputs.notices == 'true'
+        env:
+          NOTICE_TEXT: ${{ steps.gate.outputs.notice_text }}
+        run: |
+          echo "::notice::PUBLISHED, AND WORTH A CLOSE READ — ${NOTICE_TEXT} The cycle is live; the weekly review reads it on the site and repairs the Drive original if anything is wrong."
+
+      # ---- Alerting (runs AFTER the commit so good content always lands) ----
+      # WHO READS A RED RUN (23 December 2026). It used to be the editor, by GitHub's
+      # email. He asked for faults to go to a session instead, so the watcher reads
+      # every red run since its last look and the Monday repair does the same
+      # (docs/translation/ROUTINE-pipeline-watcher-v6.md). Red once is enough only
+      # because they do not stop at the newest run.
+      # GitHub only emails on a FAILED run; annotations alone leave the run
+      # green and silent — how the 19-Jun break stayed invisible for 13 days.
+
+      # THE CANARY MEASURES THE PUBLISHED BRANCH, NOT THE WORKING TREE
+      # (rewritten 21 Sep 2026, after it stayed green through a week in which
+      # the site published nothing).
+      #
+      # It used to `ls content/` in the RUNNER'S tree — which is main plus
+      # whatever this run just fetched from Drive. That was exactly right until
+      # 12 September, because back then everything fetched was also published:
+      # the sync committed straight to main, so "newest file I fetched" and
+      # "newest file on the site" were the same number.
+      #
+      # The change gate broke that equivalence and nothing here was updated. A
+      # held cycle is fetched, staged, committed to a pipeline/cycle-* branch
+      # and NOT published — so the canary saw the 18 September synthesis in its
+      # own tree, measured it at two days old, and passed, while the deployed
+      # site still showed 11 September. the editor found out by looking at the
+      # website. The one alarm built to make "content stops appearing"
+      # non-silent was blind to the single most likely way content now stops
+      # appearing, because the gate changed the premise underneath it.
+      #
+      # The shape, and it is this repo's own: a check stays green not because it
+      # is wrong but because what it measures stopped being what it means. So
+      # ask of every check here what it would have to be true for it to keep
+      # passing while the thing it guards has failed.
+      #
+      # Two questions now, because they have two different causes:
+      #   ARRIVING  — is Drive still producing cycles? (upstream: translator,
+      #               slots 2/3, Drive readable). Measured on the tree.
+      #   PUBLISHED — is any of it actually on the site? (downstream: a held
+      #               cycle nobody merged). Measured on origin/main, which is
+      #               what Netlify deploys.
+      - name: Content freshness canary (weekly cycle heartbeat)
+        run: |
+          age_of() {   # newest YYYY-MM-DD in a newline-separated list of names
+            d=$(grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1)
+            [ -z "$d" ] && { echo ""; return; }
+            echo "$d $(( ( $(date -u +%s) - $(date -u -d "$d" +%s) ) / 86400 ))"
+          }
+
+          arriving=$(ls content/signal content/synthesis 2>/dev/null | age_of)
+          git fetch origin main --quiet
+          published=$(git ls-tree -r --name-only origin/main -- content/signal content/synthesis | age_of)
+
+          if [ -z "$arriving" ] || [ -z "$published" ]; then
+            echo "::error::No dated content found at all"; exit 1
+          fi
+          echo "Newest FETCHED   : $arriving day(s) old"
+          echo "Newest PUBLISHED : $published day(s) old  (origin/main — what Netlify serves)"
+
+          # The two ages should now track each other, because every cycle
+          # publishes on arrival. A GAP BETWEEN THEM IS ITSELF THE FINDING: it
+          # means content reached this runner and did not reach origin/main, so
+          # the commit or the push failed rather than the upstream drying up.
+          if [ "${published#* }" -gt 9 ]; then
+            echo "::error::NOTHING HAS PUBLISHED IN ${published#* } DAYS — origin/main's newest artefact is dated ${published%% *} (>9), while the newest content this run could see is ${arriving#* }d old. If those two numbers differ, the sync fetched a cycle and failed to push it: check this job's Publish step. If they match, the cycle never arrived — check the translator ran Saturday and slots 2/3 wrote to ROUTINE-OUTPUTS."
+            exit 1
+          fi
+          if [ "${arriving#* }" -gt 9 ]; then
+            echo "::error::WEEKLY CYCLE APPEARS TO HAVE STOPPED ARRIVING — newest content this run could see is dated ${arriving%% *} (${arriving#* }d, >9). Check: translator ran Saturday? Slots 2/3 wrote to ROUTINE-OUTPUTS? Drive readable? This failure is the heartbeat working, not necessarily a sync bug."
+            exit 1
+          fi
+          # A three-day held-cycle rule stood here from 21 to 24 September 2026,
+          # for the case where a pipeline/cycle-* branch existed and nobody had
+          # merged it. THE HOLD PATH IS GONE, so that branch is never created and
+          # the rule could only ever have been dead code — and dead code that
+          # reads like a live safeguard is how this pipeline has been misled
+          # before. Deleted rather than left to reassure.
+          #
+          # A stray pipeline/cycle-* branch is still worth saying out loud,
+          # because it means someone held a cycle by hand and it will never
+          # publish on its own.
+          stray=$(git ls-remote --heads origin 'refs/heads/pipeline/cycle-*' | sed 's#.*refs/heads/##' | sort | tr '\n' ' ')
+          if [ -n "$stray" ]; then
+            echo "::warning::A pipeline/cycle-* branch exists: $stray. Nothing creates these any more, so it was made by hand and nothing will publish it. Merge it or delete it."
+          fi
+
+          # Added 21 Nov 2026. The nine-day rule above notices a dead pipeline a
+          # week late, and nothing noticed a hollow one: on 21 November the
+          # translator ran on the clock with no Evidence Watch and wrote a
+          # synthesis with no Signals beside it, which would have published and
+          # passed every check had it not been replaced by hand. A refused
+          # routine cannot raise its own alarm, and this step costs no model
+          # usage, so it is the one alarm that still rings when the account's
+          # usage is exhausted. A red run emails the editor.
+          #   THIS WEEK  — from Monday to Thursday, the synthesis for the most
+          #                recent Friday is on origin/main.
+          #   NOT HOLLOW — the newest synthesis has Signals dated from the day
+          #                before it to two days after (dating has varied).
+          python3 - <<'PY'
+          import datetime as dt, re, subprocess, sys
+          names = subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/main", "--",
+                                  "content/signal", "content/synthesis"],
+                                 capture_output=True, text=True, check=True).stdout.split()
+          def dates(prefix):
+              return sorted(dt.date.fromisoformat(m.group(1)) for n in names if n.startswith(prefix)
+                            for m in [re.search(r"/(\d{4}-\d{2}-\d{2})-", n)] if m)
+          syn, sig = dates("content/synthesis/"), dates("content/signal/")
+          today = dt.datetime.now(dt.timezone.utc).date()
+          friday = today - dt.timedelta(days=(today.weekday() - 4) % 7)
+          bad = False
+          if today.weekday() <= 3 and (not syn or syn[-1] < friday):
+              print(f"::error::THIS WEEK'S CYCLE HAS NOT PUBLISHED. The newest synthesis on origin/main is dated {syn[-1] if syn else 'never'}; the week ending {friday} should be live by now. Check, in order: the Evidence Watch (Friday), the weekly synthesis (Friday), the translator (Saturday), each in Claude.ai Routines; a routine refused for usage, or switched off by the platform, stops everything after it.")
+              bad = True
+          if syn:
+              d = syn[-1]
+              n = sum(1 for s in sig if d - dt.timedelta(days=1) <= s <= d + dt.timedelta(days=2))
+              print(f"Newest synthesis {d}: {n} Signal(s) dated {d - dt.timedelta(days=1)} to {d + dt.timedelta(days=2)}")
+              if n == 0 and (today - d).days <= 9:
+                  print(f"::error::HOLLOW CYCLE. The synthesis for the week ending {d} was published with no Signals beside it. That is what the translator writes when it runs without the week's Evidence Watch. Check that the Evidence Watch for the week exists in ROUTINE-OUTPUTS, then run the translator again.")
+                  bad = True
+          sys.exit(1 if bad else 0)
+          PY
+
+      # Added 12 Sep 2026. The 12 Sep run published 2 Signals against 11-12 in
+      # each of the eight preceding weeks, lost seven of sixteen Evidence Watch
+      # items with no trace, and carried "fortnight" into an artefact titled
+      # "Week ending 11 September" six times. Every guard that existed passed:
+      # citations were complete, no artefact was a stub, the register was intact.
+      # The defect was in a class nobody had built a guard for, and it was caught
+      # by the editor looking in the Drive folder before the sync.
+      #
+      # validate_cycle.py already asked cycle-scoped questions but nothing ran it,
+      # so it only answered when somebody remembered to ask. Now the sync asks.
+      #
+      # RED ONLY ON THE RUN THAT PUBLISHED (31 Oct 2026). Until then this step
+      # failed red on every run, including the six days a week when Drive has
+      # nothing new — so one defect, or one crashed checker, emailed the editor
+      # every morning until somebody fixed it. From 19 to 29 October that was
+      # nine red runs in eleven days, every one the same `No module named
+      # 'yaml'`, every one reporting a cycle that had not changed. This run is
+      # answerable for what it publishes (CLAUDE.md, 14 Sep): a new cycle with
+      # a defect is red, once, on the day it lands; the same unchanged cycle on
+      # the following days is a warning in the log, not another email. A red
+      # heartbeat that repeats daily stops being read, and it is the only
+      # alarm this pipeline has. Checker crashes are still caught: the tests
+      # workflow runs test_validate_cycle on every push, and the next cycle's
+      # run goes red if the crash persists.
+      - name: Validate what this cycle actually produced
+        env:
+          CHANGED: ${{ steps.hold.outputs.published != '' }}
+          PUBLISHED: ${{ steps.hold.outputs.published }}
+        # ANSWERABLE FOR WHAT IT PUBLISHED, NOT FOR WHETHER IT PUBLISHED (22 Nov
+        # 2026). The 20 November weekly failed one check; that was red on 23
+        # November, when it landed, and red again on 26 November on a run that
+        # published only a re-dated monthly. validate_cycle now exits 2 when
+        # every failure names an artefact this run did not publish; a failure
+        # naming no artefact still counts, so a register-wide fault stays red.
+        run: |
+          code=0
+          python3 scripts/validate_cycle.py --strict --published "$PUBLISHED" || code=$?
+          if [ "$code" = 0 ]; then exit 0; fi
+          if [ "$CHANGED" = "true" ] && [ "$code" = 1 ]; then
+            echo "::error::CYCLE VALIDATION FAILED on content THIS RUN published — see the log above. The content WAS published; fix the Drive original (a repo-side fix is reverted by the next sync) and re-run. This run is red once, so that the watcher hands it to a repair session."
+            exit 1
+          fi
+          echo "::warning::CYCLE VALIDATION still failing on a cycle this run did not change — already red on the day it published, so not red again. See the log above."
+
+      - name: Fail loudly if pattern-register guards fired
+        if: steps.drive_sync.outputs.guard_failures != '' && steps.drive_sync.outputs.guard_failures != '0'
+        run: |
+          echo "::error::PATTERN REGISTER PROTECTED — ${{ steps.drive_sync.outputs.guard_failures }} guard failure(s). The incoming patterns file would have lost or rewritten existing record and was HELD. See the step summary. Content otherwise synced normally; this run is red so that the watcher hands it to a repair session."
+          exit 1
+
+      # The message used to say "an empty sources: list and no internal
+      # cross-references" — one of the THREE checks feeding this counter, which
+      # also carries unreachable individual entries and undersized artefacts. A
+      # guard that announces a broader verdict than it measured is the same
+      # defect CLAUDE.md records about the secret scanner; naming the checks is
+      # the fix, and the step summary carries the per-entry detail.
+      - name: Fail loudly if THIS RUN published an artefact with unreachable claims
+        if: steps.drive_sync.outputs.integrity_failures != '' && steps.drive_sync.outputs.integrity_failures != '0'
+        run: |
+          echo "::error::CITATION INTEGRITY — ${{ steps.drive_sync.outputs.integrity_failures }} failure(s) in artefact(s) THIS RUN created or changed: an empty sources: list with no internal cross-reference, a source entry carrying no pmid/doi/url, an artefact below the size floor, or a correction note that failed validation and was held. See the step summary for which. The content WAS published; fix the Drive original and re-run. This run is red so that the watcher hands it to a repair session: the 7 Aug 2026 loss shipped silently on a green run."
+          exit 1
+
+      # Reported, never red. See the long note in drive_sync.py: the pre-existing
+      # backlog cannot be cleared from inside the sync, and a permanently red
+      # sync destroys the only alarm the pipeline has.
+      - name: Report the pre-existing citation backlog
+        if: steps.drive_sync.outputs.integrity_backlog != '' && steps.drive_sync.outputs.integrity_backlog != '0'
+        run: |
+          echo "::warning::CITATION INTEGRITY BACKLOG — ${{ steps.drive_sync.outputs.integrity_backlog }} defect(s) in already-published artefacts this run did not touch. Named in full in the step summary. Not a failure of this run; still a defect on the site."
+
+      # The first run that leaves a file out is red, so the watcher sees it
+      # once; later runs holding the same content only warn (store/sync/held.json
+      # remembers what was held). Names travel through env:, never ${{ }} in run:,
+      # because they are Drive filenames (see the notice step above).
+      - name: Fail loudly if a file was left out for the first time
+        if: steps.hold.outputs.held != ''
+        env:
+          HELD: ${{ steps.hold.outputs.held }}
+          HELD_NEW: ${{ steps.hold.outputs.held_new }}
+        run: |
+          if [ -n "$HELD_NEW" ]; then
+            echo "::error::LEFT OUT, NOT PUBLISHED: ${HELD_NEW}. Each would have turned main's test suite red (named in the step summary). The rest of this run published. Fix the Drive original; the next sync publishes it."
+            exit 1
+          fi
+          echo "::warning::Still left out, already reported: ${HELD}. Waiting for the Drive original to be repaired."
+
+      - name: Fail loudly if a failure could not be traced to a file
+        if: steps.hold.outputs.verdict == 'unisolated'
+        run: |
+          echo "::error::This run's files turn main's test suite red, and no single file could be named, so everything published as before. Main is probably red now: see the hold step's summary."
+          exit 1

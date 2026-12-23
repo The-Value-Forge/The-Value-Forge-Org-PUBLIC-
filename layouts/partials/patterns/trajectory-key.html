@@ -1,0 +1,15 @@
+{{- /* The key to the trajectory strip: one cell per month, left to right; what a
+       blank, a line and each kind of mark mean. Context: dict "open" (bool). */ -}}
+<details class="evk ptk"{{ if .open }} open{{ end }}>
+  <summary class="evk-sum">How to read a trajectory</summary>
+  <p class="ptk-example"><span class="ptraj" aria-hidden="true"><i class="ptraj-cell"></i><i class="ptraj-cell"></i><i class="ptraj-cell ptraj-cell--read pstat--provisional"></i><i class="ptraj-cell ptraj-cell--held"></i><i class="ptraj-cell ptraj-cell--read pstat--established"></i><i class="ptraj-cell ptraj-cell--held"></i><i class="ptraj-cell ptraj-cell--read pstat--qualified"></i></span><span>An example. One cell for each month, oldest on the left. This pattern was first recorded in the third month as provisional, became established two months later, and was qualified (narrowed) two months after that.</span></p>
+  <ul class="ptk-list" role="list">
+    <li><span class="ptraj" aria-hidden="true"><i class="ptraj-cell"></i></span><span><b>Blank</b> not yet on the register</span></li>
+    <li><span class="ptraj" aria-hidden="true"><i class="ptraj-cell ptraj-cell--held"></i></span><span><b>Line</b> on the register, not looked at again that month</span></li>
+    <li><span></span><span>A mark means the pattern was read that month. Its shape is the status it was given:</span></li>
+    {{- range site.Data.pattern_lifecycle.states }}
+    <li><span class="ptraj" aria-hidden="true"><i class="ptraj-cell ptraj-cell--read pstat--{{ .key }}"></i></span><span><b>{{ .label }}</b> {{ .short }}</span></li>
+    {{- end }}
+  </ul>
+  <p class="evk-note"><a href="/method/reading/">Every mark on one page</a>.</p>
+</details>

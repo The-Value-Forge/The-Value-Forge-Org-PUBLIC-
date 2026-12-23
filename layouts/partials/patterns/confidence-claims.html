@@ -1,0 +1,11 @@
+{{- /* A grade's confidence, claim by claim. Where a pattern makes more than one
+       kind of claim (criteria v0.3 §2: each is graded separately), a single meter
+       would show only the weakest and read as a verdict on the whole pattern
+       (editor, 19 Oct 2026, on VF-P1). So each graded claim gets its own label and
+       meter; a grade with no claims list falls back to the single meter.
+       Context: a pattern_grades.yaml entry. */ -}}
+{{- with .claims -}}
+<span class="pconf-claims">{{ range . }}<span class="pconf-claim"><span class="pconf-claim-label">{{ .label | default .text }}</span>{{ partial "patterns/confidence.html" .confidence }}</span>{{ end }}</span>
+{{- else -}}
+{{ partial "patterns/confidence.html" .confidence }}
+{{- end -}}

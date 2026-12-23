@@ -1,0 +1,11 @@
+{{- /* One entry per paper, from a list of readings. data/evidence_scores.json
+       holds `papers` (one row each) and `readings` (one row per paper per claim).
+       To count all papers, count `papers`. To count the papers in part of the
+       readings (one claim's, one domain's), pass that part through here. Takes
+       a slice, keeps the first reading of each paper, returns a slice. */ -}}
+{{- $seen := dict }}{{ $out := slice -}}
+{{- range . -}}
+  {{- $k := printf "k%v" (.pmid | default .slug) -}}
+  {{- if not (index $seen $k) }}{{ $seen = merge $seen (dict $k true) }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

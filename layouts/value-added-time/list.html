@@ -1,0 +1,200 @@
+{{ define "main" }}
+{{- /* What has cleared the bar (28 November 2026, at the editor's request). Built from the
+       live domains' claims (front matter `foundations`) and the scored papers
+       (data/evidence_scores.json), so it changes when they change. Nothing on
+       this page is typed by hand except the framing. Scores are never added
+       across papers; claims are listed, never ranked by domain. */ -}}
+{{- $live := partial "domains/list.html" . -}}
+{{- $rank := dict "high" 4 "moderate" 3 "low" 2 "very_low" 1 -}}
+{{- $gname := dict "high" "High" "moderate" "Moderate" "low" "Low" "very_low" "Very low" -}}
+{{- $pa := dict "shown" "Yes, and the result favoured the care" "not_shown" "Yes; no benefit was shown" "unmeasured" "Not measured in the evidence read" -}}
+{{- $layers := slice "settled" "natural_history" "setting_harms" "experience" "abroad" -}}
+{{- $claims := slice }}{{ $read := 0 }}{{ $acc := 0 -}}
+{{- range $d := $live }}{{ if not $d.archived }}{{ $f := $d.page.Params.foundations }}{{ range $L := $layers }}{{ range $i, $e := index $f $L }}{{ with $e.vat }}{{ $read = add $read 1 }}{{ if eq .accompanied "measured" }}{{ $acc = add $acc 1 }}{{ end -}}
+  {{- $cid := $e.id | default (printf "%s-%s-%d" $d.code $L $i) -}}
+  {{- $c := $e.confidence | default "very_low" }}{{ $pc := .person_confidence | default "very_low" -}}
+  {{- $claims = $claims | append (dict "id" $cid "code" $d.code "dname" $d.name "url" (printf "%s#%s" $d.page.RelPermalink (lower $cid)) "text" ($e.claim | default $e.finding) "country" $e.country "evidence" ($e.evidence | default $e.model) "outcome" $e.outcome "conf" $c "pconf" $pc "person" .person "note" .note "falsifier" .falsifier "carers" .carers "key" (add (mul (index $rank $pc) 10) (index $rank $c))) -}}
+{{- end }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $cleared := sort (where $claims "person" "shown") "key" "desc" -}}
+{{- $strongnot := slice }}{{ range sort $claims "key" "desc" }}{{ if and (ne .person "shown") (ge (index $rank .conf) 3) }}{{ $strongnot = $strongnot | append . }}{{ end }}{{ end -}}
+{{- $papers := site.Data.evidence_scores.papers | default slice -}}
+{{- $askedp := where $papers "asked" 2 -}}
+{{- $goodp := slice }}{{ range sort $askedp "date" "desc" }}{{ if in (slice "strong" "moderate") .evidence_band }}{{ $goodp = $goodp | append . }}{{ end }}{{ end -}}
+{{- $ls := partial "domains/live-slugs.html" . -}}
+{{- $nsig := 0 }}{{ range where site.RegularPages "Section" "signal" }}{{ if intersect (partial "as-slice.html" .Params.domain) $ls }}{{ $nsig = add $nsig 1 }}{{ end }}{{ end -}}
+<div class="container">
+<article class="content-body vtc">
+  {{ partial "page-masthead.html" . }}
+
+  <div class="vtc-intro">
+    <p>Each domain's page keeps a list of claims about what care does. New papers are scored on ten written criteria and set beside the claims they bear on.</p>
+    <p>This page puts one question to every claim, the question behind <a href="/method/value-added-time/">value-added time</a>. <strong>A claim clears the bar when the evidence behind it asked the person about their own life or health, and the result favoured the care.</strong> Beside it is a second grade: how sure the evidence makes us. The two are shown side by side and never combined.</p>
+  </div>
+
+  <section class="vtc-funnel" aria-labelledby="vtc-f">
+    <h2 id="vtc-f" class="vtc-h">In numbers</h2>
+    <ol class="vtc-steps" role="list">
+      <li><span class="vtc-n">{{ $nsig }}</span><span class="vtc-l">Signals published</span><span class="vtc-d">papers and reports in the three domains, read and written up since May 2026</span></li>
+      <li><span class="vtc-n">{{ len $papers }}</span><span class="vtc-l">papers scored</span><span class="vtc-d">against the ten criteria, twice and separately</span></li>
+      <li><span class="vtc-n">{{ len $askedp }}</span><span class="vtc-l">asked the person</span><span class="vtc-d">measured the person's own judgement of their life or health</span></li>
+      <li><span class="vtc-n">{{ $read }}</span><span class="vtc-l">claims read for it</span><span class="vtc-d">claims about what care does, each asked whether the person was asked</span></li>
+      <li class="vtc-steps__end"><span class="vtc-n">{{ len $cleared }}</span><span class="vtc-l">cleared the bar</span><span class="vtc-d">the person was asked, and the result favoured the care</span></li>
+    </ol>
+    <p class="vtc-note">The first three counts are of papers and reports, each counted once. The last two are of claims, and a claim usually rests on several papers.</p>
+  </section>
+
+  {{- /* The evidence chart (28 November 2026, at the editor's request: "Our
+         World in Data / Information is Beautiful"). Every claim is a labelled
+         balloon placed by how sure the evidence makes us (across) and whether
+         the person was asked and what it showed (down); the bar is the line.
+         Tabs filter by domain; choosing a balloon opens the claim in full.
+         No per-domain total is printed: side by side, totals read as a ranking
+         of domains (withdrawn November 2026). Without script, every claim is
+         listed in full below the chart. */ -}}
+  {{- $labels := site.Data.vat_labels | default dict -}}
+  {{- $cols := slice "very_low" "low" "moderate" "high" -}}
+  {{- $rows := slice
+        (dict "key" "shown" "head" "Asked, and it helped them" "sub" "The person's own judgement favoured the care")
+        (dict "key" "not_shown" "head" "Asked, no benefit shown" "sub" "The person was asked; nothing favoured the care")
+        (dict "key" "unmeasured" "head" "Not asked" "sub" "In the evidence read, nobody asked the person") -}}
+  <section class="vtx" aria-labelledby="vtx-h">
+    <h2 id="vtx-h" class="vtx-h">Was the person asked?</h2>
+    <p class="vtm-lede">Every claim in each domain is a tile. The bigger the tile, the surer the evidence: each step up in confidence doubles its size. The colour says whether anyone asked the person, and what they said. Gold is value-added time: the person was asked, and it helped them.</p>
+    <ul class="vtm-key" role="list">
+      <li><span class="vtm-sw vtm-sw--shown"></span>Asked, and it helped them</li>
+      <li><span class="vtm-sw vtm-sw--not_shown"></span>Asked, no benefit shown</li>
+      <li><span class="vtm-sw vtm-sw--unmeasured"></span>Not asked, in the evidence read</li>
+      <li class="vtm-key-size"><span class="vtm-sz vtm-sz--1"></span><span class="vtm-sz vtm-sz--2"></span><span class="vtm-sz vtm-sz--3"></span><span class="vtm-sz vtm-sz--4"></span>Very low to high confidence</li>
+    </ul>
+    {{- $order := dict "shown" 3 "not_shown" 2 "unmeasured" 1 -}}
+    {{- range $d := $live }}{{ if not $d.archived }}
+    {{- $tiles := slice }}{{ range where $claims "code" $d.code }}{{ $tiles = $tiles | append (merge . (dict "tk" (add (mul (index $order .person) 10) (index $rank .conf)))) }}{{ end }}
+    <div class="vtm-dom">
+      <h3 class="vtm-dh">{{ $d.name }}</h3>
+      <div class="vtm-map">
+      {{- range sort $tiles "tk" "desc" }}
+        <button type="button" class="vtx-pill vtm-t vtm-t--{{ .person }} vtm-t--{{ .conf }}" data-dom="{{ lower .code }}" data-claim="{{ lower .id }}" data-g="{{ .person }}" data-w="{{ index (dict "high" 8 "moderate" 4 "low" 2 "very_low" 1) .conf }}" data-sum="{{ index (split .text ". ") 0 | truncate 170 }}" data-ans="{{ index $pa .person }}" data-conf="{{ index $gname .conf }}"{{ if eq .person "shown" }} data-pconf="{{ index $gname .pconf }}"{{ end }} aria-describedby="vtm-pop" aria-controls="vtx-d-{{ lower .id }}">
+          <span class="vtm-tl">{{ index $labels .id | default (.text | truncate 40) }}</span>
+          <span class="vtm-tc">{{ index $gname .conf }}{{ with partial "evidence/unique-papers.html" (where (site.Data.evidence_scores.readings | default slice) "claim" .id) }}<span class="vtm-new">{{ len . }} new</span>{{ end }}</span>
+        </button>
+      {{- end }}
+      </div>
+      <div class="vtm-slot" aria-live="polite"></div>
+    </div>
+    {{- end }}{{ end }}
+  <script>
+  /* Squarified treemap (Bruls, Huizing and van Wijk, 2000), nested: each
+     domain splits into its three answers, gold first, then the claims tile
+     inside each answer. Without script the CSS grid above still shows every
+     tile, unpacked. */
+  (function(){
+  function worst(row,side){var s=0,mx=0,mn=Infinity;row.forEach(function(r){s+=r.a;mx=Math.max(mx,r.a);mn=Math.min(mn,r.a)});var s2=s*s,w2=side*side;return Math.max(w2*mx/s2,s2/(w2*mn));}
+  function squarify(items,x,y,w,h,out){items=items.slice();var row=[];while(items.length){var side=Math.min(w,h),c=items[0];if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);items.shift();}else{var r=lay(row,x,y,w,h,out);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}if(row.length)lay(row,x,y,w,h,out);}
+  function lay(row,x,y,w,h,out){var s=row.reduce(function(t,r){return t+r.a},0);if(w>=h){var cw=s/h,cy=y;row.forEach(function(r){var rh=r.a/cw;out.push({el:r.el,x:x,y:cy,w:cw,h:rh});cy+=rh});return[x+cw,y,w-cw,h];}else{var rh=s/w,cx=x;row.forEach(function(r){var rw=r.a/rh;out.push({el:r.el,x:cx,y:y,w:rw,h:rh});cx+=rw});return[x,y+rh,w,h-rh];}}
+  var maps=document.querySelectorAll('.vtm-map');
+  /* the packing for one height: every tile's box */
+  function pack(tiles,total,W,H,wide){
+    var groups=['shown','not_shown','unmeasured'].map(function(g){var its=tiles.filter(function(e){return e.dataset.g===g}).map(function(e){return{el:e,w:+e.dataset.w}});its.sort(function(a,b){return b.w-a.w});return{its:its,w:its.reduce(function(t,i){return t+i.w},0)}}).filter(function(g){return g.w>0});
+    var out=[],off=0;groups.forEach(function(g){var frac=g.w/total,gx,gy,gw,gh;if(wide){gx=off;gy=0;gw=W*frac;gh=H;off+=gw;}else{gx=0;gy=off;gw=W;gh=H*frac;off+=gh;}var scale=gw*gh/g.w;squarify(g.its.map(function(i){return{el:i.el,a:i.w*scale}}),gx,gy,gw,gh,out);});
+    return out;}
+  var pen=document.createElement('canvas').getContext('2d');
+  /* true when the name or the grade under it runs out of the tile, or one word is wider than it */
+  function over(e,h){var l=e.querySelector('.vtm-tl'),c=getComputedStyle(l);pen.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+    var g=e.querySelector('.vtm-tc');if(g&&g.offsetHeight&&g.offsetTop+g.offsetHeight>h-2)return true;
+    return l.offsetTop+l.offsetHeight>h-4||l.textContent.trim().split(/[\s-]+/).some(function(x){return pen.measureText(x).width>l.clientWidth+1});}
+  /* draws one packing and returns how many names do not fit it */
+  function drawAt(m,out,H){var bad=0;m.style.height=H+'px';
+    out.forEach(function(o){var e=o.el,s=e.style;s.left=o.x+'px';s.top=o.y+'px';s.width=o.w+'px';s.height=o.h+'px';var d=Math.min(o.w,o.h);e.dataset.fit=d>150?'l':d>95?'m':d>60?'s':'xs';e.dataset.narrow=o.w<92?'y':'n';e.dataset.short=o.h<78?'y':'n';e.dataset.tight='n';
+      /* a name that does not fit steps down a size rather than being cut */
+      var z=['l','m','s','xs'];for(var k=z.indexOf(e.dataset.fit);k<3&&over(e,o.h);)e.dataset.fit=z[++k];if(over(e,o.h))e.dataset.narrow='y';if(over(e,o.h))e.dataset.tight='y';if(over(e,o.h))bad++;});return bad;}
+  function draw(){maps.forEach(function(m){var tiles=[].slice.call(m.querySelectorAll('.vtm-t')),W=m.parentNode.clientWidth,wide=W>700;
+    var total=tiles.reduce(function(t,e){return t+ +e.dataset.w},0),H0=Math.max(180,Math.round(total*(wide?6200:4200)/W)),best=H0,least=Infinity;m.classList.add('is-packed');
+    /* the smallest height at which every name fits its tile */
+    for(var H=H0;H<=H0*2;H+=12){var n=drawAt(m,pack(tiles,total,W,H,wide),H);if(n<least){least=n;best=H}if(!n)break;}
+    if(best!==H)drawAt(m,pack(tiles,total,W,best,wide),best);});}
+  draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120)});
+  })();
+  </script>
+    <div class="vtm-pop" id="vtm-pop" role="tooltip" hidden></div>
+    <div class="vtx-details" aria-live="polite">
+      <p class="vtx-hint">Choose any claim on the chart to read it in full.</p>
+      {{- range sort $claims "key" "desc" }}
+      <article class="vtx-detail vtx-detail--{{ .person }}" id="vtx-d-{{ lower .id }}" data-dom="{{ lower .code }}">
+        <p class="vtx-dd">{{ .dname }}{{ with .country }}, {{ . }}{{ end }}</p>
+        <h3 class="vtx-dt">{{ index $labels .id | default (.text | truncate 60) }}</h3>
+        <p class="vtx-dc">{{ .text }}</p>
+        <dl class="vtx-dg">
+          <div><dt>Was the person asked?</dt><dd>{{ index $pa .person }}</dd></div>
+          {{ if eq .person "shown" }}<div><dt>How sure we are of what they said</dt><dd>{{ index $gname .pconf }}</dd></div>{{ end }}
+          <div><dt>How sure we are of the claim</dt><dd>{{ index $gname .conf }}</dd></div>
+        </dl>
+        {{ with .evidence }}<p class="vtx-built"><b>Built on</b> {{ . | truncate 260 }}</p>{{ end }}
+        {{- $since := partial "evidence/unique-papers.html" (sort (where (site.Data.evidence_scores.readings | default slice) "claim" .id) "date" "desc") -}}
+        {{- $tests := slice }}{{ $rest := slice }}{{ range $since }}{{ if eq .relation "bears_on" }}{{ $rest = $rest | append . }}{{ else }}{{ $tests = $tests | append . }}{{ end }}{{ end }}{{ $show := $tests | append $rest -}}
+        {{- $rel := dict "confirms" "Confirms it" "qualifies" "Narrows it" "contradicts" "Contradicts it" "answers_open" "Answers it in part" "bears_on" "About this care" -}}
+        {{- if $since }}
+        <div class="vtx-since"><p class="vtx-since-h"><b>Since then</b> {{ len $since }} paper{{ if ne (len $since) 1 }}s{{ end }} published here</p>
+          <ul role="list">{{ range first 3 $show }}{{ $sp := site.GetPage (printf "/signal/%s" .slug) }}<li><span class="vtx-rel vtx-rel--{{ .relation }}">{{ index $rel .relation }}</span><a href="{{ with $sp }}{{ .RelPermalink }}{{ else }}/signal/{{ .slug }}/{{ end }}">{{ .title }}</a></li>{{ end }}</ul>
+        </div>
+        {{- else }}<p class="vtx-built"><b>Since then</b> No paper published here has tested it yet.</p>{{ end }}
+        <p class="vtx-go"><a href="{{ .url }}">{{ if gt (len $since) 3 }}All {{ len $since }} papers, the sources and the full reading{{ else }}The sources and the full reading{{ end }}, on the {{ .dname }} page</a></p>
+      </article>
+      {{- end }}
+    </div>
+    <p class="vtx-foot">Source: this publication's claims in the three domains, each read for whether the evidence behind it asked the person. Readings made by AI under <a href="/method/scoring/">published rules</a>, mostly from abstracts. The chart compares claims; it does not score the domains.</p>
+  </section>
+  <script>
+  (function(){var root=document.querySelector('.vtx');if(!root)return;root.classList.add('vtx--js');
+  var tiles=[].slice.call(root.querySelectorAll('.vtm-t')),home=root.querySelector('.vtx-details'),hint=root.querySelector('.vtx-hint'),pop=document.getElementById('vtm-pop');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.vtx-detail').forEach(function(d){d.hidden=true});hint.hidden=true;home.classList.add('is-empty');
+  function close(){if(location.hash.indexOf('#claim-')===0){try{history.replaceState(null,'',location.pathname)}catch(e){}}tiles.forEach(function(t){t.setAttribute('aria-expanded','false')});root.querySelectorAll('.vtm-slot .vtx-detail').forEach(function(d){d.hidden=true;d.classList.remove('is-in');home.appendChild(d)});}
+  function open(t){var id=t.dataset.claim,d=document.getElementById('vtx-d-'+id),slot=t.closest('.vtm-dom').querySelector('.vtm-slot');close();t.setAttribute('aria-expanded','true');slot.appendChild(d);d.hidden=false;try{history.replaceState(null,'','#claim-'+id)}catch(e){}requestAnimationFrame(function(){d.classList.add('is-in')});
+    var r=d.getBoundingClientRect();if(r.top>innerHeight-120||r.top<0)d.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});}
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(){hide();t.getAttribute('aria-expanded')==='true'?close():open(t)});
+    t.addEventListener('mouseenter',function(){show(t)});t.addEventListener('focus',function(){show(t)});
+    t.addEventListener('mouseleave',hide);t.addEventListener('blur',hide);});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){hide();close();}});
+  function show(t){if(matchMedia('(hover: none)').matches&&document.activeElement!==t)return;
+    var name=t.querySelector('.vtm-tl').textContent.trim();
+    pop.innerHTML='';function add(tag,cls,txt){var e=document.createElement(tag);e.className=cls;e.textContent=txt;pop.appendChild(e);return e;}
+    add('p','vtm-pop-a vtm-pop-a--'+t.dataset.g,t.dataset.ans);add('p','vtm-pop-n',name);add('p','vtm-pop-s',t.dataset.sum+(/[.?]$/.test(t.dataset.sum)?'':'.'));
+    var g=add('p','vtm-pop-g','');g.textContent=(t.dataset.pconf?'What they said: '+t.dataset.pconf.toLowerCase()+'. ':'')+'The claim: '+t.dataset.conf.toLowerCase()+' confidence.';
+    add('p','vtm-pop-c',t.getAttribute('aria-expanded')==='true'?'Click to close':'Click for the full claim');
+    pop.hidden=false;var map=t.closest('.vtm-map'),mr=map.getBoundingClientRect(),tr=t.getBoundingClientRect(),rr=root.getBoundingClientRect();
+    var pw=Math.min(340,rr.width-16),x=tr.left-rr.left+tr.width/2-pw/2;x=Math.max(0,Math.min(x,rr.width-pw));
+    pop.style.width=pw+'px';pop.style.left=x+'px';var ph=pop.offsetHeight;var above=tr.top-ph-12>8;
+    pop.style.top=(above?tr.top-rr.top-ph-10:tr.bottom-rr.top+10)+'px';pop.dataset.side=above?'above':'below';
+    requestAnimationFrame(function(){pop.classList.add('is-in')});}
+  function hide(){pop.classList.remove('is-in');pop.hidden=true;}
+  var h=location.hash.match(/^#claim-(.+)$/);if(h){var ht=root.querySelector('.vtm-t[data-claim="'+h[1]+'"]');if(ht){setTimeout(function(){open(ht);ht.scrollIntoView({block:'center'});},60);}}
+  })();
+  </script>
+
+  <section aria-labelledby="vtc-a">
+    <h2 id="vtc-a" class="vtc-h">Never measured: time accompanied</h2>
+    <p>Value-added time counts care that accompanies a person through time that cannot be improved. In the evidence read for {{ $read }} claims, {{ if eq $acc 0 }}none measured it{{ else }}{{ $acc }} measured it{{ end }}. This is an absence in the research, not a finding that accompaniment does nothing.</p>
+  </section>
+
+  <section aria-labelledby="vtc-p">
+    <h2 id="vtc-p" class="vtc-h">New papers that asked the person</h2>
+    <p class="vtc-lede">Papers scored since May 2026 that measured the person's own judgement and whose evidence was rated strong or moderate. These are papers, not claims: each is a single study read on its own, and it bears on a claim only where its Signal says so.</p>
+    <ul class="vtc-papers" role="list">
+    {{- range $goodp }}{{ $sp := site.GetPage (printf "/signal/%s" .slug) }}
+      <li><span class="vtc-pd">{{ (time .date).Format "2 Jan 2006" }}</span><a href="{{ with $sp }}{{ .RelPermalink }}{{ else }}/signal/{{ .slug }}/{{ end }}">{{ .title }}</a><span class="vtc-pb">Evidence {{ .evidence_band }}</span></li>
+    {{- end }}
+    </ul>
+  </section>
+
+  <section class="vtc-limits" aria-labelledby="vtc-l">
+    <h2 id="vtc-l" class="vtc-h">What this page cannot tell you</h2>
+    <ul>
+      <li>It rates evidence, never care, a service or a team, and it does not rank the domains.</li>
+      <li>"Not measured in the evidence read" is not "never measured". Most readings were made from abstracts.</li>
+      <li>The readings are made by AI under <a href="/method/scoring/">published rules</a>. No person has checked each one, and corrections are on the <a href="/corrections/">corrections page</a>.</li>
+    </ul>
+  </section>
+</article>
+</div>
+{{ end }}

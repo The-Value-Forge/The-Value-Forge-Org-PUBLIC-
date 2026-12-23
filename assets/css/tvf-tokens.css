@@ -1,0 +1,47 @@
+/* =====================================================================
+   THE VALUE FORGE — canonical design tokens
+   v1 — June 2026. Single source of truth for the WEBSITE.
+   ===================================================================== */
+
+:root {
+  /* — Ink — */
+  --vf-ink:        #1B2D3A;
+  --vf-ink-mid:    #3D5466;
+  --vf-ink-muted:  #5C6E7C;
+
+  /* — Surface — */
+  --vf-surface:        #F4F2EC;
+  --vf-surface-raised: #FFFFFF;
+
+  /* — Teal — */
+  --vf-teal:        #167684;
+  --vf-teal-light:  #E1F5EE;
+  --vf-teal-dark:   #0F6E56;
+
+  /* — Gold: VAT callout only — */
+  --vf-gold:        #B8945A;
+  --vf-gold-light:  #FAF0E0;
+  --vf-gold-dark:   #8B6020;
+
+  /* — Status — */
+  --vf-contested:       #A32D2D;
+  --vf-contested-light: #FCEBEB;
+
+  /* — Hairline — */
+  --vf-rule: rgba(27, 45, 58, 0.12);
+
+  /* — Type — */
+  --vf-font-body:  -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --vf-font-head:  "Jost", "Futura", "Century Gothic", sans-serif;
+  --vf-font-mono:  "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* — Type scale — */
+  --vf-text-xs:   0.6875rem;
+  --vf-text-sm:   0.8125rem;
+  --vf-text-base: 1rem;
+  --vf-text-lg:   1.125rem;
+  --vf-text-xl:   1.25rem;
+  --vf-text-2xl:  1.5rem;
+  --vf-text-3xl:  2rem;
+  --vf-text-4xl:  2.75rem;
+}

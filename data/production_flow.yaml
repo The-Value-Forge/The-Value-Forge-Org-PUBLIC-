@@ -1,0 +1,307 @@
+# The production system, step by step. Rendered by layouts/shortcodes/production-flow.html
+# on /method/production/. Edit this when how the publication is made changes.
+#   by:     routine | program | readers | reviewers | editor
+#   kind:   rule (a program or fixed rule decides) | judgement (an AI model decides) | person
+#   status: running (every cycle, unattended) | built (exists and tested, run by hand so far) | planned
+#   id, to: the step's id and the steps it leads to (drawn on the process map)
+#   shape: decision, with yes and no (a step id, or words for an end)
+#   ran: synthesis | correction | monthly | scored | decision: the site data that shows when the step last ran
+title: "How The Value Forge is produced"
+version: 2
+risks:
+  - at: gather
+    text: "Every routine draws on one account's usage allowance. When it runs out, the platform refuses runs and can switch routines off. The watcher and the publish alarm make that visible within a day; only the editor can switch a routine back on."
+  - at: review
+    text: "Every check after publication is an AI model checking an AI model. No person reads each article before or after it is published."
+  - at: revise
+    text: "A program enforces what the panel may change, but whether a paper narrows a claim is an AI judgement."
+gaps:
+  - "Wording that restates a claim elsewhere on the site, in a domain's summary or on the method pages, does not follow the claim when it changes. It is found by search and changed by hand."
+  - "The routines that write the articles change only when their new wording is pasted in by the editor. The scoring run, the watcher and the checks change by an ordinary update to this site's code."
+  - "The weekly schedule is when each routine is asked to run. Runs have started from minutes to twelve hours late."
+schedule:
+  - {name: "Morning brief", days: [0,1,2,3,4], at: "02:00"}
+  - {name: "Thread connector", days: [0,1,2,3,4], at: "04:00"}
+  - {name: "Evidence watch", days: [4], at: "02:30"}
+  - {name: "Weekly synthesis", days: [4], at: "12:00", ran: synthesis}
+  - {name: "Translator", days: [5], at: "05:00", ran: synthesis}
+  - {name: "Publishing run", days: [0,1,2,3,4,5,6], at: "07:00", note: "asked for at 07:00; in October and November GitHub started it about five to twelve hours late", ran: synthesis}
+  - {name: "Weekly scoring", days: [6], at: "14:37", ran: scored}
+  - {name: "Cycle review", days: [0], at: "05:01", ran: correction}
+  - {name: "Publish repairs", days: [0], at: "10:43"}
+  - {name: "Watcher", days: [5,6,0], at: "17:23"}
+  - {name: "Monthly review", days: [6], at: "05:00", note: "first Sunday only", ran: monthly}
+bands:
+- when: Every weekday
+  steps:
+  - name: Watch
+    by: routine
+    kind: judgement
+    status: running
+    does: A morning brief scans government, Parliament, NHS bodies and professional societies for anything that bears on the domains.
+    out: An internal brief. Not published.
+    id: watch
+    to:
+    - connect
+  - name: Connect
+    by: routine
+    kind: judgement
+    status: running
+    does: A second routine reads the brief against the threads already being followed.
+    out: A note on the brief. Not published.
+    id: connect
+    to:
+    - write
+- when: Friday to Sunday
+  steps:
+  - id: watcher
+    name: Watcher
+    by: routine
+    kind: rule
+    status: built
+    to: []
+    does: On Friday, Saturday and Sunday evenings a routine checks that each step's output exists. It restarts the earliest step that is missing, once, and emails the editor when something needs him. From Monday to Thursday the daily sync's alarm covers a missing week.
+    out: A restarted step, or an email.
+- when: Friday
+  steps:
+  - name: Gather
+    by: routine
+    kind: judgement
+    status: running
+    does: The evidence watch searches PubMed and named sources for the week's research, guidance and reports, and clears each item against a weight bar.
+    out: The week's list of cleared items, each with its identifier.
+    id: gather
+    to:
+    - d_ew
+  - id: d_ew
+    shape: decision
+    name: This week's evidence there?
+    by: routine
+    kind: rule
+    status: running
+    'yes': write
+    'no': Nothing is written; the watcher restarts the evidence watch
+    does: Before writing, the synthesis checks that this week's evidence watch exists. Without it, nothing is written or published that week until it does.
+    out: A synthesis built on the week's evidence, or none.
+  - name: Write the week
+    by: routine
+    kind: judgement
+    status: running
+    does: The weekly synthesis is written across the domains and against what is already on the record.
+    out: The internal synthesis.
+    id: write
+    to:
+    - translate
+- when: Saturday
+  steps:
+  - name: Translate
+    by: routine
+    kind: judgement
+    status: running
+    does: 'The translator turns the internal work into public articles under a written charter: no named place or organisation, no claim stronger than its source, every study in the reference list. Before writing, it opens each study itself, in full where the paper is free to read, and writes from what the study says rather than from the internal notes.'
+    out: Signals and the weekly synthesis.
+    id: translate
+    to:
+    - publish
+    ran: synthesis
+  - name: Check and publish
+    by: program
+    kind: rule
+    status: running
+    does: A program checks the size of every article and its identifiers, and looks up each PubMed reference, then commits the articles to the site. A missing identifier or an undersized article turns the
+      run red and sends an email; a PubMed mismatch is reported as a warning. The same run fails, and emails, if a week's synthesis has not arrived by Monday or arrives with no Signals beside it.
+    out: The live site.
+    id: publish
+    to:
+    - read
+    - review
+    ran: synthesis
+- when: 'Sunday: read and score'
+  steps:
+  - name: Read at source
+    by: readers
+    kind: judgement
+    status: built
+    does: 'Each cleared paper is fetched from PubMed, in full from PubMed Central where it is open. A record is written: what the paper claims, in the authors'' own verb, with a passage copied word for
+      word.'
+    out: One claim record per paper.
+    check: A program fetches the paper again and refuses any record whose quoted passage is not in it word for word.
+    id: read
+    to:
+    - facts
+  - name: Record the facts
+    by: readers
+    kind: judgement
+    status: built
+    does: 'Two readers, on two different AI models, each fill in a fact sheet for the paper without seeing the other''s: its design, its size, its interval, whether studies agree, who was asked.'
+    out: Two fact sheets per paper.
+    id: facts
+    to:
+    - score
+  - name: Score
+    by: program
+    kind: rule
+    status: built
+    does: A program with fixed, tested rules turns each fact sheet into ten scores. Where the two differ, the lower score stands and both are kept.
+    out: The ten criteria, each scored and shown, with the working.
+    id: score
+    to:
+    - link
+    ran: scored
+  - name: Link to a claim
+    by: readers
+    kind: judgement
+    status: built
+    does: 'Each reader names the one baseline claim the paper bears on and how: contradicts, narrows, answers an open question, confirms, is about the same care without testing it, or is new ground. Where
+      the two disagree, a stronger model reads the paper and decides, with its reason.'
+    out: The paper's place on a domain page.
+    check: A link to a claim that does not exist is refused.
+    id: link
+    to:
+    - d_claim
+  - id: d_claim
+    shape: decision
+    name: Would it change a claim?
+    by: readers
+    kind: judgement
+    status: built
+    'yes': three
+    'no': ledger
+    does: A paper that contradicts or narrows a claim, or answers an open question, goes to the readings and the panel. Any other paper goes straight to the ledger.
+    out: The paper's route.
+- when: 'Sunday: decide and publish'
+  steps:
+  - name: Three readings
+    by: readers
+    kind: judgement
+    status: built
+    does: 'For a paper that would change a claim, three readers each write one paragraph: the strongest honest case that it matters, the strongest case that it does not, and what it would mean for the person
+      receiving the care. They never change a score, and the panel reads all three.'
+    out: Three readings beside the scores. They never change a score.
+    id: three
+    to:
+    - revise
+  - name: Revise the baseline
+    by: reviewers
+    kind: judgement
+    status: built
+    does: Each paper that would change a claim is read beside the claim and the claim's own sources. Six lenses rule on whether the claim is reworded, re-graded or left, and why. A claim may narrow or lose
+      confidence on their reading, may gain it only if every lens agrees, and is never raised to high.
+    out: A changed claim with its history, or a recorded reason for no change.
+    id: revise
+    to:
+    - ledger
+    ran: decision
+  - name: Add to the ledger
+    by: program
+    kind: rule
+    status: built
+    does: Each scored paper enters the ledger once, against its claim. A paper scored only once is refused. Any paper that would change a claim is queued for the monthly review. The two scorings' agreement
+      is logged.
+    out: The domain pages, drawn from the ledger.
+    id: ledger
+    to:
+    - gate
+    ran: scored
+  - id: gate
+    name: Publish gate
+    by: program
+    kind: rule
+    status: built
+    to:
+    - d_gate
+    does: A program checks everything the scoring run would change. A claim may move only on a recorded panel decision and within the lenses' permissions; no claim is added, removed or reordered; nothing
+      else on a domain page changes; every moved claim is logged on the corrections page, which may only gain lines; and every check on the evidence, the scores and the site must have passed. Checks on the project's own task list are reported and do not stop it.
+    out: A verdict.
+    check: No model takes part in it.
+  - id: d_gate
+    shape: decision
+    name: Within the rules, every check passed?
+    by: program
+    kind: rule
+    status: built
+    'yes': The domain pages, claim histories and scores update on the site
+    'no': Refused; nothing changes, and the run is reported red
+    does: The gate merges the change only on a pass.
+    out: The updated domain pages, or a refusal.
+- when: Monday
+  steps:
+  - name: Review what published
+    by: reviewers
+    kind: judgement
+    status: running
+    does: A reviewer reads every title, description and paragraph published that week against its sources, each source fetched again.
+    out: Findings, each confirmed at source before anything is changed.
+    id: review
+    to:
+    - repair
+    ran: correction
+  - name: Repair and record
+    by: reviewers
+    kind: judgement
+    status: running
+    does: A confirmed error is corrected in the article, and a correction note is written beside it.
+    out: The corrected article and an entry on the corrections page, published together.
+    id: repair
+    to:
+    - publish-repairs
+    ran: correction
+  - name: Publish the repairs
+    by: routine
+    kind: rule
+    status: built
+    does: Once the review has finished, a routine starts the publishing run, so the corrections reach the site that morning rather than later in the day. If the review has not finished, it starts nothing and the daily run publishes them.
+    out: A publishing run started, or none if the review is still running.
+    id: publish-repairs
+    to: []
+- when: First Sunday of the month
+  steps:
+  - name: The monthly review
+    by: routine
+    kind: judgement
+    status: running
+    does: The month is read as a whole. Every pattern in the register is put through seven published checks and may be narrowed, downgraded or discarded.
+    out: The monthly review and the pattern register.
+    id: monthly
+    to:
+    - pcheck
+    ran: monthly
+  - id: pcheck
+    name: Patterns against claims
+    by: program
+    kind: rule
+    status: built
+    to:
+    - revise
+    does: A program lists every pattern and claim that rest on the same papers but differ in strength by two steps or more. Each goes to the panel.
+    out: Claims sent back for review.
+  - name: Check the scoring itself
+    by: program
+    kind: rule
+    status: built
+    does: The two scorings are compared after every weekly cycle. If they have agreed on fewer than seven papers in ten on any criterion over four weeks, that criterion's rule is flagged to be rewritten
+      and tested again on papers it has not seen.
+    out: A flag. No routine may edit the rules.
+    id: agree
+    to: []
+- when: Each quarter
+  steps:
+  - name: Calibrate
+    by: readers
+    kind: judgement
+    status: built
+    does: The papers the baseline claims rest on are scored again and compared with their last scores, to catch a change in the models' judgement.
+    out: A report of any score that moved by two points or more.
+    id: calibrate
+    to: []
+- when: When the editor decides
+  steps:
+  - name: Set the scope and the rules
+    by: editor
+    kind: person
+    status: running
+    does: The editor decides what the publication covers and approves changes to the site's design and method pages. Only the editor can change the wording of a scheduled routine, or switch one back on
+      when the platform has stopped it.
+    out: The rules everything above works under.
+    id: editor
+    to: []

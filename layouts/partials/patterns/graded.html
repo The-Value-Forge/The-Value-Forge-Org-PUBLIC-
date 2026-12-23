@@ -1,0 +1,4 @@
+{{- /* The whole register with grades applied: see graded-one.html. */ -}}
+{{- $out := slice -}}
+{{- range . }}{{ $out = $out | append (partial "patterns/graded-one.html" .) }}{{ end -}}
+{{- return $out -}}

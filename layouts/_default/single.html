@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{- $slug := "" -}}{{- with .File -}}{{- $slug = .ContentBaseName -}}{{- else -}}{{- $slug = .Title | urlize -}}{{- end -}}
+{{- /* The fields this publication covers, and those it no longer does
+       (archived 6 November 2026). A piece that covered an archived field keeps
+       its text as published; its header lists only the covered fields and says
+       plainly what else it covered (the editor, 21 Nov 2026). */ -}}
+{{- $archivedNames := slice "Clinical Psychology" "Psychology" "OPAT" -}}
+{{- $covered := slice }}{{ $archived := slice -}}
+{{- range partial "as-slice.html" .Params.domains }}{{ if in $archivedNames . }}{{ $archived = $archived | append . }}{{ else }}{{ $covered = $covered | append . }}{{ end }}{{ end -}}
+{{- $isArticle := and (not .Date.IsZero) (in (slice "signal" "synthesis" "monthly") .Section) -}}
+{{- $toc := partial "toc-h2.html" . -}}
+{{- /* Long reference pages (method, scoring and the like) get the same
+       contents rail when they have three sections or more (all-pages sweep,
+       21 Nov 2026: they used under half of a wide screen). */ -}}
+{{- /* Every reading page sits in the same frame, rail and all, whatever its
+       length, so its column does not jump between pages (5 Dec 2026). */ -}}
+{{- $rail := not .Params.norail -}}
+<div class="container{{ if $rail }} art-wrap{{ end }}">
+  {{- if $rail }}
+  {{- /* On a wide screen the article's details and its sections sit in a
+         left-hand column, so the reading measure is kept and the space beside
+         it does work (21 Nov 2026). Hidden below 1280px, where the masthead
+         carries the same details. */ -}}
+  {{ partial "article-rail.html" (dict "page" . "kind" (cond (eq .Section "synthesis") "Weekly synthesis" (cond $isArticle (.Section | title) .CurrentSection.Title)) "fields" $covered "toc" $toc "label" (cond $isArticle "In this piece" "On this page")) }}
+  {{- end }}
+  <article class="content-body single--{{ .Section }}" data-pagefind-body data-slug="{{ $slug }}" data-readtime="{{ .ReadingTime }}">
+    {{/* Pagefind facets — inline key:value form keeps these out of search excerpts */}}
+    {{- if not .Date.IsZero -}}
+    <span data-pagefind-filter="Type:{{ .Section | title }}"></span>
+    {{- range partial "as-slice.html" .Params.domains }}<span data-pagefind-filter="Domain:{{ . }}"></span>{{ end }}
+    {{- range partial "as-slice.html" .Params.finding_status }}<span data-pagefind-filter="Status:{{ . | title }}"></span>{{ end }}
+    {{- end }}
+    {{ with .Parent }}<a class="back-link" href="{{ .RelPermalink }}" data-back><svg class="back-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-back-label>Back to {{ .Title }}</span></a>{{ end }}
+    <header class="content-header article-masthead">
+      {{ partial "breadcrumb.html" . }}
+      {{- /* Intelligence eyebrow: artefact kind + domain span — the wayfinding the
+             bare header lacked. Section names map to the public vocabulary. */ -}}
+      {{- if not .Date.IsZero }}
+      {{- $kind := .Section | title }}{{ if eq .Section "synthesis" }}{{ $kind = "Weekly synthesis" }}{{ end }}
+      <p class="article-masthead__eyebrow">{{ $kind }}{{ with $covered }} · {{ delimit . " · " }}{{ end }}</p>
+      {{- end }}
+      <h1 class="article-masthead__title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="article-masthead__standfirst">{{ . }}</p>{{ end }}
+      {{ with $archived }}<p class="article-masthead__archived">This piece also covered {{ delimit . " and " }}, which this publication no longer covers (archived 6 November 2026). Its text is kept as published.</p>{{ end }}
+      {{ if not .Date.IsZero }}
+      <div class="article-masthead__meta">
+        <time class="content-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        <span class="article-masthead__dot" aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>
+        {{ range partial "as-slice.html" .Params.evidence_label }}<span class="badge badge--evidence">{{ . }}</span>{{ end }}
+        {{- /* Finding status describes ONE item's place in the record (see the reader key), so it is shown on Signals only. A synthesis or monthly carries the union of its items' statuses, which says nothing about the article: "NEW" and "CONFIRMED" side by side. */ -}}{{ if eq .Section "signal" }}{{ range partial "as-slice.html" .Params.finding_status }}<span class="badge badge--status badge--{{ . | lower }}">{{ . }}</span>{{ end }}{{ end }}
+      </div>
+      {{ end }}
+    </header>
+    {{- if eq .Section "signal" }}{{ partial "evidence/where-this-sits.html" . }}{{ end }}
+    {{ if .Params.vat_signal_text }}
+      <aside class="vat-callout" aria-label="VAT signal">
+        <strong>VAT Signal ({{ .Params.vat_signal_domain | upper }}):</strong>
+        {{ .Params.vat_signal_text }}
+      </aside>
+    {{ end }}
+    {{/* Registers for pipeline prose — domain sections and claim flags.
+         Shared with layouts/monthly/single.html via the partial, because the
+         Monthly has its own template and silently missed this when the logic
+         lived inline here. */}}
+    {{- $body := partial "claim-flags.html" . -}}
+    {{/* safeHTML is required, not cosmetic: .Content is template.HTML, but
+         replaceRE returns a plain string, and Hugo escapes plain strings on
+         output — without this the whole article body renders as visible
+         markup. Safe here because $body is our own rendered content, never
+         user input. */}}
+    <div class="content-text">
+      {{ $body | safeHTML }}
+    </div>
+    {{- $inblock := false -}}
+    {{- if eq .Section "signal" }}{{ $slug2 := "" }}{{ with .File }}{{ $slug2 = .ContentBaseName }}{{ end }}{{ range site.Data.evidence_scores.readings | default slice }}{{ if eq .slug $slug2 }}{{ $inblock = true }}{{ end }}{{ end }}{{ end -}}
+    {{ if not $inblock }}{{ partial "pattern-backlinks.html" . }}{{ end }}
+    {{- if in (slice "signal" "synthesis") .Section }}{{ partial "read-again-later.html" . }}{{ end }}
+    {{ partial "sources.html" . }}
+    {{ partial "download.html" . }}
+  </article>
+</div>
+{{- if not .Date.IsZero -}}
+<div class="read-progress" data-read-progress aria-hidden="true" hidden>
+  {{ partial "read-mark.html" (dict "class" "read-mark--progress" "label" "Reading progress") }}
+  <span class="read-progress__time">{{ .ReadingTime }} min</span>
+</div>
+{{- end -}}
+{{- $cardsjs := resources.Get "js/cards.js" | resources.Minify | resources.Fingerprint -}}
+<script src="{{ $cardsjs.RelPermalink }}" integrity="{{ $cardsjs.Data.Integrity }}" defer></script>
+{{ end }}

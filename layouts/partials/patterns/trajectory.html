@@ -1,0 +1,20 @@
+{{- /* A pattern's path through the register, one cell per month: blank before
+       it existed, a status mark in each month it was read, a thin line in
+       months it stood on the register unrevisited. Context:
+       dict "p" <pattern> "months" <slice of "YYYY-MM">. */ -}}
+{{- $p := .p -}}
+{{- $byMonth := dict -}}
+{{- range $p.history }}{{ $byMonth = merge $byMonth (dict .date (lower .status)) }}{{ end -}}
+{{- $born := $p.first_appeared | default "" -}}
+{{- if not $born }}{{ with $p.history }}{{ $born = (index . 0).date }}{{ end }}{{ end -}}
+{{- $said := slice -}}
+{{- range $p.history }}{{ $said = $said | append (printf "%s %s" .date .status) }}{{ end -}}
+<span class="ptraj" role="img" aria-label="Status by month: {{ delimit $said "; " }}">
+  {{- range .months -}}
+  {{- $s := index $byMonth . -}}
+  {{- if $s }}<i class="ptraj-cell ptraj-cell--read pstat--{{ $s }}" title="{{ . }}: {{ $s | title }}"></i>
+  {{- else if ge . $born }}<i class="ptraj-cell ptraj-cell--held" title="{{ . }}: on the register, not revisited"></i>
+  {{- else }}<i class="ptraj-cell"></i>{{ end -}}
+  {{- end -}}
+</span>
+{{- /**/ -}}

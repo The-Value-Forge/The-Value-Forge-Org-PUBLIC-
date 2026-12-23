@@ -1,0 +1,14 @@
+{{- /* Auto-link PMID citations to PubMed. Accepts a string (or rendered
+       HTML) and wraps every "PMID 12345678" / "PMID: 12345678" in a link.
+       Content-side change is zero: the translator keeps writing plain
+       PMIDs and the site makes them clickable.
+       A plural list ("PMIDs 42100443, 41665982, …") links EVERY number: the
+       singular-only pattern left all eight papers behind VF-P1's founding
+       entry as plain text, which read as broken citations (18 Oct 2026). */ -}}
+{{- $s := printf "%s" . -}}
+{{- range findRE `PMIDs:?\s*\d{6,9}(?:(?:,\s*|;\s*|,?\s+and\s+)\d{6,9})+` $s -}}
+  {{- $run := . -}}
+  {{- $linked := replaceRE `(\d{6,9})` `<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" rel="external noopener">$1</a>` $run -}}
+  {{- $s = replace $s $run $linked -}}
+{{- end -}}
+{{- $s | replaceRE `PMID(:?\s*)(\d{6,9})` `<a href="https://pubmed.ncbi.nlm.nih.gov/$2/" rel="external noopener">PMID$1$2</a>` | safeHTML -}}

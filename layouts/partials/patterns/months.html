@@ -1,0 +1,20 @@
+{{- /* Returns the register's months as "YYYY-MM" strings, from the earliest
+       pattern's first month to the latest month any pattern was read (or the
+       register's intelligence window, whichever is later). */ -}}
+{{- $lo := "9999-99" -}}{{- $hi := "0000-00" -}}
+{{- with site.Data.patterns -}}
+{{- with .intelligence_window }}{{ $hi = . }}{{ end -}}
+{{- range .patterns -}}
+  {{- range .history }}{{ if lt .date $lo }}{{ $lo = .date }}{{ end }}{{ if gt .date $hi }}{{ $hi = .date }}{{ end }}{{ end -}}
+  {{- with .first_appeared }}{{ if lt . $lo }}{{ $lo = . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- if ne $lo "9999-99" -}}
+{{- $t := time (printf "%s-01" $lo) -}}
+{{- range seq 0 60 -}}
+  {{- $m := ($t.AddDate 0 . 0).Format "2006-01" -}}
+  {{- if le $m $hi }}{{ $out = $out | append $m }}{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- return $out -}}

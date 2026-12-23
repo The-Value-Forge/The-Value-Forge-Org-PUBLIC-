@@ -1,0 +1,136 @@
+{{- /* Domain foundations (T-87, laid out for T-89): what is settled in the field,
+       kept apart from the dated assessment so a correction pass cannot erode it.
+
+       Layout, the template for every domain:
+         1. the reading, always visible;
+         2. the evidence map: one row per layer, one cell per entry, the cell
+            carrying that entry's confidence as a letter AND a fill, so colour is
+            never the only signal; every cell links to its entry;
+         3. each layer as a closed <details> whose summary states its count and
+            confidence spread, so a closed page still says what is in it. The
+            first-principles register opens by default: it is what a reader who
+            knows the field looks for first.
+
+       Layer titles are domain-agnostic; a domain overrides one with
+       `foundations.titles.<layer>`. Every number shown is counted from the front
+       matter here, never written by hand, so the map cannot drift from the page.
+       Context: the domain page. Renders nothing without `foundations:`. */ -}}
+{{- with .Params.foundations -}}
+{{- $f := . -}}
+{{- $titles := partial "evidence/layer-titles.html" $f -}}
+{{- $short := dict
+      "first_principles" "Self-evident?" "natural_history" "Natural history"
+      "setting_harms" "Setting harms" "settled" "What works" "experience" "Experience"
+      "standards" "Standards" "abroad" "Abroad" "open" "Open" -}}
+{{- $order := slice "first_principles" "natural_history" "setting_harms" "settled" "experience" "standards" "abroad" "open" -}}
+{{- $letter := dict "high" "H" "moderate" "M" "low" "L" "very_low" "VL" -}}
+{{- $cname := dict "high" "High" "moderate" "Moderate" "low" "Low" "very_low" "Very low" -}}
+<section class="dfound" aria-labelledby="dfound-title">
+  <header class="dfound-head">
+    <h2 id="dfound-title" class="dfound-title">The evidence beneath the assessment</h2>
+    <p class="dfound-lede">Every claim the assessment rests on, sorted into the layers below. Each carries a <a href="/patterns/grading/">confidence grade</a>, how sure the evidence makes us, and each claim about the effect of care also carries a <a href="/method/value-added-time/">value-added time reading</a>, how far its evidence reaches towards what the person would judge.</p>
+    <p class="dfound-meta">Graded by the same rules as the patterns{{ with $f.built }} · built {{ (time .).Format "2 January 2006" }}{{ end }}{{/* The "full record" link pointed into the private repository, which a reader cannot open; removed 21 Nov 2026. Each entry carries its evidence and PubMed links on the page. */}}</p>
+  </header>
+  {{- with $f.reading }}<p class="dfound-reading">{{ . }}</p>{{ end }}
+
+  {{- /* The evidence map. */}}
+  <figure class="dmap" aria-labelledby="dmap-cap">
+    <figcaption id="dmap-cap" class="dmap-cap">Evidence map <span class="dmap-cap-note">one cell per entry, lettered by confidence; select a cell to open it</span></figcaption>
+    <ol class="dmap-rows" role="list">
+      {{- range $key := $order }}{{ with index $f $key }}
+      <li class="dmap-row">
+        <a class="dmap-layer" href="#fnd-{{ $key }}">{{ index $short $key }}</a>
+        <span class="dmap-cells">
+          {{- if eq $key "first_principles" }}
+            {{- range $i, $row := . }}{{ range $j, $p := $row.parts }}
+            <a class="dmap-cell dmap-cell--{{ $p.confidence }}" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $row.belief }} — {{ index $cname $p.confidence }} confidence"><span aria-hidden="true">{{ index $letter $p.confidence }}</span><span class="sr-only">{{ $row.belief }}, part {{ add $j 1 }}: {{ index $cname $p.confidence }} confidence</span></a>
+            {{- end }}{{ end }}
+          {{- else if eq $key "standards" }}
+            {{- range $i, $e := . }}
+            <a class="dmap-cell dmap-cell--std" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $e.name }}"><span aria-hidden="true">S</span><span class="sr-only">Standard: {{ $e.name }}</span></a>
+            {{- end }}
+          {{- else }}
+            {{- range $i, $e := . }}
+            {{- $label := $e.claim | default $e.question | default $e.finding -}}
+            <a class="dmap-cell dmap-cell--{{ $e.confidence }}" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $label | truncate 140 }} — {{ index $cname $e.confidence }} confidence"><span aria-hidden="true">{{ index $letter $e.confidence }}</span><span class="sr-only">{{ $label | truncate 140 }}: {{ index $cname $e.confidence }} confidence</span></a>
+            {{- end }}
+          {{- end }}
+        </span>
+      </li>
+      {{- end }}{{ end }}
+    </ol>
+    <p class="dmap-key" aria-hidden="true"><span class="dmap-cell dmap-cell--high">H</span> high <span class="dmap-cell dmap-cell--moderate">M</span> moderate <span class="dmap-cell dmap-cell--low">L</span> low <span class="dmap-cell dmap-cell--very_low">VL</span> very low <span class="dmap-cell dmap-cell--std">S</span> standard, which carries a standing rather than a grade</p>
+  </figure>
+
+  {{- range $key := $order }}{{ with index $f $key }}
+  {{- $entries := . -}}
+  {{- /* Count and spread for the closed summary. First principles count their parts. */ -}}
+  {{- $confs := slice -}}
+  {{- if eq $key "first_principles" }}{{ range $entries }}{{ range .parts }}{{ $confs = $confs | append .confidence }}{{ end }}{{ end }}
+  {{- else }}{{ range $entries }}{{ with .confidence }}{{ $confs = $confs | append . }}{{ end }}{{ end }}{{ end -}}
+  {{- $spread := slice -}}
+  {{- range slice "high" "moderate" "low" "very_low" }}{{ $c := . }}{{ $n := 0 }}{{ range $confs }}{{ if eq . $c }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ if $n }}{{ $spread = $spread | append (printf "%d %s" $n (lower (index $cname $c))) }}{{ end }}{{ end -}}
+  <details class="dfound-layer" id="fnd-{{ $key }}"{{ if eq $key "first_principles" }} open{{ end }}>
+    <summary class="dfound-layer-bar">
+      <h3 class="dfound-layer-title">{{ index $titles $key }}</h3>
+      <span class="dfound-layer-meta">
+        {{- if eq $key "first_principles" }}{{ len $entries }} belief{{ if ne (len $entries) 1 }}s{{ end }}, {{ len $confs }} parts graded
+        {{- else if eq $key "standards" }}{{ len $entries }} standard{{ if ne (len $entries) 1 }}s{{ end }}
+        {{- else if eq $key "open" }}{{ len $entries }} open question{{ if ne (len $entries) 1 }}s{{ end }}
+        {{- else }}{{ len $entries }} entr{{ if eq (len $entries) 1 }}y{{ else }}ies{{ end }}{{ end }}
+        {{- with $spread }} · {{ delimit . ", " }}{{ end -}}
+      </span>
+    </summary>
+
+    {{- if eq $key "first_principles" }}
+    <ol class="dfound-list dfound-fp" role="list">
+      {{- range $i, $row := $entries }}
+      <li class="dfound-item" id="fnd-{{ $key }}-{{ $i }}">
+        <p class="dfound-belief">“{{ $row.belief }}”</p>
+        <ul class="dfound-parts" role="list">
+          {{- range $row.parts }}
+          <li>{{ partial "domain-foundations-entry.html" (dict "e" . "text" .claim) }}</li>
+          {{- end }}
+        </ul>
+        <p class="dfound-verdict">{{ $row.verdict }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    {{- else if eq $key "standards" }}
+    <ol class="dfound-list dfound-std" role="list">
+      {{- range $i, $e := $entries }}
+      <li class="dfound-item" id="fnd-{{ $key }}-{{ $i }}">
+        <details>
+          <summary><span class="dfound-std-name">{{ $e.name }}</span> <span class="dfound-std-meta">{{ $e.body }} · {{ $e.year }}</span></summary>
+          <dl class="dfound-std-dl">
+            {{ with $e.status }}<div><dt>Standing</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{ with $e.asks }}<div><dt>What it asks</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{ with $e.measured }}<div><dt>What is measured</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{ with $e.evidence }}<div><dt>Does meeting it improve outcomes?</dt><dd>{{ . }}</dd></div>{{ end }}
+          </dl>
+          {{- with $e.pmids }}<p class="dfound-ev">{{ range $j, $p := . }}{{ if $j }} · {{ end }}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ $p }}/" rel="external noopener">PMID {{ $p }}</a>{{ end }}</p>{{ end }}
+        </details>
+      </li>
+      {{- end }}
+    </ol>
+    {{- else }}
+    <ol class="dfound-list{{ if eq $key "open" }} dfound-list--open{{ end }}" role="list">
+      {{- range $i, $e := $entries }}
+      <li class="dfound-item" id="fnd-{{ $key }}-{{ $i }}">
+        {{- if eq $key "abroad" }}
+        {{ partial "domain-foundations-entry.html" (dict "e" (merge $e (dict "evidence" $e.model)) "text" (printf "<b>%s.</b> %s" $e.country $e.finding | safeHTML)) }}
+        {{- else }}
+        {{ partial "domain-foundations-entry.html" (dict "e" $e "text" ($e.claim | default $e.question)) }}
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </details>
+  {{- end }}{{ end }}
+  {{- /* A link to an entry inside a closed layer opens that layer (and, for a
+         standard, the standard) before the browser scrolls to it. Without
+         script the map still links to the layer, which is closed but labelled. */}}
+  <script>(function(){function o(){var h=location.hash;if(h.indexOf('#fnd-')!==0)return;var t=document.getElementById(h.slice(1));if(!t)return;for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true;}var d=t.querySelector('details');if(d)d.open=true;t.scrollIntoView();}window.addEventListener('hashchange',o);o();})();</script>
+</section>
+{{- end -}}

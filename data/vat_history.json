@@ -1,0 +1,482 @@
+{
+  "2026-10": {
+    "domains": {
+      "D01": {
+        "carers_measured": 0,
+        "claims": 16,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 6,
+          "statement": "Of 8 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 6.",
+          "strong_claims": 8
+        },
+        "person": {
+          "not_shown": 6,
+          "shown": 1,
+          "unmeasured": 9
+        },
+        "reaches": {
+          "function": 4,
+          "harm": 3,
+          "none": 0,
+          "person": 1,
+          "place": 6,
+          "process": 2
+        },
+        "read": 16
+      },
+      "D02": {
+        "carers_measured": 2,
+        "claims": 18,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 5,
+          "person_shown_firm": 1,
+          "person_unmeasured": 6,
+          "statement": "Of 12 claims graded moderate or high, an outcome the person would judge is shown for 5 (for 1 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+          "strong_claims": 12
+        },
+        "person": {
+          "not_shown": 4,
+          "shown": 5,
+          "unmeasured": 9
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 7,
+          "none": 3,
+          "person": 5,
+          "place": 0,
+          "process": 3
+        },
+        "read": 18
+      },
+      "D03": {
+        "carers_measured": 9,
+        "claims": 18,
+        "equity_stratified": 2,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 2,
+          "statement": "Of 2 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 2.",
+          "strong_claims": 2
+        },
+        "person": {
+          "not_shown": 5,
+          "shown": 6,
+          "unmeasured": 7
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 2,
+          "none": 2,
+          "person": 6,
+          "place": 0,
+          "process": 8
+        },
+        "read": 18
+      },
+      "D04": {
+        "carers_measured": 5,
+        "claims": 23,
+        "equity_stratified": 2,
+        "headline": {
+          "person_shown": 2,
+          "person_shown_firm": 2,
+          "person_unmeasured": 6,
+          "statement": "Of 13 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 2 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+          "strong_claims": 13
+        },
+        "person": {
+          "not_shown": 13,
+          "shown": 2,
+          "unmeasured": 8
+        },
+        "reaches": {
+          "function": 8,
+          "harm": 4,
+          "none": 3,
+          "person": 2,
+          "place": 4,
+          "process": 2
+        },
+        "read": 23
+      },
+      "D05": {
+        "carers_measured": 0,
+        "claims": 16,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 4,
+          "statement": "Of 5 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 4.",
+          "strong_claims": 5
+        },
+        "person": {
+          "not_shown": 1,
+          "shown": 0,
+          "unmeasured": 15
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 5,
+          "none": 10,
+          "person": 0,
+          "place": 0,
+          "process": 1
+        },
+        "read": 16
+      }
+    },
+    "patterns": {
+      "carers_measured": 1,
+      "claims": 23,
+      "equity_stratified": 2,
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 3,
+        "statement": "Of 4 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 3.",
+        "strong_claims": 4
+      },
+      "person": {
+        "not_shown": 2,
+        "shown": 1,
+        "unmeasured": 7
+      },
+      "reaches": {
+        "function": 2,
+        "harm": 0,
+        "none": 2,
+        "person": 1,
+        "place": 2,
+        "process": 3
+      },
+      "read": 10
+    }
+  },
+  "2026-11": {
+    "domains": {
+      "D01": {
+        "carers_measured": 0,
+        "claims": 16,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 2,
+          "person_shown_firm": 0,
+          "person_unmeasured": 4,
+          "statement": "Of 8 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 0 of them, that outcome is itself graded moderate or high) and was never measured for 4.",
+          "strong_claims": 8
+        },
+        "person": {
+          "not_shown": 6,
+          "shown": 3,
+          "unmeasured": 7
+        },
+        "reaches": {
+          "function": 4,
+          "harm": 3,
+          "none": 0,
+          "person": 1,
+          "place": 6,
+          "process": 2
+        },
+        "read": 16
+      },
+      "D02": {
+        "carers_measured": 2,
+        "claims": 18,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 5,
+          "person_shown_firm": 1,
+          "person_unmeasured": 6,
+          "statement": "Of 12 claims graded moderate or high, an outcome the person would judge is shown for 5 (for 1 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+          "strong_claims": 12
+        },
+        "person": {
+          "not_shown": 4,
+          "shown": 5,
+          "unmeasured": 9
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 7,
+          "none": 3,
+          "person": 5,
+          "place": 0,
+          "process": 3
+        },
+        "read": 18
+      },
+      "D03": {
+        "carers_measured": 9,
+        "claims": 18,
+        "equity_stratified": 2,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 0,
+          "statement": "Of 2 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 0.",
+          "strong_claims": 2
+        },
+        "person": {
+          "not_shown": 7,
+          "shown": 6,
+          "unmeasured": 5
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 2,
+          "none": 2,
+          "person": 6,
+          "place": 0,
+          "process": 8
+        },
+        "read": 18
+      },
+      "D04": {
+        "carers_measured": 5,
+        "claims": 23,
+        "equity_stratified": 2,
+        "headline": {
+          "person_shown": 2,
+          "person_shown_firm": 2,
+          "person_unmeasured": 6,
+          "statement": "Of 13 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 2 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+          "strong_claims": 13
+        },
+        "person": {
+          "not_shown": 14,
+          "shown": 2,
+          "unmeasured": 7
+        },
+        "reaches": {
+          "function": 8,
+          "harm": 4,
+          "none": 3,
+          "person": 2,
+          "place": 4,
+          "process": 2
+        },
+        "read": 23
+      },
+      "D05": {
+        "carers_measured": 0,
+        "claims": 16,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 4,
+          "statement": "Of 5 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 4.",
+          "strong_claims": 5
+        },
+        "person": {
+          "not_shown": 1,
+          "shown": 0,
+          "unmeasured": 15
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 5,
+          "none": 10,
+          "person": 0,
+          "place": 0,
+          "process": 1
+        },
+        "read": 16
+      }
+    },
+    "patterns": {
+      "carers_measured": 1,
+      "claims": 25,
+      "equity_stratified": 3,
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 3,
+        "statement": "Of 4 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 3.",
+        "strong_claims": 4
+      },
+      "person": {
+        "not_shown": 2,
+        "shown": 1,
+        "unmeasured": 8
+      },
+      "reaches": {
+        "function": 2,
+        "harm": 0,
+        "none": 2,
+        "person": 1,
+        "place": 2,
+        "process": 4
+      },
+      "read": 11
+    }
+  },
+  "2026-12": {
+    "domains": {
+      "D01": {
+        "carers_measured": 0,
+        "claims": 16,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 2,
+          "person_shown_firm": 0,
+          "person_unmeasured": 4,
+          "statement": "Of 8 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 0 of them, that outcome is itself graded moderate or high) and was never measured for 4.",
+          "strong_claims": 8
+        },
+        "person": {
+          "not_shown": 6,
+          "shown": 3,
+          "unmeasured": 7
+        },
+        "reaches": {
+          "function": 4,
+          "harm": 3,
+          "none": 0,
+          "person": 1,
+          "place": 6,
+          "process": 2
+        },
+        "read": 16
+      },
+      "D02": {
+        "carers_measured": 2,
+        "claims": 18,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 5,
+          "person_shown_firm": 1,
+          "person_unmeasured": 6,
+          "statement": "Of 12 claims graded moderate or high, an outcome the person would judge is shown for 5 (for 1 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+          "strong_claims": 12
+        },
+        "person": {
+          "not_shown": 4,
+          "shown": 5,
+          "unmeasured": 9
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 7,
+          "none": 3,
+          "person": 5,
+          "place": 0,
+          "process": 3
+        },
+        "read": 18
+      },
+      "D03": {
+        "carers_measured": 9,
+        "claims": 18,
+        "equity_stratified": 2,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 0,
+          "statement": "Of 2 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 0.",
+          "strong_claims": 2
+        },
+        "person": {
+          "not_shown": 7,
+          "shown": 6,
+          "unmeasured": 5
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 2,
+          "none": 2,
+          "person": 6,
+          "place": 0,
+          "process": 8
+        },
+        "read": 18
+      },
+      "D04": {
+        "carers_measured": 5,
+        "claims": 23,
+        "equity_stratified": 2,
+        "headline": {
+          "person_shown": 2,
+          "person_shown_firm": 2,
+          "person_unmeasured": 6,
+          "statement": "Of 13 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 2 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+          "strong_claims": 13
+        },
+        "person": {
+          "not_shown": 14,
+          "shown": 2,
+          "unmeasured": 7
+        },
+        "reaches": {
+          "function": 8,
+          "harm": 4,
+          "none": 3,
+          "person": 2,
+          "place": 4,
+          "process": 2
+        },
+        "read": 23
+      },
+      "D05": {
+        "carers_measured": 0,
+        "claims": 16,
+        "equity_stratified": 0,
+        "headline": {
+          "person_shown": 0,
+          "person_shown_firm": 0,
+          "person_unmeasured": 4,
+          "statement": "Of 5 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 4.",
+          "strong_claims": 5
+        },
+        "person": {
+          "not_shown": 1,
+          "shown": 0,
+          "unmeasured": 15
+        },
+        "reaches": {
+          "function": 0,
+          "harm": 5,
+          "none": 10,
+          "person": 0,
+          "place": 0,
+          "process": 1
+        },
+        "read": 16
+      }
+    },
+    "patterns": {
+      "carers_measured": 1,
+      "claims": 27,
+      "equity_stratified": 2,
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 3,
+        "statement": "Of 4 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 3.",
+        "strong_claims": 4
+      },
+      "person": {
+        "not_shown": 2,
+        "shown": 1,
+        "unmeasured": 9
+      },
+      "reaches": {
+        "function": 3,
+        "harm": 0,
+        "none": 2,
+        "person": 1,
+        "place": 3,
+        "process": 3
+      },
+      "read": 12
+    }
+  }
+}

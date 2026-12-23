@@ -1,0 +1,46 @@
+{{- /* /domain/ — one row per domain: code, thesis, what the record holds, and
+       the patterns that cross it. The three covered domains first; the two
+       archived in November 2026 beneath, under their own heading, so their
+       pages and links survive (docs/PRODUCT-BRIEF-2026-11.md). */ -}}
+{{- $sig := where site.RegularPages "Section" "signal" -}}
+{{- $syn := where site.RegularPages "Section" "synthesis" -}}
+<div class="container">
+<div class="content-body reading-list">
+  {{ partial "page-masthead.html" . }}
+  <p class="domidx-lede">Three fields that meet in the care of one older person. Acute frailty care aims to restore function; palliative care, the quality of the time that remains, often through comfort; therapies serve both. For the same person these aims can pull in different directions, and this publication asks what the evidence says about each, about the person’s own choice between them, and where it has never asked the person.</p>
+  {{- $doms := partial "domains/list.html" . -}}
+  {{- $live := slice }}{{ $gone := slice }}{{ range $doms }}{{ if .archived }}{{ $gone = $gone | append .slug }}{{ else }}{{ $live = $live | append .slug }}{{ end }}{{ end -}}
+  {{- range $group := slice (dict "slugs" $live "head" "") (dict "slugs" $gone "head" "No longer covered") }}{{ if $group.slugs }}
+  {{- with $group.head }}
+  <h2 class="domidx-group" id="domidx-archived">{{ . }}</h2>
+  <p class="domidx-lede">Not covered from November 2026. Their assessments are kept as they stood, with any error still corrected; until the pipeline is rebuilt, new Signals in these fields may still appear.</p>
+  {{- end }}
+  <ol class="domidx" role="list">
+    {{- range $slug := $group.slugs }}
+    {{- with site.GetPage (printf "/domain/%s" $slug) }}
+    {{- $code := .Params.domain_code -}}
+    {{- $ns := 0 }}{{ $latest := false -}}
+    {{- range $sig.ByDate.Reverse }}{{ if in (partial "as-slice.html" .Params.domain) $slug }}{{ $ns = add $ns 1 }}{{ if not $latest }}{{ $latest = . }}{{ end }}{{ end }}{{ end -}}
+    {{- $ny := 0 }}{{ range $syn }}{{ if in (partial "as-slice.html" .Params.domain) $slug }}{{ $ny = add $ny 1 }}{{ end }}{{ end -}}
+    {{- $np := 0 }}{{ with site.Data.patterns }}{{ range .patterns }}{{ if in .domains $code }}{{ $np = add $np 1 }}{{ end }}{{ end }}{{ end }}
+    <li>
+      <a class="domidx-row" href="{{ .RelPermalink }}">
+        <span class="domidx-code">{{ $code }}</span>
+        <span class="domidx-main">
+          <span class="domidx-name">{{ .Title }}</span>
+          <span class="domidx-thesis">{{ .Description }}</span>
+          {{ with $latest }}<span class="domidx-latest">Latest · {{ .Date.Format "2 Jan" }} · {{ .Title }}</span>{{ end }}
+        </span>
+        <span class="domidx-figs">
+          <span><b>{{ $ns }}</b> signals</span>
+          <span><b>{{ $ny }}</b> syntheses</span>
+          <span><b>{{ $np }}</b> patterns</span>
+        </span>
+      </a>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ol>
+  {{- end }}{{ end }}
+</div>
+</div>

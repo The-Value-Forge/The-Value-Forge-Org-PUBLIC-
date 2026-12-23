@@ -1,0 +1,51 @@
+{{- /* One block of the weekly grid on /patterns/timeline/. Takes a dict:
+       weeks (the cycle Fridays to draw, oldest first), wk (Signals filed by
+       Friday), syn (syntheses by Friday), monthlies, pmoves (register moves
+       by month), lanes, dense (true when there are too many columns for the
+       count to fit inside a square; the count stays in the title and the
+       caption). Used for the latest year and for each earlier year. */ -}}
+{{- $weeks := .weeks -}}{{- $wk := .wk -}}{{- $syn := .syn -}}{{- $monthlies := .monthlies -}}{{- $pmoves := .pmoves -}}
+{{- $f0 := index $weeks 0 -}}{{- $f1 := index $weeks (sub (len $weeks) 1) -}}
+<div class="tlg-scroll" tabindex="0" role="region" aria-label="Signals per domain per week, {{ $f0.Format "January 2006" }} to {{ $f1.Format "January 2006" }}">
+  <table class="tlg-grid{{ if .dense }} tlg-grid--dense{{ end }}{{ if lt (len $weeks) 52 }}{{ if .part }} tlg-grid--part{{ end }}{{ end }}" style="--tlg-n: {{ len $weeks }}">
+    <caption class="sr-only">Signals published each week, by domain, from {{ $f0.Format "2 January 2006" }} to {{ $f1.Format "2 January 2006" }}</caption>
+    <colgroup><col class="tlg-col-head">{{ range $weeks }}<col>{{ end }}</colgroup>
+    <thead>
+      <tr class="tlg-months">
+        <td class="tlg-rowhead"></td>
+        {{- $prevM := "" }}{{ range $weeks }}{{ $m := .Format "2006-01" }}
+        <td>{{ if ne $m $prevM }}<a href="#m-{{ $m }}">{{ if and (not $.part) (eq (.Format "01") "01") }}{{ .Format "Jan 06" }}{{ else }}{{ .Format "Jan" }}{{ end }}</a>{{ end }}</td>{{ $prevM = $m }}{{ end }}
+      </tr>
+      <tr class="tlg-row tlg-row--ed">
+        <th scope="row" class="tlg-rowhead">Monthly review</th>
+        {{- range $w := $weeks }}{{ $wkEnd := $w.AddDate 0 0 7 }}{{ $hit := false }}{{ range $monthlies }}{{ if and (ge .Date.Unix $w.Unix) (lt .Date.Unix $wkEnd.Unix) }}{{ $hit = . }}{{ end }}{{ end }}
+        <td>{{ with $hit }}<a class="tlg-ed" href="{{ .RelPermalink }}" title="Monthly review: {{ .Title }}"><span class="sr-only">Monthly review: {{ .Title }}</span></a>{{ end }}</td>{{ end }}
+      </tr>
+      <tr class="tlg-row tlg-row--pat">
+        <th scope="row" class="tlg-rowhead">Pattern moves</th>
+        {{- $prevM = "" }}{{ range $weeks }}{{ $m := .Format "2006-01" }}
+        <td>{{ if and (ne $m $prevM) (index $pmoves $m) }}<a class="tlg-pm" href="#m-{{ $m }}" title="{{ index $pmoves $m }} moves in the pattern register in {{ .Format "January 2006" }}">{{ index $pmoves $m }}</a>{{ end }}</td>{{ $prevM = $m }}{{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $L := .lanes }}
+      <tr class="tlg-row{{ if $L.muted }} tlg-row--muted{{ end }}">
+        <th scope="row" class="tlg-rowhead"><b>{{ $L.code }}</b> <span class="tlg-lab">{{ $L.label }}</span></th>
+        {{- range $w := $weeks }}{{ $k := $w.Format "2006-01-02" }}
+        {{- $n := 0 }}{{ $x := false }}
+        {{- range (index $wk $k | default slice) }}{{ $ds := partial "as-slice.html" .Params.domain }}{{ $in := false }}{{ range $L.slugs }}{{ if in $ds . }}{{ $in = true }}{{ end }}{{ end }}{{ if $in }}{{ $n = add $n 1 }}{{ if gt (len $ds) 1 }}{{ $x = true }}{{ end }}{{ end }}{{ end }}
+        {{- $lv := cond (eq $n 0) 0 (cond (le $n 1) 1 (cond (le $n 3) 2 3)) }}
+        <td class="tlg-c tlg-c--{{ $lv }}{{ if $x }} tlg-c--x{{ end }}" title="{{ $L.label }}, week ending {{ $w.Format "2 Jan 2006" }}: {{ $n }} Signal{{ if ne $n 1 }}s{{ end }}{{ if $x }}, one or more spanning another domain{{ end }}">{{ if $n }}<span class="tlg-n">{{ $n }}</span>{{ end }}</td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+    <tfoot>
+      <tr class="tlg-weeks">
+        <th scope="row" class="tlg-rowhead">Week ending</th>
+        {{- range $w := $weeks }}{{ $k := $w.Format "2006-01-02" }}
+        <td>{{ with index $syn $k }}<a href="{{ .RelPermalink }}" title="Weekly synthesis, week ending {{ $w.Format "2 January 2006" }}">{{ $w.Format "2" }}</a>{{ else }}<span>{{ $w.Format "2" }}</span>{{ end }}</td>{{ end }}
+      </tr>
+    </tfoot>
+  </table>
+</div>

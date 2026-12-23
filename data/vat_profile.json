@@ -1,0 +1,743 @@
+{
+  "domains": {
+    "D01": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 16
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 16
+      },
+      "claims": 16,
+      "confidence": {
+        "high": 1,
+        "low": 5,
+        "moderate": 7,
+        "very_low": 3
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 5,
+        "unchanged": 6,
+        "unmeasured": 5
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 16
+      },
+      "headline": {
+        "person_shown": 2,
+        "person_shown_firm": 0,
+        "person_unmeasured": 4,
+        "statement": "Of 8 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 0 of them, that outcome is itself graded moderate or high) and was never measured for 4.",
+        "strong_claims": 8
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 6,
+        "shown": 3,
+        "unmeasured": 7
+      },
+      "reaches": {
+        "function": 4,
+        "harm": 3,
+        "none": 0,
+        "person": 1,
+        "place": 6,
+        "process": 2
+      },
+      "read": 16,
+      "unread": 0,
+      "unread_at": []
+    },
+    "D02": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 18
+      },
+      "carers": {
+        "measured": 2,
+        "unmeasured": 16
+      },
+      "claims": 18,
+      "confidence": {
+        "high": 0,
+        "low": 4,
+        "moderate": 12,
+        "very_low": 2
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 18
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 18
+      },
+      "headline": {
+        "person_shown": 5,
+        "person_shown_firm": 1,
+        "person_unmeasured": 6,
+        "statement": "Of 12 claims graded moderate or high, an outcome the person would judge is shown for 5 (for 1 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+        "strong_claims": 12
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 4,
+        "shown": 5,
+        "unmeasured": 9
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 7,
+        "none": 3,
+        "person": 5,
+        "place": 0,
+        "process": 3
+      },
+      "read": 18,
+      "unread": 0,
+      "unread_at": []
+    },
+    "D03": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 18
+      },
+      "carers": {
+        "measured": 9,
+        "unmeasured": 9
+      },
+      "claims": 18,
+      "confidence": {
+        "high": 1,
+        "low": 12,
+        "moderate": 1,
+        "very_low": 4
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 2,
+        "unchanged": 6,
+        "unmeasured": 10
+      },
+      "equity": {
+        "stratified": 2,
+        "unstratified": 16
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "Of 2 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 0.",
+        "strong_claims": 2
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 7,
+        "shown": 6,
+        "unmeasured": 5
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 2,
+        "none": 2,
+        "person": 6,
+        "place": 0,
+        "process": 8
+      },
+      "read": 18,
+      "unread": 0,
+      "unread_at": []
+    },
+    "D04": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 23
+      },
+      "carers": {
+        "measured": 5,
+        "unmeasured": 18
+      },
+      "claims": 23,
+      "confidence": {
+        "high": 2,
+        "low": 4,
+        "moderate": 11,
+        "very_low": 6
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 4,
+        "unchanged": 2,
+        "unmeasured": 17
+      },
+      "equity": {
+        "stratified": 2,
+        "unstratified": 21
+      },
+      "headline": {
+        "person_shown": 2,
+        "person_shown_firm": 2,
+        "person_unmeasured": 6,
+        "statement": "Of 13 claims graded moderate or high, an outcome the person would judge is shown for 2 (for 2 of them, that outcome is itself graded moderate or high) and was never measured for 6.",
+        "strong_claims": 13
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 14,
+        "shown": 2,
+        "unmeasured": 7
+      },
+      "reaches": {
+        "function": 8,
+        "harm": 4,
+        "none": 3,
+        "person": 2,
+        "place": 4,
+        "process": 2
+      },
+      "read": 23,
+      "unread": 0,
+      "unread_at": []
+    },
+    "D05": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 16
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 16
+      },
+      "claims": 16,
+      "confidence": {
+        "high": 3,
+        "low": 7,
+        "moderate": 2,
+        "very_low": 4
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 2,
+        "unchanged": 0,
+        "unmeasured": 14
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 16
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 4,
+        "statement": "Of 5 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 4.",
+        "strong_claims": 5
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 1,
+        "shown": 0,
+        "unmeasured": 15
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 5,
+        "none": 10,
+        "person": 0,
+        "place": 0,
+        "process": 1
+      },
+      "read": 16,
+      "unread": 0,
+      "unread_at": []
+    }
+  },
+  "ladder": [
+    "person",
+    "harm",
+    "place",
+    "function",
+    "process",
+    "none"
+  ],
+  "patterns": {
+    "accompanied": {
+      "not_shown": 0,
+      "shown": 0,
+      "unmeasured": 12
+    },
+    "carers": {
+      "measured": 1,
+      "unmeasured": 11
+    },
+    "claims": 27,
+    "confidence": {
+      "high": 0,
+      "low": 4,
+      "moderate": 4,
+      "very_low": 3
+    },
+    "cost": {
+      "increased": 2,
+      "reduced": 4,
+      "unchanged": 1,
+      "unmeasured": 5
+    },
+    "equity": {
+      "stratified": 2,
+      "unstratified": 10
+    },
+    "headline": {
+      "person_shown": 0,
+      "person_shown_firm": 0,
+      "person_unmeasured": 3,
+      "statement": "Of 4 claims graded moderate or high, an outcome the person would judge is shown for 0 and was never measured for 3.",
+      "strong_claims": 4
+    },
+    "not_effect": 15,
+    "person": {
+      "not_shown": 2,
+      "shown": 1,
+      "unmeasured": 9
+    },
+    "reaches": {
+      "function": 3,
+      "harm": 0,
+      "none": 2,
+      "person": 1,
+      "place": 3,
+      "process": 3
+    },
+    "read": 12,
+    "unread": 0,
+    "unread_at": []
+  },
+  "publication": {
+    "2026-05": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 0
+      },
+      "claims": 3,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 0
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 0
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 0,
+        "none": 0,
+        "person": 0,
+        "place": 0,
+        "process": 0
+      },
+      "read": 0,
+      "status": "not yet read",
+      "unread": 3
+    },
+    "2026-06": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 0
+      },
+      "claims": 9,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 0
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 0
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 0,
+        "none": 0,
+        "person": 0,
+        "place": 0,
+        "process": 0
+      },
+      "read": 0,
+      "status": "not yet read",
+      "unread": 9
+    },
+    "2026-07": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 0
+      },
+      "claims": 37,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 0
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 0
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 0,
+        "none": 0,
+        "person": 0,
+        "place": 0,
+        "process": 0
+      },
+      "read": 0,
+      "status": "not yet read",
+      "unread": 37
+    },
+    "2026-08": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 0
+      },
+      "claims": 47,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 0
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 0
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 0,
+        "none": 0,
+        "person": 0,
+        "place": 0,
+        "process": 0
+      },
+      "read": 0,
+      "status": "not yet read",
+      "unread": 47
+    },
+    "2026-09": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 0
+      },
+      "claims": 30,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 0
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 0
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 0,
+        "none": 0,
+        "person": 0,
+        "place": 0,
+        "process": 0
+      },
+      "read": 0,
+      "status": "not yet read",
+      "unread": 30
+    },
+    "2026-10": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 0
+      },
+      "claims": 20,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 0,
+        "unchanged": 0,
+        "unmeasured": 0
+      },
+      "equity": {
+        "stratified": 0,
+        "unstratified": 0
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 0
+      },
+      "reaches": {
+        "function": 0,
+        "harm": 0,
+        "none": 0,
+        "person": 0,
+        "place": 0,
+        "process": 0
+      },
+      "read": 0,
+      "status": "not yet read",
+      "unread": 20
+    },
+    "2026-11": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 16
+      },
+      "carers": {
+        "measured": 1,
+        "unmeasured": 15
+      },
+      "claims": 33,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 1,
+        "reduced": 2,
+        "unchanged": 2,
+        "unmeasured": 11
+      },
+      "equity": {
+        "stratified": 4,
+        "unstratified": 12
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 0,
+        "shown": 3,
+        "unmeasured": 13
+      },
+      "reaches": {
+        "function": 4,
+        "harm": 1,
+        "none": 3,
+        "person": 3,
+        "place": 0,
+        "process": 5
+      },
+      "read": 16,
+      "status": "read",
+      "unread": 17
+    },
+    "2026-12": {
+      "accompanied": {
+        "not_shown": 0,
+        "shown": 0,
+        "unmeasured": 15
+      },
+      "carers": {
+        "measured": 0,
+        "unmeasured": 15
+      },
+      "claims": 38,
+      "confidence": {
+        "high": 0,
+        "low": 0,
+        "moderate": 0,
+        "very_low": 0
+      },
+      "cost": {
+        "increased": 0,
+        "reduced": 3,
+        "unchanged": 2,
+        "unmeasured": 10
+      },
+      "equity": {
+        "stratified": 6,
+        "unstratified": 9
+      },
+      "headline": {
+        "person_shown": 0,
+        "person_shown_firm": 0,
+        "person_unmeasured": 0,
+        "statement": "No claim graded moderate or high has been read yet.",
+        "strong_claims": 0
+      },
+      "not_effect": 0,
+      "person": {
+        "not_shown": 4,
+        "shown": 2,
+        "unmeasured": 9
+      },
+      "reaches": {
+        "function": 1,
+        "harm": 1,
+        "none": 2,
+        "person": 2,
+        "place": 3,
+        "process": 6
+      },
+      "read": 15,
+      "status": "read",
+      "unread": 23
+    }
+  },
+  "standard": "docs/method/VALUE-ADDED-TIME.md, sections 7 to 9"
+}

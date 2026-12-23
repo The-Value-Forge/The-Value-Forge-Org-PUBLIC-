@@ -1,0 +1,25 @@
+{{- /* One foundations entry: claim type, confidence, outcome, evidence, sources.
+       Context: dict "e" (the entry) "text" (the claim sentence to show). */ -}}
+{{- $e := .e -}}
+{{- $types := dict "natural_history" "How often it happens" "exposure_harm" "Harm from exposure" "effect" "What works" "mechanism" "How it works" "experience" "Lived experience" "system_state" "State of the system" -}}
+<p class="dfound-claim">{{ .text }}</p>
+<p class="dfound-facts">{{ with $e.claim_type }}<span class="dfound-type" title="Claim type: graded by its own method">{{ index $types . | default . }}</span>{{ end }}{{ partial "patterns/confidence.html" $e.confidence }}{{ with $e.outcome }}<span class="dfound-outcome">{{ . }}</span>{{ end }}<span class="dfound-ev">{{ $e.evidence }}{{ range $e.pmids }} · <a href="https://pubmed.ncbi.nlm.nih.gov/{{ . }}/" rel="external noopener">PMID {{ . }}</a>{{ end }}</span></p>
+{{- /* The VAT reading (paper 1, section 7; /method/value-added-time/): how far
+       this claim's evidence reaches towards what the person would judge. Shown
+       only where a reading exists; an effect claim without one says so. */ -}}
+{{- if not site.Data.evidence_scores -}}
+{{- with $e.vat -}}
+{{- $rung := dict "person" "what the person judges" "harm" "harms the person experiences" "place" "alive and at home" "function" "daily function" "process" "system measures only" "none" "no outcome moved" -}}
+{{- $person := dict "shown" "shown" "not_shown" "measured, not shown" "unmeasured" "never measured" -}}
+{{- $cost := dict "reduced" "reduced" "unchanged" "unchanged" "increased" "increased" "unmeasured" "not measured" -}}
+<p class="dfound-vat"><a class="dfound-vat__label" href="/method/value-added-time/">VAT reading</a>
+  <span>Reaches: {{ index $rung .reaches }}</span>
+  <span>Person-judged outcome: {{ index $person .person }}{{ with .person_confidence }} ({{ replace . "_" " " }}){{ end }}</span>
+  <span>Time the care takes: {{ index $cost .cost }}</span>
+  <span>Carers: {{ if eq .carers "measured" }}measured{{ else }}not measured{{ end }}</span>
+  {{- if eq .equity "stratified" }}<span>Results for frail or deprived groups</span>{{ end }}
+  <span class="dfound-vat__note">{{ .note }}</span></p>
+{{- else -}}
+{{- if eq $e.claim_type "effect" }}<p class="dfound-vat dfound-vat--unread"><a class="dfound-vat__label" href="/method/value-added-time/">VAT reading</a> <span>not yet read</span></p>{{ end -}}
+{{- end -}}
+{{- end -}}

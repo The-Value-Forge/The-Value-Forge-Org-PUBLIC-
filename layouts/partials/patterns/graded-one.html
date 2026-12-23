@@ -1,0 +1,19 @@
+{{- /* One pattern with its October 2026 grade applied (T-85). Takes a register
+       entry from data/patterns.json and returns it with:
+         .status          — the graded status while the grade is current,
+                            otherwise the register's own
+         .register_status — what the pipeline's register says
+         .grade           — the entry from data/pattern_grades.yaml, if any
+         .grade_current   — true while the register has not moved since grading
+       A grade is current while the register still shows the status and the
+       last-read month it was graded against. Once the pipeline moves the
+       pattern, the register leads again and the card says so. Nothing is reset
+       by hand. */ -}}
+{{- $p := . -}}
+{{- $g := index (site.Data.pattern_grades.patterns | default dict) $p.id -}}
+{{- $last := "" -}}{{- with $p.history }}{{ $last = (index (last 1 .) 0).date }}{{ end -}}
+{{- $reg := lower ($p.status | default "provisional") -}}
+{{- $current := false -}}
+{{- with $g }}{{ if and (eq .register_status $reg) (eq .graded_through $last) }}{{ $current = true }}{{ end }}{{ end -}}
+{{- $status := $reg -}}{{- if $current }}{{ $status = $g.status }}{{ end -}}
+{{- return merge $p (dict "status" $status "register_status" $reg "grade" $g "grade_current" $current) -}}

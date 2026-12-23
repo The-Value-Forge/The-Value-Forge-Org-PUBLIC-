@@ -1,0 +1,19 @@
+{{- /* The ONE definition of the publication's domains, read from the domain
+       pages themselves (content/domain/dNN/_index.md; "domain" is a taxonomy, so these are its term pages). A domain is archived
+       when its page carries an `archived:` block. Every template that lists,
+       names or filters domains calls this instead of writing D01..D05 out by
+       hand: on 6 November 2026 two domains were archived, and the templates
+       that held their own lists (the pattern pages, the pattern list, the VAT
+       profile, the archive browser) kept showing them as live.
+       Returns a slice of dicts, in code order:
+         slug "d01", code "D01", name (page title), archived (bool), page.
+       Usage: {{ $doms := partial "domains/list.html" . }}
+              {{ range where $doms "archived" false }} ... {{ end }} */ -}}
+{{- $out := slice -}}
+{{- with site.GetPage "/domain" -}}
+  {{- range sort .Pages "File.Dir" -}}
+    {{- $slug := path.Base (strings.TrimSuffix "/" .File.Dir) -}}
+    {{- $out = $out | append (dict "slug" $slug "code" (upper $slug) "name" .Title "archived" (isset .Params "archived") "page" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

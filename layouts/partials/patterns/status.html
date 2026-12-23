@@ -1,0 +1,9 @@
+{{- /* One status mark, the same everywhere a pattern's status is shown: a glyph
+       whose shape carries the state (so colour is never the only signal) and
+       the label. Context: the status string. Definitions live in
+       data/pattern_lifecycle.yaml and ride along as the title. */ -}}
+{{- $key := lower (. | default "provisional") -}}
+{{- $def := false -}}
+{{- range site.Data.pattern_lifecycle.states }}{{ if eq .key $key }}{{ $def = . }}{{ end }}{{ end -}}
+<span class="pstat pstat--{{ $key }}"{{ with $def }} title="{{ .short }}"{{ end }}>{{ with $def }}{{ .label }}{{ else }}{{ $key | title }}{{ end }}</span>
+{{- /**/ -}}

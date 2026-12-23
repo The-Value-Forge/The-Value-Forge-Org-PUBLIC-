@@ -1,0 +1,24 @@
+{{- /* "Read again later": the forward half of the weekly look-back (21 Nov 2026).
+       Each synthesis and monthly review links back to the earlier findings it
+       confirms, narrows or contradicts; this lists, on the earlier piece, every
+       later synthesis or review that links to it, so a finding can be followed
+       forward from where it first appeared. Worked out at build time from the
+       later pieces' own links, so it cannot drift. Context: the Page. */ -}}
+{{- $me := .RelPermalink -}}
+{{- $mine := .Date -}}
+{{- $later := slice -}}
+{{- range (where site.RegularPages "Section" "in" (slice "synthesis" "monthly")).ByDate -}}
+  {{- if and (ne .RelPermalink $me) (gt .Date $mine) (strings.Contains .RawContent (printf "(%s)" $me)) -}}
+    {{- $later = $later | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- with $later }}
+<section class="read-later" aria-labelledby="read-later-title">
+  <p class="read-later__label" id="read-later-title">Read again later</p>
+  <ul class="read-later__list" role="list">
+    {{- range . }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> <span class="read-later__kind">{{ if eq .Section "monthly" }}Monthly review{{ else }}Weekly synthesis{{ end }}</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

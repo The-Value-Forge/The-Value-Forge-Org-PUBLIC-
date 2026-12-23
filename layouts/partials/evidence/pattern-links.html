@@ -1,0 +1,21 @@
+{{- /* Which domain claims and which patterns rest on the same papers (21 Nov 2026).
+       The pattern register and the domain claims are two accounts of what the
+       evidence shows, written by different routines; until now neither read the
+       other. This joins them through the papers both cite: a pattern's history
+       names its sources by PMID (references) and by article slug (supporting);
+       the evidence ledger links each scored paper to one claim. Worked out at
+       build time from the two data files, so it can never go stale.
+       Returns dict: by_pattern (pattern id -> claim ids), by_claim (claim id ->
+       pattern ids). Use with partialCached. */ -}}
+{{- $papers := site.Data.evidence_scores.readings | default slice -}}
+{{- $byP := dict }}{{ $byC := dict -}}
+{{- range site.Data.patterns.patterns | default slice }}{{ $pid := .id -}}
+  {{- $pm := slice }}{{ $sl := slice -}}
+  {{- range .history }}{{ range .references }}{{ with .pmid }}{{ $pm = $pm | append (string .) }}{{ end }}{{ end }}{{ range .supporting }}{{ $sl = $sl | append (string .) }}{{ end }}{{ end -}}
+  {{- $cs := slice -}}
+  {{- range $papers }}{{ if and (ne .claim "NONE") (or (and .pmid (in $pm (string .pmid))) (in $sl .slug)) }}{{ if not (in $cs .claim) }}{{ $cs = $cs | append .claim }}{{ end }}{{ end }}{{ end -}}
+  {{- with $cs }}{{ $byP = merge $byP (dict $pid (sort .)) -}}
+    {{- range . }}{{ $cur := index $byC . | default slice }}{{ if not (in $cur $pid) }}{{ $byC = merge $byC (dict . ($cur | append $pid)) }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "by_pattern" $byP "by_claim" $byC) -}}

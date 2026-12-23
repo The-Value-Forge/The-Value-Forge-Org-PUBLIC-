@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- /* How we grade (/patterns/grading/), T-85. A prose page in the register's own
+       section, so the Patterns tab holds the claim, its record and the rules that
+       move it. Uses the article frame rather than patterns/single.html, which
+       expects a pattern in .Params. */ -}}
+{{- $toc := partial "toc-h2.html" . -}}
+<div class="container art-wrap">
+  {{ partial "article-rail.html" (dict "page" . "kind" .CurrentSection.Title "toc" $toc "label" "On this page") }}
+  <article class="content-body single--grading" data-pagefind-body>
+    {{ with .Parent }}{{ if not .IsHome }}<a class="back-link" href="{{ .RelPermalink }}" data-back><svg class="back-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-back-label>Back to {{ .Title }}</span></a>{{ end }}{{ end }}
+    <header class="content-header article-masthead">
+      {{ partial "breadcrumb.html" . }}
+      {{ with .Params.eyebrow }}<p class="article-masthead__eyebrow">{{ . }}</p>{{ end }}
+      <h1 class="article-masthead__title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="article-masthead__standfirst">{{ . }}</p>{{ end }}
+    </header>
+    <div class="content-text">
+      {{ .Content }}
+    </div>
+    {{ partial "sources.html" . }}
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,13 @@
+{{- /* One step of the grading written as a formula, with whether the step is a
+       RULE (anyone applying it to the same inputs gets the same answer) or a
+       JUDGEMENT (a trained reader could disagree; the page says how that is
+       contained). Used on /method/workings/.
+
+       {{< rule kind="rule" >}}standing(P) = min over its claims of conf(c){{< /rule >}}
+
+       The formula is set in the mono register because it is data, not prose. */ -}}
+{{- $kind := .Get "kind" | default "rule" -}}
+<div class="rule rule--{{ $kind }}" role="note">
+  <span class="rule__kind">{{ if eq $kind "judgement" }}Judgement{{ else if eq $kind "mixed" }}Judgement, then rule{{ else }}Rule{{ end }}</span>
+  <p class="rule__eq">{{ .Inner | strings.TrimSpace | safeHTML }}</p>
+</div>

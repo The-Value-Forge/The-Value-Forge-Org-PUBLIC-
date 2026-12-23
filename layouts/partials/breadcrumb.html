@@ -1,0 +1,21 @@
+{{ if not .IsHome }}
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+      <meta itemprop="position" content="1">
+    </li>
+    {{ if and .Parent (not .Parent.IsHome) }}
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="{{ .Parent.RelPermalink }}" itemprop="item"><span itemprop="name">{{ .Parent.Title }}</span></a>
+        <meta itemprop="position" content="2">
+      </li>
+    {{ end }}
+    {{- /* On an article the title is the headline directly below, so the last crumb is
+           kept for screen readers and structured data but not shown twice. */}}
+    <li aria-current="page"{{ if .IsPage }} class="sr-only"{{ end }}>
+      <span>{{ .Title }}</span>
+    </li>
+  </ol>
+</nav>
+{{ end }}

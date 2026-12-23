@@ -1,0 +1,16 @@
+{{- /* The wide-screen column beside an article (21 Nov 2026): the piece's kind,
+       fields, date and read time, and its sections as links. Used by
+       _default/single.html (Signals, syntheses) and monthly/single.html.
+       Context: dict page, kind, fields (slice), toc (heading fragments). */ -}}
+{{- $p := .page -}}{{- $label := .label | default "In this piece" -}}
+<aside class="art-rail" aria-label="About this piece">
+  <p class="art-rail__kind">{{ .kind }}</p>
+  {{ with .fields }}<p class="art-rail__fields">{{ delimit . " · " }}</p>{{ end }}
+  <p class="art-rail__meta">{{ if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 January 2006" }}</time><br>{{ end }}{{ $p.ReadingTime }} min read</p>
+  {{- with .toc }}
+  <nav class="art-rail__toc" aria-label="Sections of this piece">
+    <p class="art-rail__label">{{ $label }}</p>
+    <ol role="list">{{ range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>{{ end }}</ol>
+  </nav>
+  {{- end }}
+</aside>

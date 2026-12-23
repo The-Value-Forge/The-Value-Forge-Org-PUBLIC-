@@ -1,0 +1,7 @@
+{{- /* Returns the given patterns in register order (VF-P2 before VF-P10):
+       sorting on the id string puts P10 between P1 and P2. */ -}}
+{{- $rows := slice -}}
+{{- range . }}{{ $rows = $rows | append (dict "n" (int (strings.TrimPrefix "VF-P" .id)) "p" .) }}{{ end -}}
+{{- $out := slice -}}
+{{- range sort $rows "n" }}{{ $out = $out | append .p }}{{ end -}}
+{{- return $out -}}

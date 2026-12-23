@@ -1,0 +1,374 @@
+# Pattern grades — repo-owned, editorial. NOT the pipeline's register.
+#
+# data/patterns.json is written by the pipeline and is never hand-edited. This
+# file records the October 2026 re-grade of every pattern under the grading
+# criteria v0.3 (docs/PATTERN-GRADING-CRITERIA-v0.3.md), from two independent
+# grading passes reconciled in docs/audits/pattern-regrade-2026-10.md.
+#
+# How the site uses it (layouts/partials/patterns/graded-one.html): a grade is
+# CURRENT while the register still shows the status and last-read month it was
+# graded against (register_status, graded_through). While current, the graded
+# status is what the site shows, and the card says the register will move at
+# the next monthly review. The moment the pipeline moves the pattern, the grade
+# is STALE: the site shows the register's own status and the card says it was
+# graded against an earlier record. Nothing to reset by hand.
+#
+# Confidence: high | moderate | low | very_low. Verdicts on a domain's starting
+# point: confirms | qualifies | contradicts | silent.
+
+graded: "2026-10-18"
+criteria: "v0.3"
+passes: 2
+agreement:
+  status: "15 of 18"
+  confidence: "17 of 18"
+
+patterns:
+  VF-P1:
+    register_status: established
+    graded_through: "2026-07"
+    status: provisional
+    confidence: very_low
+    revised: "2026-10-19"
+    revision: "Re-graded on 19 October against the new frailty foundations, then tested again on timing the same day, by two blind passes each time. The pattern now carries three claims graded apart: specialist care from the start of an admission is moderate; long delays harm is low, at the upper end; moving the same input earlier is very low, because the trials that randomise timing found no gain."
+    claim: "Specialist geriatric assessment and care from the start of an acute hospital admission improve outcomes older people value, and long delays in an acute episode are linked to harm. That giving the same input sooner than it is already given helps has not been shown."
+    claims:
+      - {label: "Specialist care in hospital", text: "Specialist geriatric assessment and care for older people in hospital, compared with usual care, make it more likely an older person is alive and at home, and less likely to lose function or move into a care home.", confidence: moderate, domains: [D01], note: "Trials are high certainty in their own terms; downgraded once because most are older, from outside the NHS, and say nothing about deprived or dispersed populations.", vat: {reaches: place, person: unmeasured, cost: reduced, accompanied: unmeasured, carers: unmeasured, equity: unstratified, note: "Inpatient comprehensive geriatric assessment made being alive and at home at 3 to 12 months more likely (RR 1.06, high certainty) and nursing-home admission less likely (RR 0.80), with no difference in dependence; acute geriatric units reduced functional decline at discharge, and a review mixing randomised and quasi-experimental trials also found fewer falls, less delirium and a stay about 0.6 days shorter; quality of life appears only as a low-certainty QALY gain of 0.012 whose interval crosses zero.", falsifier: "A contemporary NHS trial of specialist geriatric care from admission finding no difference in being alive and at home, or a trial measuring quality of life or goal attainment finding those kept at home no better off than controls."}}
+      - {label: "Long delays harm", text: "Long waits in an acute episode are linked to worse outcomes for older people: many hours or a night in the emergency department, slow transfer to a geriatric ward, hip surgery delayed beyond a day or two.", confidence: low, domains: [D01], note: "Observational only, so it starts low; held at the upper end of low by a graded dose-response in several countries (in England, one extra death for every 82 patients waiting beyond six to eight hours). Sicker patients waiting longer explains part of it, frailty is rarely measured directly, and one meta-analysis found harm only beyond 24 hours.", vat: {effect: false, note: "Describes the harm of a setting, long waits in the emergency department or for a geriatric ward or surgery, rather than the effect of any care; section 7.1 does not read the harms of a setting."}}
+      - {label: "Moving the same input earlier", text: "Giving the same specialist input sooner than it is already given improves outcomes: at the front door, before the crisis, or across the other domains.", confidence: very_low, domains: [D01, D03], note: "Where timing has been randomised the results lean to no gain: hip surgery at six hours rather than 24 did not reduce deaths (HIP ATTACK); very early mobilisation after stroke did harm (AVERT); early against later palliative care in advanced cancer found no difference in quality of life, though survival was better (ENABLE III). Very low means not shown, not wrong.", vat: {reaches: place, person: not_shown, person_confidence: low, cost: unchanged, accompanied: unmeasured, carers: unmeasured, equity: unstratified, note: "Where timing was randomised, hip surgery at six hours rather than 24 left mortality and major complications unchanged, very early mobilisation after stroke reduced favourable outcomes, and early rather than three-month-delayed palliative care left quality of life, symptoms and mood unchanged and hospital days similar while one-year survival was higher (63% against 48%).", falsifier: "Further randomised trials of earlier against later specialist input in frail older people finding no difference in being alive at home, function or quality of life."}}
+    starting:
+      - {d: D01, v: qualifies, note: "foundations: care from admission is moderate to high; earlier still is unsettled"}
+      - {d: D02, v: qualifies, note: "foundations (21 Oct): shorter waits go with better Talking Therapies outcomes at service level; no study shows one person's wait causes a worse outcome, and the one tiny randomised test of a scheduled wait found no harm"}
+      - {d: D03, v: qualifies, note: "early palliative care helps in cancer; the trial of timing itself was null on quality of life"}
+      - {d: D04, v: qualifies, note: "foundations (21 Oct): the one large timing test, very early high-dose mobilisation after stroke (AVERT), made outcomes worse"}
+      - {d: D05, v: silent, note: "the OPAT lever is right-sizing IV treatment, not earliness"}
+    evidence: {fitting: 16, not_testing: 4, unverified: 2, recognition: 5, span_earned: [D01, D03]}
+    disproof: "For the delay claim: studies that measure frailty and adjust properly for severity finding no excess harm from long waits. For the earlier-is-better claim: further trials of earlier against later input finding no difference in being alive at home, function or quality of life; HIP ATTACK and ENABLE III already point that way."
+    passes: "two passes, reconciled to the more cautious"
+    finding: "A single low grade blurred three claims. The field's settled evidence supports specialist care from the outset at moderate confidence. Avoiding long delays is better supported than racing to be first: the evidence fits a threshold, where long waits harm but speeding up care that is already reasonably prompt adds little. Its July record reads the HERO trial as a timing boundary; HERO tested extended home exercise after discharge, not timing."
+
+  VF-P2:
+    register_status: established
+    graded_through: "2026-10"
+    status: provisional
+    confidence: very_low
+    claim: "Structured information entry, such as forecast discharge dates and digital frailty triggers, goes with process gains in single systems. That it is necessary for clinical outcomes is untested."
+    starting:
+      - {d: D01, v: silent, note: "makes no claim on information infrastructure"}
+      - {d: D03, v: qualifies, note: "foundations (21 Oct): advance care planning raises documentation in every trial without changing quality of life or care use; the place-of-death cohort had little room to differ (82.5% died at home)"}
+    evidence: {fitting: 2, not_testing: 0, unverified: 2, recognition: 4, span_earned: [D01]}
+    disproof: "A comparable system delivering equivalent outcomes without the infrastructure."
+    passes: agreed
+    finding: "The sources show association within single systems. None tests necessity, and better-organised hospitals may simply do both."
+    vat:
+      reaches: process
+      person: unmeasured
+      cost: reduced
+      accompanied: unmeasured
+      carers: unmeasured
+      equity: unstratified
+      note: "Earlier entry of a forecast discharge date went with fewer unnecessary bed days across 112,930 visits in four US hospitals (association only), and a digital frailty trigger completed frailty scoring within four days for 71% of inpatients in one centre, with no comparator and no patient outcome measured."
+      falsifier: "A comparable system delivering equivalent outcomes without the infrastructure, or a controlled study finding no fall in unnecessary bed days when forecast dates are entered early."
+
+  VF-P3:
+    register_status: established
+    graded_through: "2026-10"
+    status: provisional
+    confidence: low
+    claim: "UK palliative virtual wards depend largely on charitable funding. National reports, not yet read at source here, are consistent with community capacity shortfalls."
+    starting:
+      - {d: D03, v: confirms, note: "the statutory duty is discretionary, with no data showing a funding change"}
+      - {d: D05, v: silent, note: "foundations (21 Oct): provision is not measured nationally and the outcome registry is voluntary, so unevenness is neither shown nor refuted; the earlier 'confirms' rested on NHS England guidance that could not be read at source"}
+    evidence: {fitting: 2, not_testing: 4, unverified: 4, recognition: 1, span_earned: [D03]}
+    disproof: "A national measure of community capacity showing equipment and staffing at or above specification."
+    passes: "agreed on status; one pass could not read the palliative virtual ward survey and earned no domain"
+    finding: "Four of its sources do not test the claim and four could not be read at source. Two June figures were misdescribed: 'cognition improved 8.5%' means it improved in 8.5% of patients."
+    vat:
+      effect: false
+      note: "Describes how palliative virtual wards are funded and the capacity around them, the state of a system, not the effect of any care."
+
+  VF-P4:
+    register_status: established
+    graded_through: "2026-10"
+    status: provisional
+    confidence: low
+    claim: "Risk scores calibrated in hospital discriminate poorly or overestimate risk when used in home-based acute care (NEWS2 on virtual wards; Padua and IMPROVE in hospital at home). Whether this harms patients is not measured."
+    starting:
+      - {d: D01, v: silent, note: "no holding on tools used at home"}
+      - {d: D05, v: silent, note: "foundations (21 Oct): no holding on risk scores used at home; the earlier 'contradicts' described a change to the domain's own ceftriaxone prior, which does not bear on this pattern"}
+    evidence: {fitting: 3, not_testing: 1, unverified: 0, recognition: 0, span_earned: [D01, D05]}
+    disproof: "A prospective comparison at home showing a hospital-designed score or device performing at ward-level accuracy."
+    passes: "disagreed: one pass would qualify it on the narrower claim (moderate); reconciled to the more cautious grade, because both read the same two cohorts"
+    finding: "The wearable study was described as 'ward-validated', but the device underperformed on the ward too (oxygen data 48% complete against 84%). No source measures harm."
+    vat:
+      effect: false
+      note: "Describes how well risk scores discriminate and calibrate outside hospital, the accuracy of a measure, not the effect of care; the claim itself says harm to patients is not measured."
+
+  VF-P5:
+    register_status: qualified
+    graded_through: "2026-10"
+    status: qualified
+    confidence: moderate
+    revised: "2026-10-21"
+    revision: "Re-checked on 21 October against the new therapies foundations, by two passes. SPRINTT, a blinded trial of 1,519 people aged 70 or over with physical frailty and sarcopenia, reduced mobility disability in those with lower physical performance, so 'patient-valued outcomes are not shown' was no longer true as written. Status and confidence unchanged; the claim is narrowed to what the trial shows. The second pass also flags that the combination-specific evidence for strength may be weaker than moderate; that is recorded for the next re-grade, not acted on, because the reviews behind it were not read by both passes."
+    claim: "Combined exercise and nutrition improve strength and physical performance in people with sarcopenia. In one large trial, physical activity with nutritional counselling reduced mobility disability in people with physical frailty, sarcopenia and lower performance; that it changes the course of frailty, falls or quality of life is not shown."
+    claims:
+      - {label: "Strength and physical performance", text: "Combined exercise and nutrition improve strength and physical performance in people with sarcopenia.", confidence: moderate, domains: [D04], note: "Unchanged from the October re-grade. The second pass on 21 October flags that reviews of the combination specifically rate it low to very low; to be weighed at the next re-grade.", vat: {reaches: function, person: unmeasured, cost: unmeasured, accompanied: unmeasured, carers: unmeasured, equity: unstratified, note: "A network meta-analysis of 115 trials found nutrition with aerobic and resistance training improved muscle strength (SMD 1.25) and physical performance (SMD 1.73) in sarcopenia; a quality-of-life gain is reported only for aerobic exercise alone, not for the combination.", falsifier: "Trials of combined exercise and nutrition in sarcopenia finding no gain in muscle strength or physical performance over control."}}
+      - {label: "Mobility disability", text: "In people aged 70 or over with physical frailty, sarcopenia and lower physical performance (SPPB 3 to 7), up to three years of physical activity with nutritional counselling reduced mobility disability, the loss of the ability to walk 400 m in 15 minutes.", confidence: moderate, domains: [D04], note: "SPRINTT, 16 sites in 11 European countries, evaluator-blinded: 46.8% against 52.7%, HR 0.78 (0.67 to 0.92). Persistent mobility disability not significantly reduced (HR 0.79, 0.62 to 1.01); no benefit in the less impaired (SPPB 8 or 9, HR 1.25, exploratory). One trial, so downgraded once.", vat: {reaches: function, person: unmeasured, cost: unmeasured, accompanied: unmeasured, carers: unmeasured, equity: stratified, note: "SPRINTT reduced mobility disability in the SPPB 3 to 7 group (46.8% against 52.7%, HR 0.78) but not persistent disability, showed no benefit in the SPPB 8 or 9 group and did not report quality of life; it asked participants to exercise twice weekly at a centre and up to four times weekly at home for up to 36 months, but that burden was not measured, so cost is unmeasured.", falsifier: "A second trial in people with sarcopenia and lower physical performance finding no reduction in mobility disability, or a trial measuring quality of life finding no difference."}}
+      - {label: "Course of frailty, falls, quality of life", text: "Combined exercise and nutrition change the course of frailty, prevent falls or improve quality of life in sarcopenia.", confidence: very_low, domains: [D04], note: "Not shown by any trial read by both passes.", vat: {reaches: none, person: unmeasured, cost: unmeasured, accompanied: unmeasured, carers: unmeasured, equity: unstratified, note: "No source read tested combined exercise and nutrition in sarcopenia against the course of frailty, falls or quality of life; the nearest evidence is in other frail populations or other interventions (extended home exercise, perioperative exercise, frailty-targeted cardiac rehabilitation, aerobic exercise alone in a network meta-analysis) and is not read as evidence for the combination.", falsifier: "Adequately powered trials of combined exercise and nutrition in sarcopenia finding no difference in falls, frailty progression or quality of life."}}
+    starting:
+      - {d: D01, v: qualifies, note: "extended post-discharge exercise was null in HERO"}
+      - {d: D04, v: qualifies, note: "foundations (21 Oct): exercise may improve physical function in frailty, and SPRINTT reduced mobility disability in the lower-performance group only; home prehabilitation before surgery was null"}
+    evidence: {fitting: 5, not_testing: 1, unverified: 0, recognition: 0, span_earned: [D04]}
+    disproof: "A second trial finding no effect on mobility disability in people with sarcopenia and lower physical performance, or evidence that the gains are general to exercise in older age rather than to sarcopenia."
+    passes: agreed
+    finding: "The status holds. 'Strength moves; trajectory is untested' is now true of frailty status but not of mobility disability, which one large trial moved in the more impaired. The title's 'driver of frailty decline' remains very low confidence."
+
+  VF-P6:
+    register_status: provisional
+    graded_through: "2026-12"
+    status: provisional
+    confidence: low
+    revised: "2026-12-21"
+    revision: "One of its two unread sources was read on 21 December: a £3.225 million government investment in a community musculoskeletal programme. It is funding for one programme, not a commitment to the allied health workforce, so the claim now says that. The other source has still not been read."
+    claim: "Several national and professional bodies endorse community allied health capacity. The funding found so far is for one programme, not for the workforce as a whole."
+    starting:
+      - {d: D04, v: confirms, note: "foundations (21 Oct): flow standards and one therapy-time standard exist (NICE NG236: three hours a day after stroke); no outcome standard was found"}
+    evidence: {fitting: 1, not_testing: 0, unverified: 1, recognition: 7, span_earned: []}
+    disproof: "A funded national workforce commitment for community allied health professionals."
+    passes: agreed
+    finding: "Seven endorsements are recognition, not evidence. Convergent mandates show that the issue is noticed, not that it is true."
+    vat:
+      effect: false
+      note: "Describes endorsements and the absence of matching investment, the state of a system, not the effect of any care."
+
+  VF-P7:
+    register_status: established
+    graded_through: "2026-07"
+    status: provisional
+    confidence: low
+    claim: "National mandates for community and specialist care expand faster than the funding and workforce to deliver them. The supporting reports are named but not yet read at source."
+    starting:
+      - {d: D01, v: confirms, note: "the Model Acute Pathway standards are recommendations; delivery lags"}
+      - {d: D02, v: confirms, note: "foundations (21 Oct): no national standard or count of psychology in acute and older people's services was found"}
+      - {d: D03, v: confirms, note: "a discretionary duty with no funding data"}
+    evidence: {fitting: 0, not_testing: 0, unverified: 5, recognition: 0, span_earned: []}
+    disproof: "Published workforce and funding data showing staffing and budgets matching mandated service expansion."
+    passes: agreed
+    finding: "A system-state claim resting on official reports named in prose and never linked. Graded low, not 'no evidence', until they are read."
+    vat:
+      effect: false
+      note: "Describes mandates outpacing funding and workforce, the state of a system, not the effect of any care."
+
+  VF-P8:
+    register_status: qualified
+    graded_through: "2026-10"
+    status: qualified
+    confidence: moderate
+    claim: "Structured identification, screening and coding raise detection, assessment and documentation rates over usual practice. That they change patient outcomes is not shown."
+    starting:
+      - {d: D01, v: confirms, note: "assessment on admission is valued"}
+      - {d: D02, v: silent, note: "foundations (21 Oct): GPs recognise about half of depression, but no trial of screening against outcomes is in the baseline"}
+      - {d: D03, v: confirms, note: "foundations (21 Oct): advance care planning trials raise advance directives (93% against 34%; 42% against 4%) without changing quality of life or hospital use"}
+    evidence: {fitting: 6, not_testing: 1, unverified: 2, recognition: 0, span_earned: [D01, D02, D03]}
+    disproof: "Already tested once and not met; a controlled study showing no process gain would contest it."
+    passes: "disagreed: one pass graded it provisional, but could not read two of the main sources; the pass that read them governs"
+    finding: "Process gains are consistent across a 20-hospital cohort, a quasi-experimental study and a review of 41 trials. The effect on outcomes is very low confidence."
+    vat:
+      reaches: process
+      person: not_shown
+      person_confidence: low
+      cost: unmeasured
+      accompanied: unmeasured
+      carers: unmeasured
+      equity: unstratified
+      note: "A 20-hospital programme raised documented vulnerability assessment by 4.0 percentage points, PHQ-4 screening raised detection (8.7% against 3.0%) and brought consultation forward, and a review of 41 goals-of-care studies found documentation rose while quality of life was mixed, health-care use inconsistent and effects on patient and caregiver outcomes limited; more deaths outside hospital after GSF coding (65% against 45%) are confounded and preference was not recorded; the review does not report health-care use as the person's own time or say that caregiver outcomes were measured."
+      falsifier: "A controlled study finding no gain in detection, assessment or documentation over usual practice."
+
+  VF-P9:
+    register_status: provisional
+    graded_through: "2026-07"
+    status: discarded
+    confidence: very_low
+    claim: "Process and regulatory simplification as a capacity lever distinct from headcount: no external source tests it."
+    starting:
+      - {d: D05, v: silent, note: "oral switch (OVIVA) supports right-sizing IV, but a domain assessment is a starting point, never evidence"}
+    evidence: {fitting: 0, not_testing: 0, unverified: 2, recognition: 1, span_earned: []}
+    disproof: "None was ever stated. Could re-enter as a single-domain pattern on oral switch, sourced externally."
+    passes: "disagreed: one pass held it provisional on the D05 assessment; reconciled to discarded, because a domain assessment cannot count as evidence for a pattern"
+    finding: "It rests on this publication's own articles and states no test that would prove it wrong."
+    vat:
+      effect: false
+      note: "Describes a proposed capacity lever, process and regulatory simplification, that no source tests; it is about the system's capacity, not the effect of care on a person."
+
+  VF-P10:
+    register_status: qualified
+    graded_through: "2026-10"
+    status: provisional
+    confidence: very_low
+    claim: "Digital frailty triggers can make systematic identification feasible but agree only modestly with clinician assessment. Whether they substitute for specialist capacity is untested."
+    starting:
+      - {d: D01, v: qualifies, note: "specialist assessment is high certainty; substitution by tools is untested"}
+    evidence: {fitting: 1, not_testing: 1, unverified: 1, recognition: 1, span_earned: []}
+    disproof: "Close agreement with clinician assessment plus measured release of specialist time would lift it."
+    passes: "agreed on status; one pass earned D01, and the more cautious reading is kept"
+    finding: "One fitting source, and it shows modest agreement with clinicians. The substitution claim is the publication's own inference."
+    vat:
+      effect: false
+      note: "Describes the feasibility of digital frailty triggers and how far they agree with clinicians, the accuracy of a measure, not the effect of care."
+
+  VF-P11:
+    register_status: provisional
+    graded_through: "2026-07"
+    status: discarded
+    confidence: very_low
+    claim: "Process simplification meeting the international benchmark: no fitting source survives."
+    starting:
+      - {d: D01, v: contradicts, note: "international comparators assessed on outcomes (Oct 2026): upstream models are weaker than their reputations"}
+    evidence: {fitting: 0, not_testing: 1, unverified: 1, recognition: 1, span_earned: []}
+    disproof: "None was ever stated."
+    passes: agreed
+    finding: "Its one PubMed source is a workforce survey that does not test the claim, and 'best-performing' comparators were chosen without outcome data."
+    vat:
+      effect: false
+      note: "Describes whether process simplification meets an international benchmark, the state of a system, with no fitting source; not the effect of any care."
+
+  VF-P12:
+    register_status: established
+    graded_through: "2026-10"
+    status: qualified
+    confidence: moderate
+    claim: "Digital exclusion and reliance on unpaid carers recur as a constraint on who benefits from remote and home-based care, across several countries. Whether they are the binding constraint is untested."
+    starting:
+      - {d: D01, v: silent, note: "consistent with its caution about deprived populations"}
+      - {d: D03, v: confirms, note: "a preference must be resourced, and carers are part of that"}
+    evidence: {fitting: 4, not_testing: 2, unverified: 2, recognition: 1, span_earned: [D03]}
+    disproof: "Stated and tested once, not triggered: a remote model reaching excluded groups as well as others."
+    passes: "agreed on status; one pass also earned D01, and the more cautious reading is kept"
+    finding: "The UK evaluation cited for 'the binding constraint' does not find it. The same paper's number is also attached to a different study."
+    vat:
+      effect: false
+      note: "Describes digital exclusion and reliance on unpaid carers as a constraint on who can use remote care, the state of access, not the effect of any care; no source measures an outcome."
+
+  VF-P13:
+    register_status: provisional
+    graded_through: "2026-10"
+    status: provisional
+    confidence: very_low
+    revised: "2026-10-19"
+    revision: "Re-checked on 19 October against the new frailty foundations, by two passes. National audit data now show frailty assessment applied inconsistently in UK acute admissions, so that half of the claim is graded low; the admission-avoidance half stays very low, and the weaker governs."
+    claim: "Frailty measurement and coordination are applied and reported inconsistently across acute and admission-avoidance pathways. Whether this, rather than evidence or capacity, limits benefit is untested."
+    claims:
+      - {label: "Inconsistent in UK acute admissions", text: "In UK acute medical admissions, frailty assessment is near-universal as policy but reaches under half of older patients in practice.", confidence: low, domains: [D01], note: "SAMBA national audit: 90% of 152 hospitals report a validated tool, 45.1% of 3,604 patients aged 70 and over assessed (2022); assessment ranged from 2.2% to 100% between hospitals (2019). One programme, voluntary and self-reported, so one line of evidence.", vat: {effect: false, note: "Describes how often frailty assessment is done in UK acute admissions, what is measured and how uptake varies, not the effect of any care."}}
+      - {label: "Inconsistent in admission avoidance", text: "In hospital at home and other admission-avoidance services, frailty is rarely measured or reported.", confidence: very_low, domains: [D04], note: "Rests on how research reports frailty (only four of 28 papers on 15 hospital-at-home models reported a validated frailty measure), not on practice.", vat: {effect: false, note: "Describes how research on admission-avoidance services reports frailty, what is measured, not the effect of any care."}}
+    starting:
+      - {d: D01, v: qualifies, note: "assessment works; implementation variation is consistent but untested"}
+      - {d: D04, v: silent, note: "foundations (21 Oct): no holding on how frailty is measured in admission avoidance; the coordinated-team advantage in supported discharge is suggestive only (P = 0.06)"}
+    evidence: {fitting: 5, not_testing: 1, unverified: 1, recognition: 0, span_earned: [D01, D04]}
+    disproof: "An enforced measurement standard under which benefit tracks the model chosen."
+    passes: agreed
+    finding: "Two sources were overstated: an uncontrolled study described as 'converting 63%' to home, and '4 studies reported' rendered as '4 of 15 models used'."
+
+  VF-P14:
+    register_status: provisional
+    graded_through: "2026-10"
+    status: provisional
+    confidence: low
+    claim: "In heart-failure and cardiac-device remote monitoring, workload shifts to nurses, physiologists and carers without a measured outcome gain. Net workload is unmeasured."
+    starting:
+      - {d: D01, v: silent, note: "all fitting sources are cardiology, not acute frailty"}
+    evidence: {fitting: 3, not_testing: 0, unverified: 0, recognition: 0, span_earned: []}
+    disproof: "Stated and refined each cycle: a measured net reduction in clinical workload."
+    passes: agreed
+    finding: "Honestly framed and well tested, but tagged to acute frailty on cardiology evidence."
+    vat:
+      reaches: none
+      person: unmeasured
+      cost: increased
+      accompanied: unmeasured
+      carers: measured
+      equity: unstratified
+      note: "In a Dutch two-hospital cohort, remote management of heart failure brought more and longer consultations (18.5 against 9.3 a year, mainly with nurse practitioners) with no difference in readmissions; device-monitoring clinics spent 30.2% of workload on alerts while in-person follow-up intervals lengthened (10.0 against 7.2 months), and carers took on technical roles."
+      falsifier: "A measured net reduction in clinical and carer workload with remote monitoring, or a measured gain in patient outcomes."
+
+  VF-P15:
+    register_status: provisional
+    graded_through: "2026-09"
+    status: provisional
+    confidence: very_low
+    claim: "A capacity or equity safeguard is identified precisely and then left unbuilt. This is the publication's own inference, and no source tests it."
+    starting:
+      - {d: D01, v: confirms, note: "standards without contractual force"}
+      - {d: D03, v: confirms, note: "a discretionary statutory duty"}
+    evidence: {fitting: 0, not_testing: 1, unverified: 3, recognition: 3, span_earned: []}
+    disproof: "A commissioning specification that funds a named safeguard."
+    passes: agreed
+    finding: "Consistent with every domain's starting point, which is not evidence. Capped at low as the publication's own inference."
+    vat:
+      effect: false
+      note: "The publication's own inference about safeguards left unbuilt, the state of a system, with no source; not the effect of any care."
+
+  VF-P16:
+    register_status: provisional
+    graded_through: "2026-10"
+    status: provisional
+    confidence: low
+    claim: "In a cluster of recent process and identification interventions, process measures improved while patient outcomes were mixed or unmeasured."
+    starting:
+      - {d: D01, v: contradicts, note: "assessment moves being alive at home at high certainty, a counter-example"}
+      - {d: D03, v: confirms, note: "foundations (21 Oct): advance care planning raises documentation without changing quality of life or care use, in large trials"}
+      - {d: D04, v: qualifies, note: "goals moved while the standard measures did not"}
+    evidence: {fitting: 6, not_testing: 4, unverified: 0, recognition: 1, span_earned: [D01, D03, D04]}
+    disproof: "A controlled change in readmission, time at home or place of death in more than one domain."
+    passes: agreed
+    revised: "2026-10-19"
+    revision: "Re-checked on 19 October against the new frailty foundations, by two passes. The hip-fracture tariff fits the claim: surgery within 48 hours rose while mortality fell against Scotland but not significantly within England. Two prognostic studies are moved out of the count, because prediction is not a process measure moving. Grade unchanged."
+    finding: "Two outcomes that did move were left out: quality of life in a home rehabilitation trial, and emergency reattendance in a quality-improvement report."
+    vat:
+      reaches: person
+      person: shown
+      person_confidence: low
+      cost: reduced
+      accompanied: unmeasured
+      carers: unmeasured
+      equity: unstratified
+      note: "Across the cluster, process measures rose (assessment, documentation, surgery within 48 hours under the hip-fracture tariff) while outcomes were mixed: mortality and length of stay fell against Scotland but mortality did not change significantly within England, cardiac rehabilitation moved SPPB but not mortality, goals-of-care interventions left quality of life mixed, and one single-centre trial of home pulmonary rehabilitation improved quality of life (K-BILD; more reached a meaningful change, RR 1.94); length of stay is the person's days in hospital, read as reduced, and no caregiver outcome is reported as measured."
+      falsifier: "A controlled change in readmission, time at home or place of death in more than one domain."
+
+  VF-P17:
+    register_status: provisional
+    graded_through: "2026-10"
+    status: provisional
+    confidence: low
+    claim: "Telehealth built as a hybrid, locally anchored service can reduce travel and keep access local for rural populations. Device reliability at home is a separate question."
+    starting:
+      - {d: D01, v: confirms, note: "transferability to dispersed populations decides relevance"}
+    evidence: {fitting: 3, not_testing: 1, unverified: 0, recognition: 0, span_earned: [D01]}
+    disproof: "Patient-operated technology reaching rural patients less well than others."
+    passes: agreed
+    finding: "Its second clause rested on the misread wearable study. It is tagged to palliative care with no palliative source."
+    vat:
+      reaches: process
+      person: unmeasured
+      cost: reduced
+      accompanied: unmeasured
+      carers: unmeasured
+      equity: stratified
+      note: "A scoping review of rural telehealth in western Canada and the US found moderate confidence for less travel and better access to specialist input and low confidence for fewer emergency visits, and a Quebec case study kept 786 hospital days local over five months with no comparator; patients reported satisfaction, but no person-judged outcome was measured."
+      falsifier: "Patient-operated technology reaching rural patients less well than others, or no reduction in travel when hybrid telehealth is compared with usual care."
+
+  VF-P18:
+    register_status: provisional
+    graded_through: "2026-10"
+    status: provisional
+    confidence: low
+    claim: "In non-UK cohorts, homelessness goes with far more delayed-discharge designation, and greater social need with lower rehabilitation function. A UK deprivation gradient is untested."
+    starting:
+      - {d: D04, v: silent, note: "makes no claim on social determinants of rehabilitation"}
+    evidence: {fitting: 2, not_testing: 1, unverified: 0, recognition: 0, span_earned: [D04]}
+    disproof: "A UK analysis finding no gradient after adjusting for case mix."
+    passes: agreed
+    finding: "One cited number belongs to a different study (the Cornwall evaluation), and the acute frailty tag rests on an all-age cohort with a mean age of 48."
+    vat:
+      effect: false
+      note: "Describes how homelessness and social need go with delayed discharge and lower function, an exposure and the state of a system, not the effect of any care; neither source tests an intervention."

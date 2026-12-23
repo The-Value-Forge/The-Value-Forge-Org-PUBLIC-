@@ -1,0 +1,1727 @@
+{
+ "generated": "2026-12-19",
+ "source": "Monthly Review",
+ "intelligence_window": "2026-12",
+ "patterns": [
+  {
+   "id": "VF-P1",
+   "title": "Earlier specialist input → better outcomes",
+   "status": "provisional",
+   "confirmation_level": "Effect claims graded apart: assessment and care in hospital, moderate (high-certainty trials, down one for indirectness to the NHS and to deprived and dispersed populations); geriatric team assessment in the emergency department against usual care, low (one cluster-by-week, unblinded randomised trial); long delays linked to harm, low; giving the same input sooner, very low.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D01",
+    "D03"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "Clinical evidence (PMIDs 42100443, 41665982, 41562579, 42105048, 41911440, 42237014, 40260522, 41996930); operational (PRN02404; BSAC 2026 GPRs); planning (NHS operational planning 10% non-elective reduction mandate); parliamentary (PAC frailty inquiry); NHS England Board governance (Board Item 8, 4 June 2026)."
+    },
+    {
+     "date": "2026-07",
+     "status": "established",
+     "note": "First boundary test published: the HERO trial (740 participants, 15 UK sites) found extended therapist-delivered home exercise AFTER discharge — input extended later, downstream of the acute episode — produced no quality-of-life benefit at 12 months despite high-fidelity delivery. Read as the pattern's boundary, not a contradiction: earlier specialist input is the claim; more input later is what HERO fails to support. The pattern's scope is correspondingly narrowed to timing, not volume, of specialist input.",
+     "references": [
+      {
+       "pmid": "41557460"
+      }
+     ],
+     "supporting": [
+      "2026-07-05-hero-extended-rehabilitation-frailty"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "Comprehensive geriatric assessment started at admission makes older people more likely to be alive and at home 3 to 12 months later and less likely to enter a care home (moderate confidence: high-certainty trials, mostly outside deprived and dispersed populations). That long delays cause harm is low confidence; that giving the same input earlier improves outcomes is very low confidence, and timing trials have found no gain. This month's evidence confirms the first claim, now read at source in the Cochrane review. An observational co-management cohort adds that the mortality and delirium benefit came with a longer stay (8.2 vs 6.2 days) and lower odds of home discharge (OR 0.51). Status moves to provisional to match the October re-grade: the title claim (earlier) is the very low claim, and established needs moderate confidence on every claim. Disconfirmation conditions for the later claims are unchanged and were not triggered this month.",
+     "references": [
+      {
+       "pmid": "28898390"
+      },
+      {
+       "pmid": "42832427"
+      }
+     ],
+     "vat": [
+      {
+       "claim": "Specialist (geriatric) care from admission",
+       "confidence": "moderate",
+       "reaches": "place",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "alive-and-at-home RR 1.06 (1.01–1.10, 16 trials, 6,799), nursing home admission RR 0.80, mortality RR 1.00, dependence RR 0.97; healthcare cost +£234 per participant (CI −144 to 605, low certainty); did not move dependence or mortality",
+       "falsifier": "pooled trials of admission CGA with no difference in alive-and-at-home"
+      },
+      {
+       "claim": "Long delays harm",
+       "confidence": "low",
+       "reaches": "harm",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "delirium and death, observational dose-response",
+       "falsifier": "frailty-adjusted studies with no excess harm from long waits"
+      },
+      {
+       "claim": "Giving the same input earlier",
+       "confidence": "very low",
+       "reaches": "harm",
+       "person": "not_shown",
+       "person_confidence": "low",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "HIP ATTACK no mortality gain, AVERT harm, ENABLE III null on quality of life",
+       "falsifier": "further timing trials with no difference"
+      }
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "This month qualifies the wording. GerED-21, a randomised trial allocated by calendar week and unblinded, found that a geriatric team assessing people aged 75 and over in the emergency department cut admission at that visit from 56.8% to 13.7% without more returns, with lower 90-day mortality and less functional decline; it compared assessment with usual care and does not test whether earlier is better. A propensity-matched study of 578 pairs associated co-management with lower death and intensive care use and a stay three days longer, and an observational US study associated accredited geriatric emergency care with lower admission and 30-day mortality. The October wording 'started at admission' overstates the Cochrane evidence, most of whose living-at-home trials began after the first 72 hours, as the acute frailty page correction of 21 November records. Restated: comprehensive geriatric assessment for older people in hospital makes them more likely to be alive and in their own home 3 to 12 months later and less likely to move into a care home (moderate); in one Italian trial, emergency department assessment cut admission at that visit without more returns (low); long delays are linked to harm (low); that giving the same input earlier helps has not been shown (very low). Status unchanged: provisional since the October 2026 re-grade, because established needs moderate or high confidence on every claim.",
+     "references": [
+      {
+       "pmid": "42348848"
+      },
+      {
+       "pmid": "43109386"
+      },
+      {
+       "pmid": "43111397"
+      },
+      {
+       "pmid": "41937389"
+      },
+      {
+       "pmid": "28898390"
+      }
+     ],
+     "supporting": [
+      "2026-12-04-geriatric-team-emergency-department-admissions-trial",
+      "2026-12-04-week-ending-4-december",
+      "2026-12-04-geriatric-ed-accreditation-admission-mortality-association"
+     ],
+     "vat": [
+      {
+       "claim": "Specialist geriatric assessment and care in hospital",
+       "confidence": "moderate",
+       "reaches": "place",
+       "person": "not_shown",
+       "person_confidence": "low",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "Alive and in own home RR 1.06 (about 60 against 56 in 100), care home RR 0.80; dependence unchanged; self-rated health measured in one trial component only",
+       "falsifier": "An adequately powered NHS trial of in-hospital assessment showing no difference in being alive at home."
+      },
+      {
+       "claim": "Geriatric team assessment in the emergency department, against usual care",
+       "confidence": "low",
+       "reaches": "function",
+       "person": "unmeasured",
+       "cost": "reduced",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "Index admission 56.8% to 13.7%; 90-day mortality lower; functional decline attenuated at 30 and 90 days; returns did not rise; quality of life not reported in the abstract",
+       "falsifier": "An individually or cluster-randomised NHS trial of front-door assessment showing no fall in admission or a rise in returns."
+      },
+      {
+       "claim": "Long delays in an acute episode are linked to harm",
+       "effect": false,
+       "note": "harm from exposure (waiting), graded on the natural-history rules, not an effect-of-care claim"
+      },
+      {
+       "claim": "Giving the same input sooner helps",
+       "confidence": "very low",
+       "reaches": "none",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "No source compares earlier with later input; the emergency department trial compares assessment with usual care",
+       "falsifier": "A randomised comparison of earlier against later geriatric assessment showing benefit for earlier."
+      }
+     ]
+    }
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Specialist geriatric assessment and care in hospital",
+     "confidence": "moderate",
+     "reaches": "place",
+     "person": "not_shown",
+     "person_confidence": "low",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "Alive and in own home RR 1.06 (about 60 against 56 in 100), care home RR 0.80; dependence unchanged; self-rated health measured in one trial component only",
+     "falsifier": "An adequately powered NHS trial of in-hospital assessment showing no difference in being alive at home."
+    },
+    {
+     "claim": "Geriatric team assessment in the emergency department, against usual care",
+     "confidence": "low",
+     "reaches": "function",
+     "person": "unmeasured",
+     "cost": "reduced",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "Index admission 56.8% to 13.7%; 90-day mortality lower; functional decline attenuated at 30 and 90 days; returns did not rise; quality of life not reported in the abstract",
+     "falsifier": "An individually or cluster-randomised NHS trial of front-door assessment showing no fall in admission or a rise in returns."
+    },
+    {
+     "claim": "Long delays in an acute episode are linked to harm",
+     "effect": false,
+     "note": "harm from exposure (waiting), graded on the natural-history rules, not an effect-of-care claim"
+    },
+    {
+     "claim": "Giving the same input sooner helps",
+     "confidence": "very low",
+     "reaches": "none",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "No source compares earlier with later input; the emergency department trial compares assessment with usual care",
+     "falsifier": "A randomised comparison of earlier against later geriatric assessment showing benefit for earlier."
+    }
+   ]
+  },
+  {
+   "id": "VF-P2",
+   "title": "Information infrastructure as clinical necessity",
+   "status": "provisional",
+   "confirmation_level": "Effect claim, very low confidence: process gains in single systems; necessity untested.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D01"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "SPR legislation, NHS operational planning, NHS England Board Item 8 aligned. PAC found NHS England digital access priorities displaced frailty work. GP collective action on voluntary data-sharing unresolved."
+    },
+    {
+     "date": "2026-10",
+     "status": "established",
+     "note": "Confirmed at the level of association. Earlier entry of a medically-ready-for-discharge date was associated with fewer unnecessary bed days (112,930 visits, observational), and a digital assessment trigger reached 71% assessment within four days. Neither source tests necessity as distinct from usefulness. Disconfirmation condition: a comparable system shown to deliver equivalent outcomes without the infrastructure.",
+     "references": [
+      {
+       "pmid": "42464290"
+      },
+      {
+       "pmid": "42763222"
+      }
+     ],
+     "supporting": [
+      "2026-10-02-medically-ready-discharge-date-unnecessary-bed-days",
+      "2026-10-02-week-ending-2-october"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "Recording the status the register already shows. The October 2026 grade card found association within single systems and no source testing necessity, which put the pattern at provisional; the October history entry had recorded 'established, reconfirmed'. This month a staff interview study of a frailty same-day emergency care pilot named IT systems that did not connect among the constraints on assessment; that is a perceived barrier and does not test necessity. Not touched in November or December.",
+     "references": [
+      {
+       "cite": "Pattern grading rules and the October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ]
+    }
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Information infrastructure as clinical necessity",
+     "confidence": "very low",
+     "reaches": "process",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "association within single systems; necessity untested",
+     "falsifier": "a comparable system with equivalent outcomes without the infrastructure"
+    }
+   ]
+  },
+  {
+   "id": "VF-P3",
+   "title": "Community settings structurally underequipped",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claim, low confidence: one national audit read at source; the audit does not separate underequipment from demand.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D01",
+    "D03"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "National scale: PAC data (17% vs 100% GP frailty assessment; 32 of 106 areas assessed fewer than 10% of patients aged 65+). OPAT preservation (PMID 41301668: frailty index stable, cognition improved 8.5%); clinical psychology (PMID 41681059: hospitalisation normalised within 2 years); palliative care (PMID 42072943: 89% preferred place of death with team continuity and family carer support). Preservation function currently unmeasured and uncommissioned."
+    },
+    {
+     "date": "2026-07",
+     "status": "established",
+     "note": "A community palliative care triage-tool audit, a qualitative account of community nursing's unrecognised injectable-medication workload, and a new research protocol targeting deprivation-linked palliative access inequity all located the binding constraint in workforce and system design rather than treatment availability. Corroborated at policy level: a new government community-services waiting-time target (80% within 18 weeks by 2028–29), and a national dataset now tracking, daily, patients held in clinically inappropriate acute settings for want of upstream community capacity."
+    },
+    {
+     "date": "2026-10",
+     "status": "established",
+     "note": "Confirmed. Three-quarters of 22 UK palliative virtual wards are charity-funded and two have closed; 29% of telehealth-eligible patients took part in an advanced-clinical-practitioner-led palliative heart-failure model; only 9 of 36 OPAT patient-education resources met quality criteria; and the National Audit Office reported a delayed-discharge cost of 2 billion pounds from August 2025 to April 2026 and an average of 2,241 patients in A&E corridors in a 24-hour snapshot in May 2026. Disconfirmation condition: a national community-capacity measure showing equipment and staffing at or above specification.",
+     "references": [
+      {
+       "cite": "May-Miller HL, Swann D. Palliative virtual wards: a cross-sectional UK survey. BMJ Supportive & Palliative Care 16(5):1221-1230. DOI 10.1136/spcare-2025-005482",
+       "url": "https://doi.org/10.1136/spcare-2025-005482"
+      },
+      {
+       "cite": "Kirkland S, Tran P, Aziz F, Banerjee P, Kuehl M. Advanced clinical practitioner-led palliative care heart failure model within the National Health Service. European Journal of Cardiovascular Nursing 25(6):1130-1142. DOI 10.1093/eurjcn/zvag058",
+       "url": "https://doi.org/10.1093/eurjcn/zvag058"
+      },
+      {
+       "pmid": "42683141"
+      },
+      {
+       "cite": "National Audit Office, Managing the flow of patients through hospital from A&E, 9 September 2026"
+      }
+     ],
+     "supporting": [
+      "2026-09-04-uk-palliative-virtual-wards-survey",
+      "2026-09-04-opat-patient-education-resource-gap",
+      "2026-09-11-nao-hospital-flow-national-audit"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "Recording the status the register already shows. Provisional since the October 2026 re-grade card (four sources did not test the claim, four were unread and two June figures were misdescribed), carried in November with the National Audit Office report as its fitting source; the October history entry had recorded 'established, reconfirmed'. Not touched this month: hospice funding returns reported at second hand were not read at source, and Australian assessment waits do not separate capacity from demand.",
+     "references": [
+      {
+       "cite": "Pattern grading rules and the October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Community settings structurally underequipped",
+     "effect": false,
+     "note": "describes the state of community capacity and funding"
+    }
+   ]
+  },
+  {
+   "id": "VF-P4",
+   "title": "Acute-designed shortcuts carry material risk in community settings",
+   "status": "provisional",
+   "confirmation_level": "Mechanism/context claim, low confidence: risk scores validated in hospital discriminate poorly at home; harm unmeasured.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D01",
+    "D05"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "NEWS2 AUC 0.55 in OPAT setting (PMID 42048369); ceftriaxone OR 3.33 for 30-day mortality in MSSA-BSI vs antistaphylococcal penicillins (11 studies, n=2,568; PMID 42112603); TROMBODOM VTE risk overestimation in Hospital at Home (46–75% vs actual 1.2% incidence; PMID 42002440). No new evidence in June 2026 invocation."
+    },
+    {
+     "date": "2026-10",
+     "status": "established",
+     "note": "Confirmed, single study. A wearable vital-sign monitor that performed on wards lost data at home (oxygen-saturation availability 39%, respiratory-rate availability 46%; n=45, one centre). Disconfirmation condition: a prospective home comparison showing an acute-designed score or device performing at ward-level accuracy.",
+     "references": [
+      {
+       "pmid": "42348131"
+      }
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "Recording the status the register already shows. The October 2026 grade card reconciled two readings to provisional (the wearable device underperformed on the ward too, and no source measures harm); the October history entry had recorded 'established, reconfirmed'. Not touched this month.",
+     "references": [
+      {
+       "cite": "Pattern grading rules and the October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Acute-designed shortcuts carry material risk in community settings",
+     "effect": false,
+     "note": "concerns the accuracy of risk scores and devices; whether miscalibration harms patients is unmeasured"
+    }
+   ]
+  },
+  {
+   "id": "VF-P5",
+   "title": "Sarcopenia as a measurable, treatable driver of frailty decline",
+   "status": "qualified",
+   "confirmation_level": "Effect claims: strength and physical performance, moderate; mobility disability in lower-performance sarcopenia, moderate (one trial); course of frailty, falls and quality of life, very low.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D04"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "Network meta-analysis (115 RCTs, n=10,967; PMID 41996930): remote delivery optimal for lean mass and physical performance; multimodal exercise plus nutrition is evidence-based protocol. Adjacent: perioperative prehabilitation (PMID 41518969; 10 RCTs; RR 0.72 for postoperative complications; high certainty)."
+    },
+    {
+     "date": "2026-10",
+     "status": "qualified",
+     "note": "Qualified, narrowing stated. The register wording 'remote delivery identified as optimal modality' claims more than the source supports. The network meta-analysis (115 randomised trials) ranks general remote training highest for lean mass (SMD 1.35, 95% CI 0.41-2.29) and physical performance (SMD 2.39, 1.26-3.53): ranked, with very wide intervals, on proximal outcomes. The UK HERO trial (740 randomised, 24 weeks of home-based exercise) found no 12-month physical quality-of-life benefit (adjusted difference -0.22, 95% CI -1.47 to 1.03) and its authors do not recommend commissioning extended rehabilitation; frailty-targeted cardiovascular rehabilitation gained proximal function without mortality benefit at very low certainty; and home pulmonary rehabilitation fell short of the minimum clinically important difference on average. Restated: confirmed that multimodal exercise plus nutrition improves strength and physical performance in sarcopenia; remote delivery ranks highest for lean mass and physical performance with wide intervals, but remote or home delivery has not been shown to improve patient-centred outcomes. Disconfirmation condition: a head-to-head randomised trial of remote against supervised delivery showing inferiority on strength or function, or a patient-centred-outcome trial of remote multimodal exercise showing benefit (which would lift the qualification).",
+     "references": [
+      {
+       "pmid": "41996930"
+      },
+      {
+       "pmid": "41557460"
+      },
+      {
+       "pmid": "42772577"
+      },
+      {
+       "pmid": "42813303"
+      }
+     ],
+     "supporting": [
+      "2026-09-25-frailty-cardiac-rehabilitation-functional-gains-not-mortality",
+      "2026-10-02-week-ending-2-october"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "qualified",
+     "note": "This month confirms the qualified form. Exercise moved physical tests and nothing the person judged: a 37-trial meta-analysis, a trial of resistance training to failure at any intensity with no non-exercise control, and a meta-analysis of lay-led home exercise (physical performance +1.16, with no effect on daily activities, frailty, cognition, mood, loneliness or quality of life). None tests the sarcopenia combination or remote delivery: the app-supported home exercise trial was non-randomised and did not measure lean mass. The rival explanation, that the gains are general to exercise in older age rather than specific to sarcopenia, is not ruled out, and frailty populations without a sarcopenia criterion showed the same physical-test gains. Status unchanged: qualified since October 2026.",
+     "references": [
+      {
+       "pmid": "42858639"
+      },
+      {
+       "pmid": "43095819"
+      },
+      {
+       "pmid": "43119905"
+      },
+      {
+       "pmid": "43086661"
+      }
+     ],
+     "supporting": [
+      "2026-11-06-exercise-may-improve-frailty-function-meta-analysis",
+      "2026-11-06-week-ending-6-november",
+      "2026-11-27-resistance-training-failure-frail-any-intensity-trial",
+      "2026-11-27-week-ending-27-november",
+      "2026-12-04-lay-led-home-exercise-frail-meta-analysis",
+      "2026-12-04-week-ending-4-december"
+     ],
+     "vat": [
+      {
+       "claim": "Strength and physical performance",
+       "confidence": "moderate",
+       "reaches": "function",
+       "person": "unmeasured",
+       "cost": "increased",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "Test scores move",
+       "falsifier": "A trial showing no strength gain from combined exercise and nutrition in sarcopenia."
+      },
+      {
+       "claim": "Mobility disability in lower-performance sarcopenia",
+       "confidence": "moderate",
+       "reaches": "function",
+       "person": "unmeasured",
+       "cost": "increased",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "SPRINTT HR 0.78 in SPPB 3 to 7",
+       "falsifier": "A second trial finding no effect."
+      },
+      {
+       "claim": "Course of frailty, falls and quality of life",
+       "confidence": "very low",
+       "reaches": "none",
+       "person": "not_shown",
+       "person_confidence": "low",
+       "cost": "increased",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "The lay-led meta-analysis found no effect on quality of life or frailty status (low to very low certainty)",
+       "falsifier": "A randomised trial showing quality-of-life gain."
+      }
+     ]
+    }
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Strength and physical performance",
+     "confidence": "moderate",
+     "reaches": "function",
+     "person": "unmeasured",
+     "cost": "increased",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "Test scores move",
+     "falsifier": "A trial showing no strength gain from combined exercise and nutrition in sarcopenia."
+    },
+    {
+     "claim": "Mobility disability in lower-performance sarcopenia",
+     "confidence": "moderate",
+     "reaches": "function",
+     "person": "unmeasured",
+     "cost": "increased",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "SPRINTT HR 0.78 in SPPB 3 to 7",
+     "falsifier": "A second trial finding no effect."
+    },
+    {
+     "claim": "Course of frailty, falls and quality of life",
+     "confidence": "very low",
+     "reaches": "none",
+     "person": "not_shown",
+     "person_confidence": "low",
+     "cost": "increased",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "The lay-led meta-analysis found no effect on quality of life or frailty status (low to very low certainty)",
+     "falsifier": "A randomised trial showing quality-of-life gain."
+    }
+   ]
+  },
+  {
+   "id": "VF-P6",
+   "title": "Converging mandates for community AHP investment",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claim. Several bodies endorse community allied health capacity; the funding found so far is for one programme, not for the workforce as a whole. One source is still unread.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D04"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "Seven independent institutional authorities: parliamentary committee; CSP; GIRFT (£3.225m); NHS operational planning framework; RCOT CCDs; RCOT Care Act 2026 guidance update (2026 version supersedes 2016 guidance; statutory framework for OT practice in NHS and local authority settings). OT named essential in NHS England community service specifications."
+    },
+    {
+     "date": "2026-10",
+     "status": "qualified",
+     "note": "Qualified, narrowing stated. The title says investment; the evidence recorded is institutional endorsement by seven authorities. The one concrete national deliverable in the window, the allied health professions framework for 2027 to 2032, closed consultation on 18 September with no outcome published at 14 days (status as of 2 October 2026). No source this month evidences funded investment matching the mandates. Restated: seven independent institutional authorities mandate or endorse community AHP capacity; as of 2 October 2026 no measured funding or workforce commitment matching those mandates is evidenced, and the national framework consultation has published no outcome. Disconfirmation condition: a published, funded national AHP workforce commitment would lift the qualification; a framework that omits community AHP capacity would contest the pattern.",
+     "references": [
+      {
+       "cite": "Allied health professions framework 2027-2032: consultation closed 18 September 2026, no outcome published as of 2 October 2026 (see Society of Radiographers, Help shape the future of allied health professions in England, 11 August 2026)",
+       "url": "https://www.sor.org/news/government-nhs/help-shape-the-future-of-allied-health-professions"
+      }
+     ],
+     "supporting": [
+      "2026-09-virtual-wards-reach-versus-who-they-are-tested-on"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "Put back to provisional. This pattern was discarded in the December review and that was premature: two of the sources it cites had not been read, and the rule the review relied on is not one of the published rules. One has since been read. In May 2026 the government put £3.225 million into extending a community musculoskeletal programme across England, after a pilot in 17 areas; the announcement gives no figure for allied health posts. A national framework for allied health professions covering 2027 to 2032 was out for consultation until 18 September 2026. Endorsements still count as recognition, never as evidence. Restated: several national and professional bodies endorse community allied health capacity, and the funding found so far is for one programme, not for the workforce as a whole. Disconfirmation condition: a funded national workforce commitment for community allied health professionals.",
+     "references": [
+      {
+       "cite": "Department of Health and Social Care and others, MSK patients to get faster care and help returning to work, press release, 28 May 2026",
+       "url": "https://www.gov.uk/government/news/msk-patients-to-get-faster-care-and-help-returning-to-work"
+      },
+      {
+       "cite": "Royal College of Occupational Therapists, Help shape what comes next for AHPs in England, 8 June 2026",
+       "url": "https://www.rcot.co.uk/latest-news/help-shape-what-comes-next-ahps"
+      },
+      {
+       "cite": "Department of Health and Social Care, Using neighbourhood support teams to keep people out of hospital, speech, 18 November 2026"
+      },
+      {
+       "cite": "Pattern grading rules and the October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ],
+     "supporting": [
+      "2026-11-20-week-ending-20-november"
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Converging mandates for community AHP investment",
+     "effect": false,
+     "note": "describes institutional endorsement"
+    }
+   ]
+  },
+  {
+   "id": "VF-P7",
+   "title": "Mandate-capacity tension",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claim, low confidence: one national audit read at source covers one mandate.",
+   "first_appeared": "2026-06",
+   "domains": [
+    "D01"
+   ],
+   "history": [
+    {
+     "date": "2026-06",
+     "status": "established",
+     "note": "PAC: 50% budget cuts to local health planning bodies; NHS Alliance: 57% anticipating staffing reductions; King's Fund: Continuing Healthcare eligibility declined from 31% to 17% since 2017 against unchanged criteria; active patient transport cuts confirmed. BGS geriatric medicine training report (4 June 2026): first supply-side constraint on the CGA delivery mechanism named in this series."
+    },
+    {
+     "date": "2026-07",
+     "status": "established",
+     "note": "A resident doctors dispute resolved, committing 4,000–4,500 additional specialty training posts over three years. In the same window: a national survey found 57% of NHS organisations anticipating clinical staffing reductions in 2026/27; a professional body's training report named a supply-side constraint on the geriatric medicine pipeline specifically. Three weeks after acceptance, the distribution mechanism deciding allocation remains unconstituted, with no published criteria."
+    },
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "National mandates for community and specialist care have expanded faster than the funding and workforce to deliver them in at least one case: a December 2025 National Audit Office report records Ageing Well funding allocated at £276m against £781m indicated (2019-20 to 2023-24) and a 43% fall in district nurse posts. Other named supporting reports are not read at source. As of July 2026 the training-post allocation mechanism was unconstituted with no published criteria; not re-verified since. Status moves to provisional to match the October re-grade. Disconfirmation condition: published workforce and funding data showing staffing and budgets matching mandated expansion; the audit points the other way for the programme it examined.",
+     "references": [
+      {
+       "cite": "National Audit Office, Primary and community healthcare support for people living with frailty, HC 1518, 5 December 2025",
+       "url": "https://www.nao.org.uk/wp-content/uploads/2025/12/Primary-and-community-healthcare-support-for-people-living-with-frailty.pdf"
+      }
+     ],
+     "supporting": [
+      "2026-10-23-national-audit-severe-frailty-follow-up-england"
+     ],
+     "vat": [
+      {
+       "claim": "Mandate-capacity tension",
+       "effect": false,
+       "note": "describes funding and workforce against mandate"
+      }
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Mandate-capacity tension",
+     "effect": false,
+     "note": "describes funding and workforce against mandate"
+    }
+   ]
+  },
+  {
+   "id": "VF-P8",
+   "title": "Structured identification and coding outperform usual identification practice",
+   "status": "qualified",
+   "confirmation_level": "Effect claims: process gains (detection, assessment, documentation), moderate, now with a controlled exception; outcome change, very low.",
+   "first_appeared": "2026-07",
+   "domains": [
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "history": [
+    {
+     "date": "2026-07",
+     "status": "provisional",
+     "note": "A length-of-stay prediction tool outperformed standard frailty/functional scales in a single-cohort comparison (acute frailty); structured coding was associated with fourfold higher advance care plan completion and more deaths outside hospital than absent coding (palliative care); systematic depression/anxiety screening nearly tripled psychiatric diagnosis detection versus clinician-initiated referral alone (clinical psychology). Three domains, three independent evidence streams, one structural finding in the same reporting week. Caveats carried from the sources: the frailty leg is a single retrospective cohort (n=201) whose authors require multi-centre validation; the palliative leg is a single-site retrospective service evaluation (n=216); the psychology leg is a quasi-experimental pilot whose diagnostic-confirmation difference did not reach statistical significance — the detection gain stands, the confirmation rate awaits randomised testing.",
+     "references": [
+      {
+       "pmid": "42126267"
+      },
+      {
+       "pmid": "41130666"
+      },
+      {
+       "pmid": "42298512"
+      }
+     ],
+     "supporting": [
+      "2026-07-03-week-ending-3-july"
+     ]
+    },
+    {
+     "date": "2026-08",
+     "status": "established",
+     "note": "Promoted to established: this pattern has now been observed across two separate monthly cycles (July, August), with independent, verifiable evidence streams in each cycle, and no unaddressed contrary signal identified in either. This period's verifiable evidence comprises a reproducible case-finding rule identifying frequent-attender frail patients for proactive assessment, and a nationwide cohort finding that earlier specialist palliative referral in pancreatic cancer nearly halved end-of-life hospitalisation. This month's wider evidence flow (further studies in emergency-department-initiated palliative consultation, trauma-related missed diagnosis, and neurologist-led advance care planning, described in this month's Monthly review) is consistent with the pattern but is not counted toward this promotion, as no citable source for these specific studies was available to this register at the required evidential bar at time of writing.",
+     "supporting": [
+      "2026-07-31-germot-case-finding-rule-frailty",
+      "2026-07-31-early-palliative-referral-pancreatic-cancer"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "qualified",
+     "note": "Qualified, narrowing stated. The register wording 'no contrary signal identified' no longer holds at outcome level. A Clinical Frailty Scale and a multidimensional index predicted mortality but neither predicted readmission; a digital geriatric assessment trigger agreed only modestly with clinician-led assessment (rho 0.38); a surgical verification programme raised assessment by 4.0 percentage points; and documentation gains in goals-of-care interventions did not reliably move utilisation. Restated: structured identification and coding outperform usual identification practice at detection, case-finding and process level (assessment, documentation, coding rates); evidence that they change a patient outcome is not established, and frailty tools predict mortality but not readmission. Disconfirmation condition: a controlled evaluation in which an identification or coding intervention changes readmission, time at home or place of death against usual identification; not met this month, the advanced-clinical-practitioner-led heart-failure model being uncontrolled.",
+     "references": [
+      {
+       "pmid": "42806214"
+      },
+      {
+       "pmid": "42763222"
+      },
+      {
+       "cite": "Yap EN, Reed M, Huang J, et al. Impact of Geriatric Surgery Verification Program Implementation on Vulnerability Assessment Rates: A Multicenter Retrospective Cohort Study. Journal of the American College of Surgeons, 17 September 2026. DOI 10.1097/XCS.0000000000002207",
+       "url": "https://doi.org/10.1097/XCS.0000000000002207"
+      },
+      {
+       "cite": "Thomas TH, Chen L, Nipp RD, Schenker Y. Interventions Promoting Goals of Care Conversations in Serious Illness: A Narrative Review. Journal of Palliative Medicine, 14 September 2026. DOI 10.1177/10966218261485018",
+       "url": "https://doi.org/10.1177/10966218261485018"
+      }
+     ],
+     "supporting": [
+      "2026-09-18-geriatric-surgery-verification-program-vulnerability-assessment",
+      "2026-09-18-goals-of-care-conversations-narrative-review",
+      "2026-10-02-week-ending-2-october"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "qualified",
+     "note": "This month qualifies the process claim. PD_Pal, a randomised trial of a nurse-led advance care planning and coordination programme in 189 people with advanced parkinsonism in seven countries including the UK, found no difference in documented end-of-life preferences at six months (P = 0.77), a controlled study showing no process gain. It does not contest the pattern, because the sources establishing the process claim are larger and more numerous, and in the same month combined nudges raised documented serious illness conversations from 25.7% to 33.9% in a randomised trial. That trial confirms the outcome half: care in the last month of life did not change. A palliative needs screen missed 30% of frail inpatients who died, which bears on detection without a usual-practice comparison. Restated: structured identification, screening, coding and prompting raise detection, assessment and documentation over usual practice in most controlled evaluations, but not universally; that any of them changes a patient outcome is not shown. A second controlled null on the process measure in a comparable population would contest the process claim. Status unchanged: qualified since October 2026.",
+     "references": [
+      {
+       "pmid": "43035484"
+      },
+      {
+       "pmid": "43118371"
+      },
+      {
+       "pmid": "43111025"
+      },
+      {
+       "pmid": "43058506"
+      }
+     ],
+     "supporting": [
+      "2026-11-21-nurse-led-advance-care-planning-parkinsonism-trial",
+      "2026-11-20-week-ending-20-november",
+      "2026-12-04-nudges-raised-conversations-not-end-of-life-care",
+      "2026-12-04-week-ending-4-december",
+      "2026-12-04-advance-care-planning-neurological-conditions-meta-analysis"
+     ],
+     "vat": [
+      {
+       "claim": "Process gains (detection, assessment, documentation)",
+       "confidence": "moderate",
+       "reaches": "process",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "Documentation and assessment rates; a nurse-led programme in advanced parkinsonism did not raise documented preferences",
+       "falsifier": "Controlled studies showing no process gain."
+      },
+      {
+       "claim": "Outcome change",
+       "confidence": "very low",
+       "reaches": "place",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "Nudges raised documented conversations; end-of-life care use unchanged",
+       "falsifier": "A controlled study in which identification or documentation changes readmission, time at home or place of death."
+      }
+     ]
+    }
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Process gains (detection, assessment, documentation)",
+     "confidence": "moderate",
+     "reaches": "process",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "Documentation and assessment rates; a nurse-led programme in advanced parkinsonism did not raise documented preferences",
+     "falsifier": "Controlled studies showing no process gain."
+    },
+    {
+     "claim": "Outcome change",
+     "confidence": "very low",
+     "reaches": "place",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "Nudges raised documented conversations; end-of-life care use unchanged",
+     "falsifier": "A controlled study in which identification or documentation changes readmission, time at home or place of death."
+    }
+   ]
+  },
+  {
+   "id": "VF-P9",
+   "title": "Process and regulatory simplification as a capacity-recovery lever distinct from headcount expansion",
+   "status": "discarded",
+   "confirmation_level": "Very low confidence: no fitting source tests the claim; the pattern rested on the site's own articles.",
+   "first_appeared": "2026-07",
+   "domains": [
+    "D01",
+    "D05"
+   ],
+   "history": [
+    {
+     "date": "2026-07",
+     "status": "provisional",
+     "note": "Two signals converge without being connected in any source: abolition of a long-standing legal test for deprivation-of-liberty assessment (freeing assessor/clinical time), and continuing evidence that antimicrobial stewardship and oral-switch protocols recover clinician and bed-day capacity without new headcount.",
+     "supporting": [
+      "2026-06-19-opat-oral-switch-antimicrobial-stewardship",
+      "2026-07-10-extended-interval-dosing-opat-three-visits"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "discarded",
+     "note": "Process and regulatory simplification as a capacity lever distinct from headcount: no external source tests it. Discarded; the entry stays in the register. No evidence since July 2026. Disconfirmation condition, written now: an externally sourced evaluation of an oral-switch or regulatory simplification that releases measured staff time. It could re-enter as a single-domain oral-switch pattern.",
+     "references": [
+      {
+       "cite": "The Value Forge pattern grading rules, October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ]
+    }
+   ],
+   "confidence": "very low"
+  },
+  {
+   "id": "VF-P10",
+   "title": "Identification-tooling as a capacity substitute",
+   "status": "provisional",
+   "confirmation_level": "Effect claim (substitution), very low confidence: one fitting source shows modest agreement only.",
+   "first_appeared": "2026-07",
+   "domains": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+   ],
+   "history": [
+    {
+     "date": "2026-07",
+     "status": "provisional",
+     "note": "When specialist time is the scarce resource, coding, screening and triage tools function as a capacity multiplier by allowing non-specialist staff to correctly route patients to the specialists who remain — but only if identification triggers continuous specialist relationship rather than becoming a documentation end-point in itself.",
+     "supporting": [
+      "2026-07-workforce-training-posts-unresolved-allocation"
+     ]
+    },
+    {
+     "date": "2026-08",
+     "status": "provisional",
+     "note": "Reconfirmed this period: a paramedic-delivered structured end-of-life conversation protocol is among the non-specialist-led protocols this month's evidence flow associates with outcome shifts of a scale usually associated with specialist input. This month's Monthly review also describes physiotherapist-delivered and neurologist-led protocols producing comparable shifts this period, but no citable source for these specific studies was available to this register at time of writing; status is therefore held at provisional pending fuller citation reconciliation, rather than promoted on partially-verified evidence.",
+     "supporting": [
+      "2026-07-24-paramedic-end-of-life-protocol-home-death"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "qualified",
+     "note": "Qualified. A digitally triggered, FINDNEEDS-based comprehensive geriatric assessment correlated at rho 0.38 with clinician-led assessment in a retrospective one-hospital pilot (March to November 2025), so it routes patients but is not shown to substitute for the assessment. Disconfirmation condition: validation in which structured digital assessment agrees closely with clinician-led assessment and is shown to release specialist capacity would lift the qualification.",
+     "references": [
+      {
+       "pmid": "42763222"
+      }
+     ],
+     "supporting": [
+      "2026-09-25-week-ending-25-september"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "Recording the status the register already shows. The October 2026 grade card found one fitting source showing modest agreement (rho 0.38), with substitution the publication's own inference, which put the pattern at provisional; the October history entry had recorded 'qualified'. Not touched this month.",
+     "references": [
+      {
+       "cite": "Pattern grading rules and the October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ]
+    }
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Identification tooling as a capacity substitute",
+     "confidence": "very low",
+     "reaches": "process",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "modest agreement only",
+     "falsifier": "close agreement with clinicians plus measured release of specialist time"
+    }
+   ]
+  },
+  {
+   "id": "VF-P11",
+   "title": "Process-simplification-as-capacity-lever meets the international benchmark",
+   "status": "discarded",
+   "confirmation_level": "Very low confidence: no fitting source tests the claim.",
+   "first_appeared": "2026-07",
+   "domains": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+   ],
+   "history": [
+    {
+     "date": "2026-07",
+     "status": "provisional",
+     "note": "Several of the best-performing comparator systems treat workforce capacity as a function of how demand and process are structured, not solely of headcount — visible in this month's UK evidence (deprivation-of-liberty reform; stewardship-driven capacity recovery) and in international evidence (a comparator system's independent, standing capacity-planning function, which models demand rather than responding to headline settlements). No UK source names the international parallel directly.",
+     "references": [
+      {
+       "pmid": "42113630"
+      },
+      {
+       "cite": "OECD, Health Workforce Policies in OECD Countries — Netherlands country note, 2024"
+      }
+     ],
+     "supporting": [
+      "2026-07-workforce-training-posts-unresolved-allocation"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "discarded",
+     "note": "Process simplification meeting the international benchmark: no fitting source survives. Discarded; the entry stays in the register. The one PubMed source previously cited is a workforce survey that does not test the claim. Disconfirmation condition, written now: an outcome-evaluated comparator that recovers capacity by process change alone.",
+     "references": [
+      {
+       "cite": "The Value Forge pattern grading rules, October 2026 re-grade",
+       "url": "https://thevalueforge.org/patterns/grading/"
+      }
+     ]
+    }
+   ],
+   "confidence": "very low"
+  },
+  {
+   "id": "VF-P12",
+   "title": "Digital exclusion and carer capacity are the binding constraint on who benefits from remote and home-based care models",
+   "status": "qualified",
+   "confirmation_level": "Mechanism or context claim: moderate confidence on the narrower claim that digital exclusion and carer capacity recur as constraints across countries; that either is the binding constraint is untested (very low).",
+   "first_appeared": "2026-08",
+   "domains": [
+    "D03"
+   ],
+   "history": [
+    {
+     "date": "2026-08",
+     "status": "provisional",
+     "note": "This publication's monthly deep-dive theme this period. The underlying observation was first described in this publication's 10 July weekly evidence coverage (four cross-country studies: housing instability and unemployment predicting psychiatric emergency re-presentation; carer education and resourcing predicting advance-care-plan completion; rural residence and lower socioeconomic status predicting 'burdensome' end-of-life care; US insurance status predicting OPAT-access-related length of stay and discharge-against-advice), but was not previously entered in this register. It enters now, on formal registration, as a new provisional pattern rather than being backdated, consistent with this register's append-only discipline. This month's evidence flow found the same mechanism recurring in narrowed form (a digital-exclusion caveat attached to nearly every remote-delivery evidence item) and in a new form (national professional guidance naming ambient voice technology's accuracy gap for diverse languages and accents as a direct equity risk, not yet linked to a citable named source at this register's evidential bar). Disconfirmation condition: a materially lower rate of structural-determinant (deprivation- or rurality-linked) findings across an equally wide domain and country spread in a subsequent monthly cycle would indicate this month's clustering was a source-selection artefact rather than a genuine pattern, and would qualify or discard it.",
+     "supporting": [
+      "2026-07-10-carer-resourcing-advance-care-planning-dementia"
+     ]
+    },
+    {
+     "date": "2026-09",
+     "status": "established",
+     "note": "Promoted to established: observed across two separate monthly cycles (August, September) with independent evidence streams in each, and no unaddressed contrary signal. This period's independent streams are a UK service evaluation of virtual wards in Cornwall (Consolidated Framework for Implementation Research), which found organisational trust and digital access -- not clinical suitability -- the binding constraint on uptake even where the technology functioned adequately, and a US research letter finding rural hospice patients receive less intensive, more unpaid-family-reliant support than urban patients. Both corroborate, independently of each other and of August's carer-resourcing evidence stream, that the populations a remote or home-based model is meant to reach most are the ones whose access and whose unpaid carers absorb the largest share of the resulting burden.",
+     "references": [
+      {
+       "pmid": "40331105"
+      }
+     ],
+     "supporting": [
+      "2026-08-28-rural-urban-hospice-disparities-us"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "established",
+     "note": "Confirmed, with a boundary. In a Sydney virtual hospital, carers acted as extensions or substitutes for patients with low digital literacy, language barriers or reduced mobility; nursing-home telehealth interviews reported digital-literacy gaps and 'a bridge, not a replacement'; and 29% of telehealth-eligible patients took part in an NHS-based model. Boundary case: remote-monitoring use was highest in remote and rural regions of Australia and New Zealand, but those are passively transmitting implanted devices, which do not test digital exclusion. Disconfirmation condition (tested, not triggered): a materially lower rate of structural-determinant findings across an equally wide domain and country spread; a rural uptake gain for a non-passive, patient-operated technology would qualify the pattern.",
+     "references": [
+      {
+       "pmid": "41937437"
+      },
+      {
+       "pmid": "42817853"
+      },
+      {
+       "pmid": "42447453"
+      },
+      {
+       "pmid": "41737930"
+      },
+      {
+       "cite": "Kirkland S, Tran P, Aziz F, Banerjee P, Kuehl M. Advanced clinical practitioner-led palliative care heart failure model within the National Health Service. European Journal of Cardiovascular Nursing 25(6):1130-1142. DOI 10.1093/eurjcn/zvag058",
+       "url": "https://doi.org/10.1093/eurjcn/zvag058"
+      }
+     ],
+     "supporting": [
+      "2026-09-11-virtual-hospital-carer-roles-australia",
+      "2026-09-18-canada-hospital-at-home-workshop-series",
+      "2026-10-02-week-ending-2-october"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "qualified",
+     "note": "This month confirms the narrower claim, and records the status the register already shows. A UK-led systematic review of 45 qualitative and mixed-methods studies from 20 countries found patients and carers valued virtual palliative care for access, autonomy and convenience and named digital literacy, infrastructure, language and loss of human connection as barriers; an English digital frailty coaching feasibility study named low digital literacy and limited staff capacity. Carer capacity recurred as mechanism: informal care did not necessarily facilitate home death where professional visits did, people living alone died at home less often and with more pain, and lay- and family-led exercise replaced therapist time without measuring its cost. None tests whether either factor is binding. Status: qualified, as the October 2026 grade card restated the claim at the narrower level and the November review proposed; the October history entry had recorded 'established, reconfirmed'. The September promotion rested in part on PMID 40331105 described as a US rural hospice letter; that PMID is a virtual-ward service evaluation, which found digital exclusion as one of four themes, not the binding constraint.",
+     "references": [
+      {
+       "pmid": "43108937"
+      },
+      {
+       "pmid": "43099267"
+      },
+      {
+       "pmid": "42966200"
+      },
+      {
+       "pmid": "43026153"
+      },
+      {
+       "pmid": "43119905"
+      }
+     ],
+     "supporting": [
+      "2026-12-04-virtual-palliative-care-experiences-systematic-review",
+      "2026-12-04-week-ending-4-december",
+      "2026-11-13-informal-versus-formal-care-end-of-life-systematic-review",
+      "2026-11-13-week-ending-13-november",
+      "2026-11-21-homebound-living-alone-end-of-life-us",
+      "2026-11-20-week-ending-20-november",
+      "2026-12-04-lay-led-home-exercise-frail-meta-analysis"
+     ],
+     "vat": [
+      {
+       "claim": "Digital exclusion and carer capacity constrain who benefits from remote and home-based care",
+       "effect": false,
+       "note": "describes who is reached and through whom, not the effect of care"
+      }
+     ]
+    }
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Digital exclusion and carer capacity constrain who benefits from remote and home-based care",
+     "effect": false,
+     "note": "describes who is reached and through whom, not the effect of care"
+    }
+   ]
+  },
+  {
+   "id": "VF-P13",
+   "title": "Handover-point measurement and delivery fidelity, not clinical evidence, as the binding limit on delivered benefit",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claims: frailty assessment inconsistent in UK acute admissions, low (one national audit programme); frailty measurement inconsistent in admission-avoidance and front-door services, low, raised from very low on new independent sources; that inconsistency is the binding limit on benefit is untested.",
+   "first_appeared": "2026-09",
+   "domains": [
+    "D01",
+    "D04"
+   ],
+   "history": [
+    {
+     "date": "2026-09",
+     "status": "provisional",
+     "note": "First formal register entry. A 15-model international scoping review found only 4 of 15 Hospital-at-Home admission-avoidance models used a validated frailty measure at all; a retrospective cohort of 8,113 emergency-department attendances found that embedding comprehensive geriatric assessment at first contact, rather than after an admission decision, converted 63% of encounters to home discharge with support; a UK ethnographic study found dysphagia care processes on an acute stroke ward varied by ward resourcing and staff knowledge rather than by clinical-evidence uncertainty; and this cycle's own meta-analysis of 57 cohort studies confirms frailty status independently predicts functional decline, mortality and readmission, strengthening the case that consistent measurement, not model choice, is what makes an at-risk patient visible. Tracked qualitatively across six consecutive weekly evidence issues before this register entry; entering now, on formal registration, consistent with this register's append-only discipline of not backdating prior tracking. Disconfirmation condition: a national or large-system virtual-ward or admission-avoidance specification that requires and enforces validated frailty or outcome measurement, subsequently shown to deliver benefit tracking model choice rather than measurement or coordination discipline, would qualify or discard this pattern.",
+     "references": [
+      {
+       "pmid": "42637995"
+      },
+      {
+       "pmid": "42629536"
+      },
+      {
+       "pmid": "42500843"
+      }
+     ],
+     "supporting": [
+      "2026-08-28-hospital-at-home-frailty-measurement-gap",
+      "2026-08-28-ed-embedded-cga-hospital-at-home-discharge",
+      "2026-09-11-frailty-predicts-functional-decline-hospital-meta-analysis"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "Second monthly cycle. A digital frailty-triggered assessment system (71% assessed within four days, rho 0.38 with clinician assessment), emergency department frailty tools that predicted mortality but not readmission, and a surgical verification programme (assessment +4.0 percentage points) each evidence fidelity and coordination as the constraint at process level only. The register's two-cycle rule is met; promotion would need to be stated on narrowed wording and is not made this cycle.",
+     "references": [
+      {
+       "pmid": "42763222"
+      },
+      {
+       "pmid": "42806214"
+      },
+      {
+       "cite": "Yap EN, Reed M, Huang J, et al. Impact of Geriatric Surgery Verification Program Implementation on Vulnerability Assessment Rates: A Multicenter Retrospective Cohort Study. Journal of the American College of Surgeons, 17 September 2026. DOI 10.1097/XCS.0000000000002207",
+       "url": "https://doi.org/10.1097/XCS.0000000000002207"
+      }
+     ],
+     "supporting": [
+      "2026-09-18-geriatric-surgery-verification-program-vulnerability-assessment",
+      "2026-10-02-week-ending-2-october"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "This month confirms both descriptive claims. In hospital-at-home research, ten studies used six frailty instruments and reported prevalence from 10% to 70.5%. In 34 English hospitals, frailty same-day emergency care existed in 29%, referral and selection varied, and 79% used same-day units as emergency bed space; in one English coastal frailty unit, staff described inconsistent understanding of frailty and shifting eligibility. Eligibility and homebound status were defined inconsistently across 64 studies of home-based care, delivery of recommended stroke rehabilitation processes pooled at 35.6%, and preoperative frailty screening was rare in Australian perioperative services. None tests whether the inconsistency limits benefit. Status unchanged: two monthly cycles are met, and promotion fails because 'binding' is untested and both descriptive claims are low.",
+     "references": [
+      {
+       "pmid": "43002365"
+      },
+      {
+       "pmid": "41115730"
+      },
+      {
+       "pmid": "42328042"
+      },
+      {
+       "pmid": "43028691"
+      },
+      {
+       "pmid": "43010983"
+      },
+      {
+       "pmid": "43065310"
+      }
+     ],
+     "supporting": [
+      "2026-11-13-week-ending-13-november",
+      "2026-12-04-week-ending-4-december",
+      "2026-11-20-week-ending-20-november",
+      "2026-11-13-guideline-based-stroke-rehabilitation-adherence-meta-analysis",
+      "2026-11-27-week-ending-27-november"
+     ],
+     "vat": [
+      {
+       "claim": "Frailty measurement and delivery are applied inconsistently",
+       "effect": false,
+       "note": "describes how measurement and delivery are applied, not the effect of care"
+      }
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Frailty measurement and delivery are applied inconsistently",
+     "effect": false,
+     "note": "describes how measurement and delivery are applied, not the effect of care"
+    }
+   ]
+  },
+  {
+   "id": "VF-P14",
+   "title": "Real-world remote patient monitoring can redistribute rather than reduce clinical workload, without a matching outcome gain",
+   "status": "provisional",
+   "confirmation_level": "Provisional: a second and third source add workload landing sites (alert desks, carers) but net workload remains unmeasured; stays provisional",
+   "first_appeared": "2026-09",
+   "domains": [
+    "D01"
+   ],
+   "history": [
+    {
+     "date": "2026-09",
+     "status": "provisional",
+     "note": "New this period. A retrospective real-world comparison of two Dutch hospitals in the same regional care network found remote patient management for heart failure significantly increased nurse-practitioner consultation frequency and duration compared with usual care at both a matched and an unmatched comparator hospital, with no significant difference in cardiologist consultation time or heart-failure-related readmissions. Disconfirmation condition: a second real-world (non-trial) comparison, in another condition or country, showing remote monitoring reduces or does not increase clinical contact time, would qualify or discard this pattern.",
+     "references": [
+      {
+       "pmid": "42691076"
+      }
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "Extended and partly qualified. A Dutch comparison (nurse-practitioner consultations 15.3 against 5.3 per patient, consultation time 233 against 121 minutes, readmissions unchanged; n=131) is joined by Australian and New Zealand device clinics spending 30.2% of workload on alert management (90.5% by cardiac physiologists) and a Sydney virtual hospital in which carers took technical roles. The Australia and New Zealand data also show remotely monitored patients attending in person less often (10.0 against 7.2 months), so the net effect on workload is unmeasured; this is a shift of contact, not a measured net increase. Disconfirmation condition: a comparative study showing remote monitoring lowers total clinical contact time once alert handling is counted, in a condition other than heart failure or cardiac devices, would qualify or discard this pattern.",
+     "references": [
+      {
+       "pmid": "42691076"
+      },
+      {
+       "pmid": "41737930"
+      },
+      {
+       "pmid": "41937437"
+      }
+     ],
+     "supporting": [
+      "2026-09-04-week-ending-4-september",
+      "2026-09-04-uk-palliative-virtual-wards-survey",
+      "2026-09-11-virtual-hospital-carer-roles-australia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VF-P15",
+   "title": "A capacity or equity safeguard is identified with precision and then left unbuilt",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claim, low confidence: one instance tested, by one national audit read at source.",
+   "first_appeared": "2026-09",
+   "domains": [
+    "D01"
+   ],
+   "history": [
+    {
+     "date": "2026-09",
+     "status": "provisional",
+     "note": "First formal register entry. The same institutional sequencing choice has now recurred across three consecutive monthly reviews under three different mechanisms: a workforce-distribution criterion left unconstituted while a training-post headline proceeded (July); an AI documentation tool's equity risk named in guidance but attached to no pre-deployment gate (August); and, this month, a caregiver- and community-nursing-capacity requirement identified independently across a UK implementation evaluation and a US national dataset, attached to no funding mandate in any source read for this edition. As a self-referential, publication-level inference rather than an externally sourced finding, this enters provisional per this register's grading discipline and cannot be promoted by further restatement of the same observation -- only by external evidence (a national commissioning specification that builds the safeguard, or a system shown to fail for lack of it) or by events. Disconfirmation condition: a national commissioning specification that explicitly requires and funds the safeguard it has previously only named would disconfirm this pattern as an ongoing habit.",
+     "supporting": [
+      "2026-07-workforce-training-posts-unresolved-allocation",
+      "2026-08-deprivation-rurality-ai-equity-risk"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "A capacity or equity safeguard is identified precisely and then left unbuilt: one National Audit Office report (December 2025) records a contractual follow-up requirement for severe frailty with no performance target and no monitoring. The wider claim across three monthly reviews remains an inference. This month confirms the pattern narrowly. Disconfirmation condition: a commissioning specification that funds a named safeguard; none found. The audit's recommendation asking NHS England to set requirements and follow up, if adopted and funded, would meet the condition for this instance.",
+     "references": [
+      {
+       "cite": "National Audit Office, Primary and community healthcare support for people living with frailty, HC 1518, 5 December 2025",
+       "url": "https://www.nao.org.uk/wp-content/uploads/2025/12/Primary-and-community-healthcare-support-for-people-living-with-frailty.pdf"
+      }
+     ],
+     "supporting": [
+      "2026-10-23-national-audit-severe-frailty-follow-up-england"
+     ],
+     "vat": [
+      {
+       "claim": "A capacity or equity safeguard is identified with precision and then left unbuilt",
+       "effect": false,
+       "note": "describes institutional behaviour"
+      }
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "A capacity or equity safeguard is identified with precision and then left unbuilt",
+     "effect": false,
+     "note": "describes institutional behaviour"
+    }
+   ]
+  },
+  {
+   "id": "VF-P16",
+   "title": "Process measures move; patient-outcome measures are flat, untested or unmeasured",
+   "status": "provisional",
+   "confirmation_level": "State of the evidence about process interventions, with an effect element, low confidence; three domains earned.",
+   "first_appeared": "2026-10",
+   "domains": [
+    "D01",
+    "D03",
+    "D04"
+   ],
+   "history": [
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "New this month. Across weeks from 11 September to 2 October, the measures a protocol, structure or device can move did move, while patient-outcome measures were flat, untested or unmeasured: emergency department frailty tools predicted 30- and 90-day mortality but not readmission (n=402); frailty status and hospitalisation within triage categories (3,127 visits) had a non-significant global interaction; a digital frailty-triggered geriatric assessment system reached assessment within four days in 71% with no patient outcome measured and modest agreement with clinician-led assessment (rho 0.38); frailty-targeted cardiovascular rehabilitation improved proximal function without a mortality benefit at very low certainty; home pulmonary rehabilitation fell short of the minimum clinically important difference on average; ReSPECT and DNACPR documentation rose from 2.55% to 5.57% in an uncontrolled report; a 41-trial review found goals-of-care interventions raise documentation without reliably changing utilisation; and a geriatric surgery verification programme raised vulnerability assessment by 4.0 percentage points across 20 hospitals. Each is individually honest about its limits; the shape is visible only when they are read together. Self-referential cross-domain inference, so it enters provisional and cannot be promoted by restatement. Disconfirmation condition: a controlled evaluation in which a process or identification intervention changes readmission, time at home or place of death against usual practice, across more than one domain.",
+     "references": [
+      {
+       "pmid": "42806214"
+      },
+      {
+       "pmid": "42811477"
+      },
+      {
+       "pmid": "42763222"
+      },
+      {
+       "pmid": "42772577"
+      },
+      {
+       "pmid": "42813303"
+      },
+      {
+       "pmid": "42710076"
+      },
+      {
+       "cite": "Thomas TH, Chen L, Nipp RD, Schenker Y. Interventions Promoting Goals of Care Conversations in Serious Illness: A Narrative Review. Journal of Palliative Medicine, 14 September 2026. DOI 10.1177/10966218261485018",
+       "url": "https://doi.org/10.1177/10966218261485018"
+      },
+      {
+       "cite": "Yap EN, Reed M, Huang J, et al. Impact of Geriatric Surgery Verification Program Implementation on Vulnerability Assessment Rates: A Multicenter Retrospective Cohort Study. Journal of the American College of Surgeons, 17 September 2026. DOI 10.1097/XCS.0000000000002207",
+       "url": "https://doi.org/10.1097/XCS.0000000000002207"
+      }
+     ],
+     "supporting": [
+      "2026-09-18-geriatric-surgery-verification-program-vulnerability-assessment",
+      "2026-09-18-goals-of-care-conversations-narrative-review",
+      "2026-09-25-frailty-cardiac-rehabilitation-functional-gains-not-mortality",
+      "2026-09-11-week-ending-11-september",
+      "2026-09-18-week-ending-18-september",
+      "2026-09-25-week-ending-25-september",
+      "2026-10-02-week-ending-2-october"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "This month confirms the pattern. Combined nudges raised documented serious illness conversations and did not change end-of-life care in a randomised trial. Advance care planning in neurological conditions changed orders to forgo tube feeding and was inconsistent on concordance and care. Japan's hip fracture payment reform moved prescribing and briefly time to surgery, with no clear change in 12-month outcomes. Korea's rehabilitation hospital designation lengthened stays with function unmeasured. A front-door geriatric team trial and a physiotherapist coaching trial changed outcomes and do not count against the pattern, because one is a clinical model and the other direct coaching. The rival explanation, that outcomes were too distal or follow-up too short, is not ruled out. Status unchanged: three monthly cycles are met, and promotion fails on confidence (low).",
+     "references": [
+      {
+       "pmid": "43118371"
+      },
+      {
+       "pmid": "43111025"
+      },
+      {
+       "pmid": "43055512"
+      },
+      {
+       "pmid": "43065465"
+      }
+     ],
+     "supporting": [
+      "2026-12-04-nudges-raised-conversations-not-end-of-life-care",
+      "2026-12-04-week-ending-4-december",
+      "2026-12-04-advance-care-planning-neurological-conditions-meta-analysis",
+      "2026-11-21-japan-hip-fracture-payment-reform-outcomes",
+      "2026-11-20-week-ending-20-november",
+      "2026-11-27-specialised-rehabilitation-hospital-designation-brain-injury-korea",
+      "2026-11-27-week-ending-27-november"
+     ],
+     "vat": [
+      {
+       "claim": "Process or identification interventions do not change patient outcomes",
+       "confidence": "low",
+       "reaches": "place",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "The nudges trial measured both halves in one randomised comparison: documentation up 8 points, end-of-life hospital, emergency and intensive care use unchanged (secondary outcomes); no person-judged outcome in any source",
+       "falsifier": "A controlled evaluation in which a process or identification intervention changes readmission, time at home or place of death, in more than one domain."
+      }
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Process or identification interventions do not change patient outcomes",
+     "confidence": "low",
+     "reaches": "place",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "The nudges trial measured both halves in one randomised comparison: documentation up 8 points, end-of-life hospital, emergency and intensive care use unchanged (secondary outcomes); no person-judged outcome in any source",
+     "falsifier": "A controlled evaluation in which a process or identification intervention changes readmission, time at home or place of death, in more than one domain."
+    }
+   ]
+  },
+  {
+   "id": "VF-P17",
+   "title": "Remote care built around distance works for dispersed populations, but a ward-validated device sent home loses reliability",
+   "status": "provisional",
+   "confirmation_level": "Effect (reach) and mechanism claim, low confidence: first clause only; the second clause is not carried.",
+   "first_appeared": "2026-10",
+   "domains": [
+    "D01"
+   ],
+   "history": [
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "New this month. A Quebec hub-and-spoke virtual inpatient unit preserved 786 hospitalisation-days with no on-site registered nurses; remote-monitoring use was highest in remote (88.4%) and rural (85.3%) regions of Australia and New Zealand against metropolitan regions (80.3%), though those are passively transmitting implanted devices; a wearable vital-sign monitor validated on wards had oxygen-saturation availability of 48% in hospital and 39% at home (n=45, one centre); and a rural telehealth scoping review points to hybrid, locally anchored access with low confidence in durable emergency department use reduction. Disconfirmation condition: a patient-operated, non-passive remote technology showing lower reach in remote and rural populations than metropolitan ones would qualify the 'designed around distance' reading.",
+     "references": [
+      {
+       "pmid": "42615595"
+      },
+      {
+       "pmid": "41737930"
+      },
+      {
+       "pmid": "42348131"
+      },
+      {
+       "pmid": "42355916"
+      }
+     ],
+     "supporting": [
+      "2026-09-18-rural-telehealth-scoping-review-north-america",
+      "2026-09-18-canada-hospital-at-home-workshop-series"
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Remote care built around distance keeps access local for dispersed populations",
+     "confidence": "low",
+     "reaches": "process",
+     "person": "unmeasured",
+     "cost": "reduced",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "stratified",
+     "note": "access and travel moved; function not",
+     "falsifier": "patient-operated technology reaching rural patients less well than others"
+    }
+   ]
+  },
+  {
+   "id": "VF-P18",
+   "title": "Social and material disadvantage lengthens time in the system and lowers recovery",
+   "status": "provisional",
+   "confirmation_level": "Natural-history/harm claim, low confidence: no UK test.",
+   "first_appeared": "2026-10",
+   "domains": [
+    "D04"
+   ],
+   "history": [
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "New this month. In Ontario, recent homelessness carried an alternate-level-of-care designation in 9.1% against 2.0% of matched patients from the most materially deprived neighbourhoods (rate ratio 4.51; 51,377 patients); in a US prospective physiotherapy cohort, greater social-need burden independently lowered discharge function (B=-2.35; n=164, with attrition). Both are non-UK. Rural hospice disparities already recorded under VF-P12 bear on the same observation. Disconfirmation condition: a UK analysis of delayed discharge or rehabilitation outcome showing no deprivation gradient after case-mix adjustment would qualify or discard this pattern.",
+     "references": [
+      {
+       "pmid": "42467431"
+      },
+      {
+       "pmid": "42816756"
+      },
+      {
+       "pmid": "40331105"
+      }
+     ],
+     "supporting": [
+      "2026-10-02-homelessness-delayed-discharge-ontario-cohort",
+      "2026-10-02-week-ending-2-october"
+     ]
+    }
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Social and material disadvantage lengthens time in the system and lowers recovery",
+     "confidence": "low",
+     "reaches": "function",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "stratified",
+     "note": "lower discharge function (B=−2.35, n=164, 32% did not complete); ALC designation 9.1% vs 2.0%",
+     "falsifier": "a UK analysis with no deprivation gradient after adjusting for case-mix"
+    }
+   ]
+  },
+  {
+   "id": "VF-P19",
+   "title": "Where care moves out of hospital, who receives it follows delivery design, payer structure and geography more than clinical need",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claim with a mechanism or context element, low confidence: four datasets in three countries; the one UK source concerns a benefit, not care.",
+   "first_appeared": "2026-10",
+   "domains": [
+    "D01",
+    "D03",
+    "D04"
+   ],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Who receives out-of-hospital and end-of-life care follows design, eligibility, payer, diagnosis and geography as well as need",
+     "effect": false,
+     "note": "describes who receives care, not the effect of care"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10",
+     "status": "provisional",
+     "note": "New this month. Four datasets in three countries point the same way: Danish municipal cardiac rehabilitation (travel distance 15.1 to 7.2 km; uptake RR 1.45 in the furthest-living fifth), US Medicare rehabilitation after traumatic brain injury (rurality, Medicaid eligibility and ethnicity reduced community therapy use), US Medicare dementia home-based care (Medicare Advantage 25% fewer visits) and an Italian study in which post-acute destination tracked the discharging hospital more than function. The UK anchor, a National Audit Office finding of significant and unexplained local variation in frailty assessment, shows variation, not that it tracks design. Rival explanation not fully ruled out: differences in need or case mix. Disconfirmation condition: a UK analysis finding community-delivered therapy or home-based care allocated in proportion to need after adjustment for deprivation and rurality. Distinct from the patterns on remote care built around distance and on disadvantage lengthening time in the system, with which it shares sources but not claims.",
+     "references": [
+      {
+       "pmid": "42873496"
+      },
+      {
+       "pmid": "42870188"
+      },
+      {
+       "pmid": "42894207"
+      },
+      {
+       "pmid": "42776158"
+      },
+      {
+       "cite": "National Audit Office, Primary and community healthcare support for people living with frailty, HC 1518, 5 December 2025",
+       "url": "https://www.nao.org.uk/wp-content/uploads/2025/12/Primary-and-community-healthcare-support-for-people-living-with-frailty.pdf"
+      }
+     ],
+     "supporting": [
+      "2026-10-16-decentralised-cardiac-rehabilitation-uptake-inequality-denmark",
+      "2026-10-16-community-rehabilitation-access-older-adults-brain-injury-medicare",
+      "2026-10-23-national-audit-severe-frailty-follow-up-england",
+      "2026-10-30-uk-opat-recommendations-hard-to-reach-equity",
+      "2026-10-16-week-ending-16-october",
+      "2026-10-23-week-ending-23-october",
+      "2026-10-30-week-ending-30-october"
+     ],
+     "vat": [
+      {
+       "claim": "Where care moves out of hospital, who receives it follows delivery design, payer structure and geography more than clinical need",
+       "confidence": "low",
+       "reaches": "process",
+       "person": "unmeasured",
+       "cost": "reduced",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "stratified",
+       "note": "uptake and use moved; what the use did for the person was not measured",
+       "falsifier": "a UK analysis showing community therapy or home-based care reaching people in proportion to need after adjustment for deprivation and rurality"
+      }
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "This month extends the pattern into palliative care and qualifies its 'more than need' clause. In European end-of-life interviews on 5,320 deaths, diagnosis (organ failure OR 0.27 against cancer) and country (Eastern OR 0.39 against Nordic) shaped access to palliative care in the last month, need was also associated (symptom distress OR 3.55), and income and household were not. Specialist palliative care for advanced heart failure ranged from 3.3% to 49.3% between US Veterans Affairs hospitals; hospice nurse minutes were fewest for people with dementia and in facilities; widening the prognostic eligibility window for end-of-life benefits in England and Wales raised caseload growth fastest in older and non-cancer claimants; and post-discharge screening in Melbourne found care home residents the referral route had missed. None compared receipt with need in a way that shows design outweighs need. Restated: where care moves out of hospital, and near the end of life, who receives it is shaped by delivery design, eligibility rules, payer structure, diagnosis and geography as well as by clinical need; that design and geography outweigh need is untested. Status unchanged: the narrowing is a restatement at provisional, because confidence is low on both wordings.",
+     "references": [
+      {
+       "pmid": "43103306"
+      },
+      {
+       "pmid": "43131162"
+      },
+      {
+       "pmid": "43095326"
+      },
+      {
+       "pmid": "43065022"
+      },
+      {
+       "pmid": "43082210"
+      },
+      {
+       "pmid": "42873496"
+      },
+      {
+       "pmid": "42870188"
+      }
+     ],
+     "supporting": [
+      "2026-12-04-organ-failure-lower-palliative-care-access-europe",
+      "2026-12-04-week-ending-4-december",
+      "2026-12-04-heart-failure-palliative-care-varies-veterans-hospitals",
+      "2026-11-27-hospice-nurse-visits-vary-dementia-facility-region",
+      "2026-11-27-week-ending-27-november",
+      "2026-11-27-widening-end-of-life-benefit-eligibility-england-wales"
+     ],
+     "vat": [
+      {
+       "claim": "Who receives out-of-hospital and end-of-life care follows design, eligibility, payer, diagnosis and geography as well as need",
+       "effect": false,
+       "note": "describes who receives care, not the effect of care"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VF-P20",
+   "title": "Time-away-from-healthcare measures are built from administrative data in oncology and trauma; none has a patient-judged definition and none is tested in frailty",
+   "status": "provisional",
+   "confirmation_level": "State-of-the-system claim (the measurement landscape), low confidence: the administrative-measure claim rests on four independent sources; the absence of a patient-judged definition is only as good as the searches behind it.",
+   "first_appeared": "2026-10",
+   "domains": [],
+   "confidence": "low",
+   "vat": [
+    {
+     "claim": "Time-away-from-healthcare measures have no patient-judged definition and no test in frailty",
+     "effect": false,
+     "note": "describes how time is measured, not the effect of care"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10",
+     "status": "emerging",
+     "note": "New this month. A systematic review of 56 studies found no study of time toxicity in cancer care using a patient-reported definition of time; days alive and at home at 180 days was validated in 693 adults with traumatic spinal cord injury. The sources are oncology and trauma, with no UK or frailty source, and patient-judged definitions may exist that were not retrieved, so the claim is dated 30 October 2026. Disconfirmation condition: a patient-reported definition of value-added or well-spent time, validated in older people with frailty.",
+     "references": [
+      {
+       "pmid": "42809115"
+      },
+      {
+       "pmid": "42770972"
+      },
+      {
+       "pmid": "42826706"
+      }
+     ],
+     "supporting": [
+      "2026-10-09-time-toxicity-definitions-measurement-systematic-review",
+      "2026-10-09-week-ending-9-october",
+      "2026-10-02-medically-ready-discharge-date-unnecessary-bed-days",
+      "2026-10-02-six-european-countries-timely-discharge-policies"
+     ],
+     "vat": [
+      {
+       "claim": "Time-away-from-healthcare measures have no patient-judged definition and no test in frailty",
+       "effect": false,
+       "note": "describes how time is measured, not the effect of care"
+      }
+     ]
+    },
+    {
+     "date": "2026-12",
+     "status": "provisional",
+     "note": "Moves from emerging to provisional this month. The grading rules define emerging as one fitting source, and the administrative half of the claim now rests on four independent sources: the 56-study review of time toxicity in cancer, the spinal cord injury validation of days at home, a cohort of 99,778 older veterans for whom days in acute care within 90 days was proposed as the transitional outcome, and D-CARE, whose days at home were computed from Medicare claims. No source in the month defined time by the person's judgement. The new sources add examples, not tests, of the absence, so the promotion goes no further than provisional. Restated: measures of time away from health care, including days alive and at home, days at home and days in acute care, are built from administrative data in oncology, trauma, dementia and older veterans after admission; none found has a definition based on what the person judged the time to be worth, and none has been tested in older people with frailty in the UK. Dated 4 December 2026.",
+     "references": [
+      {
+       "pmid": "42974664"
+      },
+      {
+       "pmid": "43046128"
+      },
+      {
+       "pmid": "42809115"
+      },
+      {
+       "pmid": "42770972"
+      }
+     ],
+     "supporting": [
+      "2026-11-13-days-in-acute-care-after-discharge-veterans-affairs",
+      "2026-11-13-week-ending-13-november",
+      "2026-11-21-dementia-care-models-no-added-days-at-home",
+      "2026-11-20-week-ending-20-november"
+     ],
+     "vat": [
+      {
+       "claim": "Time-away-from-healthcare measures have no patient-judged definition and no test in frailty",
+       "effect": false,
+       "note": "describes how time is measured, not the effect of care"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VF-P21",
+   "title": "Coordination without direct therapeutic work does not add days at home",
+   "status": "emerging",
+   "confirmation_level": "Effect claim, low confidence: one large pragmatic randomised trial (D-CARE), downgraded for indirectness (US, dementia rather than frailty, outcome from Medicare claims); the mechanism element, that direct work is what moves outcomes, is the publication's own inference at very low confidence, because no study compares coordination with direct work.",
+   "first_appeared": "2026-12",
+   "domains": [
+    "D01",
+    "D04"
+   ],
+   "confidence": "very low",
+   "vat": [
+    {
+     "claim": "Coordination-only models do not add days at home for people living with dementia",
+     "confidence": "low",
+     "reaches": "place",
+     "person": "unmeasured",
+     "cost": "unmeasured",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "D-CARE moved neither arm's days at home (83.5%, 84.9%, 83.6%); mean days not alive were lowest in the community arm (60.0 against 68.3), not tested in the abstract; nothing the person judged was reported",
+     "falsifier": "A randomised trial of a coordination-only model in frailty or dementia that adds days at home or improves a person-reported outcome."
+    },
+    {
+     "claim": "Direct coaching of a specific behaviour changes what people do",
+     "confidence": "very low",
+     "reaches": "function",
+     "person": "unmeasured",
+     "cost": "increased",
+     "accompanied": "unmeasured",
+     "carers": "unmeasured",
+     "equity": "unstratified",
+     "note": "ComeBACK added 931 daily steps against waitlist; the person's time cost is fortnightly calls over six months; no quality of life reported in the abstract",
+     "falsifier": "A randomised trial in frail older people in which direct coaching adds no activity or function over coordination alone."
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12",
+     "status": "emerging",
+     "note": "New this month, as emerging. In D-CARE, a three-arm randomised trial of 1,968 community-living people with dementia at four US sites, days at home over 18 months were 83.5% under health-system co-management, 84.9% under telephone community care and 83.6% under usual care, with no pairwise difference. In ComeBACK, fortnightly physiotherapist telephone coaching added 931 device-measured daily steps against waitlist in 512 Australian adults with mobility limitation. Neither trial compared coordination with direct work, the outcomes and populations differ, and D-CARE's community arm was itself delivered by telephone by nurses, social workers and therapists; both rival explanations are not ruled out. Domains earned: acute frailty (D-CARE) and therapies (ComeBACK); palliative care is not earned, because the parkinsonism trial measured documentation, not days or care. Disconfirmation condition: a randomised trial of a coordination or care-management model without direct therapeutic work, in people with frailty or dementia, that adds days at home or improves an outcome the person reports.",
+     "references": [
+      {
+       "pmid": "43046128"
+      },
+      {
+       "pmid": "43052007"
+      }
+     ],
+     "supporting": [
+      "2026-11-20-week-ending-20-november",
+      "2026-11-21-dementia-care-models-no-added-days-at-home",
+      "2026-11-21-physiotherapist-telephone-coaching-steps-trial",
+      "2026-11-21-nurse-led-advance-care-planning-parkinsonism-trial",
+      "2026-11-21-digital-health-home-palliative-care-review",
+      "2026-12-04-week-ending-4-december"
+     ],
+     "vat": [
+      {
+       "claim": "Coordination-only models do not add days at home for people living with dementia",
+       "confidence": "low",
+       "reaches": "place",
+       "person": "unmeasured",
+       "cost": "unmeasured",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "D-CARE moved neither arm's days at home (83.5%, 84.9%, 83.6%); mean days not alive were lowest in the community arm (60.0 against 68.3), not tested in the abstract; nothing the person judged was reported",
+       "falsifier": "A randomised trial of a coordination-only model in frailty or dementia that adds days at home or improves a person-reported outcome."
+      },
+      {
+       "claim": "Direct coaching of a specific behaviour changes what people do",
+       "confidence": "very low",
+       "reaches": "function",
+       "person": "unmeasured",
+       "cost": "increased",
+       "accompanied": "unmeasured",
+       "carers": "unmeasured",
+       "equity": "unstratified",
+       "note": "ComeBACK added 931 daily steps against waitlist; the person's time cost is fortnightly calls over six months; no quality of life reported in the abstract",
+       "falsifier": "A randomised trial in frail older people in which direct coaching adds no activity or function over coordination alone."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

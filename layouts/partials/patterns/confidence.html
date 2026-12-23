@@ -1,0 +1,11 @@
+{{- /* Confidence as a word: very low, low, moderate or high. The four small bars
+       that stood beside it were removed on 14 November 2026: they were a third
+       scale of marks on pages that already had two, and said nothing the word
+       does not. Context: the confidence key from
+       data/pattern_grades.yaml. */ -}}
+{{- $k := . | default "" -}}
+{{- $levels := dict "very_low" 1 "low" 2 "moderate" 3 "high" 4 -}}
+{{- $names := dict "very_low" "Very low" "low" "Low" "moderate" "Moderate" "high" "High" -}}
+{{- with index $levels $k -}}
+<span class="pconf pconf--{{ $k }}" title="One of four grades: high, moderate, low, very low"><span class="pconf-label">{{ index $names $k }} confidence</span></span>
+{{- end -}}
