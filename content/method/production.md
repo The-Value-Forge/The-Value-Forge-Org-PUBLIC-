@@ -59,6 +59,8 @@ The publication's reasoning rests on six questions, each taken from a thinker na
 
 A change that narrows or downgrades can be made on the lenses' reading alone. A change that raises confidence needs every lens to agree.
 
+When a claim changes, the words around it have to change with it. The opening line of its page, which the front page shows too, and the written assessment say in prose what the claims say, and so do a few paragraphs on the method pages. From January 2027 the lenses are given each of these passages with the claim, and a program refuses the change if one has not been ruled on. Before that they were found by search and changed by hand, and by the end of December 2026 the assessments had fallen behind two of the claims.
+
 ## The rules the machine works under, and how well it keeps them
 
 The contract forbids the system to strengthen or soften a claim's epistemic weight; to alter an evidence label, confidence level or finding status; to remove a stated limitation, open question or contrary signal; to alter a study design or population scope; or to publish an evidence claim you cannot reach. Every referenced study, guidance document or dataset must appear in the article's reference list with an identifier you can follow.

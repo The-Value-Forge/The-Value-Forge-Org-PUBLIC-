@@ -39,7 +39,7 @@
         {{ partial "sources.html" $ }}
         {{- with $.Params.assessment -}}
         <div class="assessment-history">
-          <p class="assessment-history__meta">Version {{ .version | default 1 }}{{ with .assessed }} · assessed {{ . }}{{ end }}{{ with .next_review }} · next review {{ . }}{{ end }}</p>
+          <p class="assessment-history__meta">Version {{ .version | default 1 }}{{ with .assessed }} · assessed {{ . }}{{ end }}{{ if not $.Params.archived }}{{ with .next_review }} · next review {{ . }}{{ end }}{{ end }}</p>
           {{- with .prior_versions -}}
           <details class="assessment-history__prior">
             <summary>Previous assessments ({{ len . }})</summary>

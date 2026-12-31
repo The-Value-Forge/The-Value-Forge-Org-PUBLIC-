@@ -75,7 +75,7 @@ The register grades a pattern each month from the articles, and a claim moves on
 
 Each domain page opens with five numbered blocks. Each block shows one part of the page and its key number; select it to go there. The parts follow the order things happened:
 
-1. **Where the claims come from.** The assessment of the field the claims were set out in, with its date, and every graded entry behind it. The claims are dated later than the first papers because the assessment was rewritten after the site began; earlier papers were matched to the claims when they were scored.
+1. **Where the claims come from.** The assessment of the field the claims were set out in, with its date, the day its wording last changed if it has, and every graded entry behind it. The claims are dated later than the first papers because the assessment was rewritten after the site began; earlier papers were matched to the claims when they were scored.
 2. **The claims, and what has tested them.** Every claim, in six sections, a row for each. [On a claim](#on-a-claim), above.
 3. **What has changed.** Every decision on a claim, newest first, and why. Papers still awaiting a decision come first, and papers on topics no claim covers are counted at the end.
 4. **Newest Signals and Syntheses.** The latest papers and weekly syntheses in the field.

@@ -2,7 +2,10 @@
 # on /method/production/. Edit this when how the publication is made changes.
 #   by:     routine | program | readers | reviewers | editor
 #   kind:   rule (a program or fixed rule decides) | judgement (an AI model decides) | person
-#   status: running (every cycle, unattended) | built (exists and tested, run by hand so far) | planned
+#   set_by: the row of the timetable (`schedule`, below) that runs the step. The page shows such a step as on the
+#           schedule, and scripts/test_audit_schedule.py checks each row against the routine's own record. Until
+#           31 December 2026 a status was typed here, and 15 steps said they were run by hand after they were not.
+#   status: only for a step no row runs: built (exists and tested) | planned
 #   id, to: the step's id and the steps it leads to (drawn on the process map)
 #   shape: decision, with yes and no (a step id, or words for an end)
 #   ran: synthesis | correction | monthly | scored | decision: the site data that shows when the step last ran
@@ -19,7 +22,6 @@ risks:
     text: "A program enforces what the panel may change, but whether a paper narrows a claim is an AI judgement."
 gaps:
   - "Not everything that clears the bar is scored: only a study with an article of its own and a PubMed number or DOI. In the six weeks to 18 December 2026, 162 items cleared the bar. 70 became articles of their own, 91 were covered inside a weekly synthesis, and one was dropped with its reason."
-  - "Wording that restates a claim elsewhere on the site, in a domain's summary or on the method pages, does not follow the claim when it changes. It is found by search and changed by hand."
   - "The routines that write the articles change only when their new wording is pasted in by the editor. The scoring run, the watcher, the repair sessions and the checks change by an update to this site's code, which the editor approves."
   - "The weekly schedule is when each routine is asked to run. Runs have started from minutes to twelve hours late."
 # days: 0 is Monday (cron counts from Sunday). set_by names the record in scripts/routines.yaml,
@@ -44,7 +46,7 @@ bands:
   - name: Watch
     by: routine
     kind: judgement
-    status: running
+    set_by: slot1
     does: A morning brief scans government, Parliament, NHS bodies and professional societies for anything that bears on the domains.
     out: An internal brief. Not published.
     id: watch
@@ -53,7 +55,7 @@ bands:
   - name: Connect
     by: routine
     kind: judgement
-    status: running
+    set_by: slot6
     does: A second routine reads the brief against the threads already being followed.
     out: A note on the brief. Not published.
     id: connect
@@ -65,7 +67,7 @@ bands:
     name: Watcher
     by: routine
     kind: rule
-    status: built
+    set_by: watcher
     to: []
     does: On Friday, Saturday and Sunday evenings a routine checks that every step due by then left its output, and that no publishing run or test has failed since it last looked. It hands what is wrong to a repair session, another AI run, which finds the cause, puts it right or does the missing step itself, and records what it did. No person is alerted.
     out: A line in the record, and a repair session when something is wrong.
@@ -74,7 +76,7 @@ bands:
   - name: Gather
     by: routine
     kind: judgement
-    status: running
+    set_by: slot2
     does: The evidence watch searches PubMed and named sources for the week's research, guidance and reports, and clears each item against a weight bar. The strongest study designs are looked for first, from any country.
     out: The week's list of cleared items, each with its identifier.
     id: gather
@@ -85,7 +87,7 @@ bands:
     name: This week's evidence there?
     by: routine
     kind: rule
-    status: running
+    set_by: slot3
     'yes': write
     'no': Nothing is written; the watcher finds the gap that evening and a repair session does the missing step
     does: Before writing, the synthesis checks that this week's evidence watch exists. Without it, nothing is written or published that week until it does.
@@ -93,7 +95,7 @@ bands:
   - name: Write the week
     by: routine
     kind: judgement
-    status: running
+    set_by: slot3
     does: The weekly synthesis is written across the domains and against what is already on the record.
     out: The internal synthesis.
     id: write
@@ -104,7 +106,7 @@ bands:
   - name: Translate
     by: routine
     kind: judgement
-    status: running
+    set_by: translator
     does: 'The translator turns the internal work into public articles under a written charter: no named place or organisation, no claim stronger than its source, every study in the reference list. Before writing, it opens each study itself, in full where the paper is free to read, and writes from what the study says rather than from the internal notes.'
     out: Signals and the weekly synthesis.
     id: translate
@@ -114,7 +116,7 @@ bands:
   - name: Read before publishing
     by: reviewers
     kind: judgement
-    status: built
+    set_by: saturday_check
     does: 'A reviewer reads every title, description and paragraph of the week''s drafts against its sources, each source fetched again. What is wrong is put right in the draft. For a guideline or a consensus statement, the reviewer also asks what UK guidance already says. The publishing run waits for this until 18:00 on Saturday, and no longer.'
     out: Checked drafts, and a record of what was found.
     id: precheck
@@ -123,7 +125,7 @@ bands:
   - name: Check and publish
     by: program
     kind: rule
-    status: running
+    set_by: drive-sync.yml
     does: A program checks the size of every article and its identifiers, and looks up each PubMed reference, then commits the articles to the site. A missing identifier or an undersized article turns the
       run red; a PubMed mismatch is reported as a warning. The run also goes red if a week's synthesis has not arrived by Monday or arrives with no Signals beside it. The watcher and Monday's repair session read every red run.
     out: The live site.
@@ -137,7 +139,7 @@ bands:
   - name: Read at source
     by: readers
     kind: judgement
-    status: built
+    set_by: scoring
     does: 'The week''s Signals that report a study with a PubMed number or a DOI are taken, newest first, up to seventeen a week. Guidelines and consensus statements are left out: they are not studies and have no score. Each paper is fetched in full where PubMed Central holds it free, and as the abstract where it does not; of the 17 papers scored for 27 December 2026, four were free to read in full. A record is written: what the paper claims, in the authors'' own verb, with a passage copied word for
       word.'
     out: One claim record per paper.
@@ -148,7 +150,7 @@ bands:
   - name: Record the facts
     by: readers
     kind: judgement
-    status: built
+    set_by: scoring
     does: 'Two readers, on two different AI models, each fill in a fact sheet for the paper without seeing the other''s. They say first whether it is a study or guidance, which gets no score, then record its design, its size, its interval, whether studies agree and who was asked.'
     out: Two fact sheets per paper.
     id: facts
@@ -157,7 +159,7 @@ bands:
   - name: Score
     by: program
     kind: rule
-    status: built
+    set_by: scoring
     does: A program with fixed, tested rules turns each fact sheet into marks, and the marks into two scores out of ten. Where the two readers differ, the lower mark stands and both are kept.
     out: 'Two scores for each paper: can you trust it, and does it matter to the person? The marks behind them are shown.'
     id: score
@@ -167,7 +169,7 @@ bands:
   - name: Link to a claim
     by: readers
     kind: judgement
-    status: built
+    set_by: scoring
     does: 'Each reader names the one baseline claim the paper bears on and how: contradicts, narrows, answers an open question, confirms, is about the same care without testing it, or is new ground. Where
       the two disagree, a stronger model reads the paper and decides, with its reason.'
     out: The paper's place on a domain page.
@@ -180,7 +182,7 @@ bands:
     name: Would it change a claim?
     by: readers
     kind: judgement
-    status: built
+    set_by: scoring
     'yes': three
     'no': ledger
     does: A paper that contradicts or narrows a claim, or answers an open question, goes to the readings and the panel. Any other paper goes straight to the ledger.
@@ -190,7 +192,7 @@ bands:
   - name: Three readings
     by: readers
     kind: judgement
-    status: built
+    set_by: scoring
     does: 'For a paper that would change a claim, three readers each write one paragraph: the strongest honest case that it matters, the strongest case that it does not, and what it would mean for the person
       receiving the care. They never change a score, and the panel reads all three.'
     out: Three paragraphs for the panel. They are not shown on this site.
@@ -200,10 +202,11 @@ bands:
   - name: Revise the baseline
     by: reviewers
     kind: judgement
-    status: built
+    set_by: scoring
     does: Each paper that would change a claim is read beside the claim and the claim's own sources. Six lenses rule on whether the claim is reworded, re-graded or left, and why. A claim may narrow or lose
-      confidence on their reading, may gain it only if every lens agrees, and is never raised to high.
-    out: A changed claim with its history, or the reason it stayed the same. Both are shown on the domain page.
+      confidence on their reading, may gain it only if every lens agrees, and is never raised to high. When a claim moves they rule as well on each passage that may repeat it. Those are the opening line of
+      its page, which the front page shows too, the written assessment, and any paragraph elsewhere that cites its papers.
+    out: A changed claim with its history, and the words around it changed to match, or the reason it stayed the same. All are shown on the domain page.
     id: revise
     to:
     - ledger
@@ -211,7 +214,7 @@ bands:
   - name: Add to the ledger
     by: program
     kind: rule
-    status: built
+    set_by: scoring
     does: Each scored paper enters the ledger once, against its claim. A paper scored only once is refused. The two scorings' agreement is logged.
     out: The domain pages, drawn from the ledger.
     id: ledger
@@ -222,11 +225,12 @@ bands:
     name: Publish gate
     by: program
     kind: rule
-    status: built
+    set_by: scoring
     to:
     - d_gate
-    does: A program checks everything the scoring run would change. A claim may move only on a recorded panel decision and within the lenses' permissions; no claim is added, removed or reordered; nothing
-      else on a domain page changes; every moved claim is logged on the corrections page, which may only gain lines; and every check on the evidence, the scores and the site must have passed. Checks on the project's own task list are reported and do not stop it.
+    does: A program checks everything the scoring run would change. A claim may move only on a recorded panel decision and within the lenses' permissions; no claim is removed or reordered, and from
+      February 2027 one a month may be added; the words around a claim change only as the panel approved, and a claim that moves is refused while a passage that may repeat it has not been ruled on; nothing
+      else on a page changes; every moved claim is logged on the corrections page, which may only gain lines; and every check on the evidence, the scores and the site must have passed. Checks on the project's own task list are reported and do not stop it.
     out: A verdict.
     check: No model takes part in it.
   - id: d_gate
@@ -234,7 +238,7 @@ bands:
     name: Within the rules, every check passed?
     by: program
     kind: rule
-    status: built
+    set_by: scoring
     'yes': The domain pages, claim histories and scores update on the site
     'no': Refused; nothing changes, and the run is reported red
     does: The gate merges the change only on a pass.
@@ -244,7 +248,7 @@ bands:
   - name: Review what published
     by: reviewers
     kind: judgement
-    status: running
+    set_by: slot9
     does: A second reader, not told what Saturday's found, reads every title, description and paragraph published that week against its sources, each source fetched again. A part it cannot check is named under the article's title.
     out: Findings, each confirmed at source before anything is changed.
     id: review
@@ -253,7 +257,7 @@ bands:
   - name: Repair and record
     by: reviewers
     kind: judgement
-    status: running
+    set_by: slot9
     does: A confirmed error is corrected in the article, and a correction note is written beside it.
     out: The corrected article and an entry on the corrections page, published together.
     id: repair
@@ -263,7 +267,7 @@ bands:
   - name: Finish the repairs
     by: routine
     kind: judgement
-    status: built
+    set_by: monday_repair
     does: After the review, a repair session checks that the week is complete and that its corrections have a way to the site before Tuesday's email. It then takes up to three known faults off a list, finds the cause of each, and fixes and tests it. A change to the site's code waits for the editor's approval.
     out: A complete week, and fixes waiting for approval.
     id: publish-repairs
@@ -273,7 +277,7 @@ bands:
   - name: The monthly review
     by: routine
     kind: judgement
-    status: running
+    set_by: slot4
     does: The month is read as a whole. Every pattern in the register is put through seven published checks and may be narrowed, downgraded or discarded.
     out: The monthly review and the pattern register.
     id: monthly
@@ -284,7 +288,7 @@ bands:
     name: Patterns against claims
     by: program
     kind: rule
-    status: built
+    set_by: scoring
     to:
     - revise
     does: In the first scoring run after a month's register is published, a program lists every pattern and claim that rest on the same papers but differ in strength by two steps or more. Each goes to the panel, unless it has already ruled on that pair.
@@ -292,7 +296,7 @@ bands:
   - name: Check the scoring itself
     by: program
     kind: rule
-    status: built
+    set_by: scoring
     does: The two scorings are compared after every weekly cycle. If they have agreed on fewer than seven papers in ten on any question over four weeks, that question's rule is flagged to be rewritten
       and tested again on papers it has not seen.
     out: A flag. No routine may edit the rules.
@@ -313,7 +317,6 @@ bands:
   - name: Set the scope and the rules
     by: editor
     kind: person
-    status: running
     does: The editor decides what the publication covers and approves changes to the site's design and method pages. Only the editor can change the wording of a scheduled routine, or switch one back on
       when the platform has stopped it.
     out: The rules everything above works under.

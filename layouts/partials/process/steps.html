@@ -1,20 +1,21 @@
 {{- /* The production system as a flow, from data/production_flow.yaml. Each step
-       says who does it, whether a rule or a judgement decides, and whether it
-       runs unattended, is built and run by hand, or is only planned. A vertical
-       flow, so it reads on a phone. */ -}}
+       says who does it, whether a rule or a judgement decides, and whether the
+       timetable in the same file runs it. A vertical flow, so it reads on a phone. */ -}}
 {{- $by := dict "routine" "Scheduled AI routine" "program" "Program, no AI" "readers" "AI readers" "reviewers" "AI reviewers" "editor" "The editor" -}}
 {{- $kind := dict "rule" "Rule" "judgement" "AI judgement" "person" "A person" -}}
-{{- $status := dict "running" "Running every cycle" "built" "Built; run by hand so far" "planned" "Planned" -}}
+{{- $status := dict "running" "On the schedule" "built" "Built, not on the schedule" "planned" "Planned" -}}
+{{- $on := slice }}{{ range site.Data.production_flow.schedule }}{{ $on = $on | append .set_by }}{{ end -}}
 <figure class="pflow" aria-labelledby="pflow-cap">
   <figcaption id="pflow-cap" class="pflow-cap">The production system, step by step</figcaption>
-  <p class="pflow-key"><span class="pflow-tag pflow-tag--rule">Rule</span> a program decides <span class="pflow-tag pflow-tag--judgement">AI judgement</span> a model decides <span class="pflow-tag pflow-tag--person">A person</span> <span class="pflow-st pflow-st--running">Running every cycle</span> <span class="pflow-st pflow-st--built">Built; run by hand so far</span> <span class="pflow-st pflow-st--planned">Planned</span></p>
+  <p class="pflow-key"><span class="pflow-tag pflow-tag--rule">Rule</span> a program decides <span class="pflow-tag pflow-tag--judgement">AI judgement</span> a model decides <span class="pflow-tag pflow-tag--person">A person</span> <span class="pflow-st pflow-st--running">On the schedule</span> <span class="pflow-st pflow-st--built">Built, not on the schedule</span> <span class="pflow-st pflow-st--planned">Planned</span></p>
   {{- range site.Data.production_flow.bands }}
   <section class="pflow-band">
     <h3 class="pflow-when">{{ .when }}</h3>
     <ol class="pflow-steps" role="list">
       {{- range .steps }}
-      <li class="pflow-step pflow-step--{{ .status }}">
-        <p class="pflow-meta"><span class="pflow-tag pflow-tag--{{ .kind }}">{{ index $kind .kind }}</span><span class="pflow-by">{{ index $by .by }}</span><span class="pflow-st pflow-st--{{ .status }}">{{ index $status .status }}</span></p>
+      {{- $st := cond (eq .by "editor") "running" (.status | default "planned") }}{{ with .set_by }}{{ if in $on . }}{{ $st = "running" }}{{ end }}{{ end }}
+      <li class="pflow-step pflow-step--{{ $st }}">
+        <p class="pflow-meta"><span class="pflow-tag pflow-tag--{{ .kind }}">{{ index $kind .kind }}</span><span class="pflow-by">{{ index $by .by }}</span><span class="pflow-st pflow-st--{{ $st }}">{{ if eq .by "editor" }}As needed{{ else }}{{ index $status $st }}{{ end }}</span></p>
         <h4 class="pflow-name">{{ .name }}</h4>
         <p class="pflow-does">{{ .does }}</p>
         {{ with .check }}<p class="pflow-check"><b>Checked by:</b> {{ . }}</p>{{ end }}

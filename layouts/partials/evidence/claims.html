@@ -96,7 +96,7 @@
     {{- with .Content }}
     <section class="evp-layer">
       <details class="evp-layer-d">
-        <summary class="evp-layer-sum"><span class="evp-layer-title">The full assessment</span><span class="evp-layer-n">{{ with $asdl }}Written {{ . }}{{ else }}Read{{ end }}</span></summary>
+        <summary class="evp-layer-sum"><span class="evp-layer-title">The full assessment</span><span class="evp-layer-n">{{ with $asdl }}Written {{ . }}{{ else }}Read{{ end }}{{ with $.Params.assessment.changed }}, last changed {{ (time .).Format "2 January 2006" }}{{ end }}</span></summary>
         <div class="domain-assessment__body content-text">{{ partial "pmid-link.html" . }}{{ partial "sources.html" $ }}</div>
       </details>
     </section>

@@ -15,14 +15,16 @@
 {{- $c := "" }}{{ range site.Data.corrections }}{{ if gt .date $c }}{{ $c = .date }}{{ end }}{{ end }}{{ with $c }}{{ $last = merge $last (dict "correction" (time .)) }}{{ end -}}
 {{- $sc := "" }}{{ range site.Data.evidence_scores.readings }}{{ if gt .date $sc }}{{ $sc = .date }}{{ end }}{{ end }}{{ with $sc }}{{ $last = merge $last (dict "scored" (time .)) }}{{ end -}}
 {{- $dc := "" }}{{ range partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" .) }}{{ range $k, $v := .Params.foundations }}{{ if reflect.IsSlice $v }}{{ range $v }}{{ range .confidence_history }}{{ if gt (string .date) $dc }}{{ $dc = string .date }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ range site.Data.evidence_scores.decisions }}{{ if gt .date $dc }}{{ $dc = .date }}{{ end }}{{ end }}{{ with $dc }}{{ $last = merge $last (dict "decision" (time .)) }}{{ end -}}
-{{- $window := dict "synthesis" 9 "correction" 9 "scored" 9 "monthly" 40 "decision" 400 -}}
+{{- /* Days before a step counts as late. A paper is dated on its Friday and scored nine days later at the most, by Sunday night. */ -}}
+{{- $window := dict "synthesis" 9 "correction" 9 "scored" 10 "monthly" 40 "decision" 400 -}}
+{{- $on := slice }}{{ range $d.schedule }}{{ $on = $on | append .set_by }}{{ end -}}
 {{- $lanes := slice (dict "k" "routine" "name" "Scheduled AI routines") (dict "k" "program" "name" "Programs, no AI") (dict "k" "ai" "name" "AI readers and reviewers") (dict "k" "editor" "name" "The editor") -}}
 {{- $laneOf := dict "routine" "routine" "program" "program" "readers" "ai" "reviewers" "ai" "editor" "editor" -}}
 {{- $names := dict }}{{ range $d.bands }}{{ range .steps }}{{ $names = merge $names (dict .id .name) }}{{ end }}{{ end -}}
 {{- $riskAt := dict }}{{ range $i, $r := $d.risks }}{{ $riskAt = merge $riskAt (dict $r.at (add $i 1)) }}{{ end -}}
 <figure class="pmap" aria-labelledby="pmap-cap">
   <figcaption id="pmap-cap" class="pmap-cap">{{ $d.title }}: the process map</figcaption>
-  <p class="pmap-key"><span class="pmap-k pmap-k--task">Step</span><span class="pmap-k pmap-k--dec">Decision</span><span class="pmap-k pmap-k--running">Running</span><span class="pmap-k pmap-k--built">Built, not yet on schedule</span><span class="pmap-k pmap-k--stale">Has not run when expected</span><span class="pmap-k pmap-k--risk">1</span> a known risk, explained beneath</p>
+  <p class="pmap-key"><span class="pmap-k pmap-k--task">Step</span><span class="pmap-k pmap-k--dec">Decision</span><span class="pmap-k pmap-k--running">Running</span><span class="pmap-k pmap-k--built">Built, not on the schedule</span><span class="pmap-k pmap-k--stale">Has not run when expected</span><span class="pmap-k pmap-k--risk">1</span> a known risk, explained beneath</p>
   <p class="pmap-note">A date is when the step's output last appeared in the site's data, read at the last build; a step that misses its expected time turns red by itself. A step marked <em>scheduled, no trace to read</em> leaves nothing on the site, so the map shows its schedule, not a sighting.</p>
   <div class="pmap-scroll" tabindex="0" role="region" aria-label="Process map; scrolls sideways">
   <div class="pmap-grid" style="--cols: {{ len $d.bands }}">
@@ -33,10 +35,10 @@
     {{- range $d.bands }}
     <div class="pmap-cell">
       {{- range .steps }}{{ if eq (index $laneOf .by) $lane }}
-      {{- $st := .status }}{{ $when := "" -}}
+      {{- $st := cond (eq .by "editor") "running" (.status | default "planned") }}{{ with .set_by }}{{ if in $on . }}{{ $st = "running" }}{{ end }}{{ end }}{{ $when := "" -}}
       {{- with .ran }}{{ with index $last . }}{{ $when = . }}{{ end }}{{ end -}}
       {{- if $when }}{{ $age := div ($now.Sub $when).Hours 24 }}{{ $w := index $window .ran -}}
-        {{- if and (eq $st "running") (gt $age $w) }}{{ $st = "stale" }}{{ else if and (eq $st "built") (le $age $w) (ne .ran "decision") }}{{ $st = "running" }}{{ end -}}
+        {{- if and (eq $st "running") (gt $age $w) }}{{ $st = "stale" }}{{ end -}}
       {{- end }}
       <div class="pmap-node pmap-node--{{ $st }}{{ if eq .shape "decision" }} pmap-node--dec{{ end }}" id="pm-{{ .id }}" data-to="{{ delimit (.to | default slice) " " }}{{ with .yes }}{{ if index $names . }} {{ . }}{{ end }}{{ end }}{{ with .no }}{{ if index $names . }} {{ . }}{{ end }}{{ end }}">
         {{- with index $riskAt .id }}<span class="pmap-risk" aria-label="Risk {{ . }}">{{ . }}</span>{{ end }}
