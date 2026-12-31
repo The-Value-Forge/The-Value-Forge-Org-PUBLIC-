@@ -213,7 +213,9 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-ra
    (9999). The dropdowns (70) are DESCENDANTS of the header, so they stack
    inside its context and paint above its background — verified by hovering one
    and confirming elementFromPoint returns the menu, not the header. */
-@media (min-width: 1100px) {
+/* And only in a window tall enough for the longest menu, Method's, which ends 600px down: a menu that hangs from a header that
+   never moves cannot be scrolled to. */
+@media (min-width: 1100px) and (min-height: 620px) {
   .site-header { position: sticky; top: 0; z-index: 80; }
   /* In-page anchors must not land underneath it. 6rem was right for the 81px header, and hid half of every heading
      under the 149px one. The four that had added room of their own to make up for that keep where they landed. */
@@ -505,15 +507,6 @@ tr:last-child td { border-bottom: none; }
   margin-bottom: var(--sp-2);
 }/* --- Home page --- */
 
-.section-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--teal);
-  display: block;
-  margin-bottom: var(--sp-4);
-}
 @media (max-width: 600px) { }
 
 .content-item { margin-bottom: var(--sp-4); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--border); }
@@ -611,19 +604,8 @@ tr:last-child td { border-bottom: none; }
 }
 
 /* ============================================================
-   READER KEY COMPONENTS
+   PILLS
    ============================================================ */
-
-.q-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  display: block;
-}
-.q-rule        { height: 1px; background: var(--border); width: 100%; display: block; }
 
 .q-pill {
   display: inline-block;
@@ -638,7 +620,6 @@ tr:last-child td { border-bottom: none; }
   white-space: nowrap;
 }
 .q-pill--teal    { background: var(--teal-light);      color: var(--teal-dark);  border-color: var(--teal-light); }
-.q-pill--gold    { background: var(--gold-light);      color: var(--gold-dark);  border-color: var(--gold-light); }
 .q-pill--red     { background: var(--contested-light); color: var(--contested);  border-color: var(--contested-light); }
 .q-pill--neutral { background: var(--surface);         color: var(--ink-muted);  border-color: color-mix(in srgb, var(--vf-ink) 20%, transparent); }/* ── Feedback / "You said, we did" ── */
 /* No max-width — see "THE WIDTH RULE" above .page-intro. Was 60rem. */
@@ -658,102 +639,6 @@ tr:last-child td { border-bottom: none; }
 .ledger__tag { display: inline-block; margin-right: 8px; font-family: var(--font-mono); font-size: var(--vf-text-xs);
   text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
 .ledger__empty { color: var(--ink-mid); margin-top: var(--sp-4); }
-
-/* No max-width on .rk itself (removed 24 Jul - was 55rem/~880px). The editor:
-   still felt squashed and the width still visibly changed partway through
-   the section even after the intro/body mismatch fix, because .rk itself
-   was narrower than the page's actual content column. Simplest, most
-   certain fix: don't give this section its own width at all - let it fill
-   .container exactly like everything else on the page, so there is no
-   longer a second width value anywhere in here to drift out of sync with.
-   Prose readability inside is unaffected - .rk-prose/.rk-card-desc etc.
-   already carry their own ~70ch measure for actual paragraph text; only
-   the grids/tables (which want the extra room, not less) get wider. */
-/* Embedded on /method/ (the key is no longer its own page): breathing room
-   above. Left-aligned to match the masthead/intro above it — this used to
-   be `margin: 0 auto` from when the key was its own standalone page, which
-   centered a narrower block in the middle of the page while everything
-   else on /method/ sits flush left (fixed 23 Jul). */
-.rk--embedded { margin-top: 4rem; margin-bottom: 3rem; }
-
-/* The embedded key's own heading (#reader-key-title in method/list.html).
-   Bare <h2> tags otherwise pick up the generic `h2` rule further up this
-   file (border-top + padding-top + a large margin-top, sized for a plain
-   prose subheading) - stacked on top of .rk--embedded's own 4rem top
-   margin, that read as a doubled, disjointed gap with a redundant hairline
-   right where the key begins (the editor, 24 Jul). Reset those and give it
-   its own purpose-sized serif treatment instead - deliberately smaller
-   than the page's actual H1 (.article-masthead__title tops out at 2.4rem)
-   since this is a subsection heading, not a page title. The former
-   .q-header/.q-h1 styles this replaces were dead code from the old
-   standalone reader-key page (verified unused anywhere, removed 24 Jul). */
-#reader-key-title {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.75rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  border-top: none;
-  margin: 0 0 0.75rem;
-  padding-top: 0;
-}
-
-.rk-section { margin-bottom: 3.25rem; }
-.rk-section-label { margin-bottom: 1.125rem; }
-.rk-section-label .q-eyebrow { margin-bottom: 0.5rem; }
-
-.rk-prose { font-family: var(--font-sans); font-size: var(--vf-text-lg); line-height: 1.65; color: var(--ink); margin: 0 0 1rem; }
-.rk-prose--push { margin-top: 1rem; margin-bottom: 0; }
-
-.rk-vat { border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding: 1.125rem 0; }
-.rk-vat-def { font-family: var(--font-sans); font-size: 1.1875rem; font-weight: 500; line-height: 1.5; color: var(--ink); }
-.rk-vat-def strong { color: var(--gold-dark); font-weight: 600; }
-.rk-vat-note { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); line-height: 1.65; margin-top: 0.75rem; }
-
-.rk-domains { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
-@media (max-width: 720px) { .rk-domains { grid-template-columns: repeat(2, 1fr); } }
-.rk-domain { background: var(--surface-raised); border: 1px solid var(--border); border-top: 2px solid var(--teal); border-radius: 0 0 4px 4px; padding: 0.875rem 0.75rem 0.75rem; text-align: center; }
-.rk-domain-id { font-family: var(--font-mono); font-size: 11px; color: var(--teal); letter-spacing: 0.08em; margin-bottom: 0.375rem; }
-.rk-domain-name { font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
-/* Each domain's primary question — migrated from the former Method prose table
-   so the domains have exactly one home (the key). */
-.rk-domain-q { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border);
-  font-size: 0.75rem; color: var(--ink-muted); line-height: 1.45; text-align: left; }
-
-.rk-table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); table-layout: fixed; }
-.rk-table th { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); text-align: left; padding: 0.75rem 0.5rem 0.75rem 0; border-bottom: 1px solid var(--border-strong); background: none; }
-.rk-table td { padding: 1rem 0.5rem 1rem 0; vertical-align: top; border-bottom: 1px solid var(--border); }
-.rk-table tr:last-child td { border-bottom: none; }
-.rk-col-status { width: 130px; }
-/* Fixed-width side columns (130px status + 150px basis) leave only ~47px for
-   "What it means" on a 375px phone (327px usable inside the container) -
-   either crushed to unreadable or the table bleeds past the viewport with
-   no scroll wrapper to catch it (the editor, 24 Jul: "major issue"). Below
-   600px, drop the supplementary "Typical basis" column entirely (Evidence
-   status table only - Finding status never had one) and let the status
-   column size itself, leaving the full width for what actually matters. */
-@media (max-width: 600px) {
-  .rk-table .rk-col-status { width: auto; white-space: nowrap; }
-}
-.rk-ev-label { font-family: var(--font-sans); font-size: 0.9375rem; color: var(--ink); line-height: 1.45; }
-.rk-ev-meaning { font-family: var(--font-sans); font-size: 0.8125rem; color: var(--ink-mid); line-height: 1.5; margin-top: 0.3125rem; }
-
-/* 3 columns: exactly 3 fixed cards (Signal/Synthesis/Monthly) in the markup.
-   Was repeat(2, 1fr), which left the third card alone on its own row,
-   pinned left with dead space beside it — part of the misalignment
-   The editor flagged (23 Jul). */
-.rk-signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-@media (max-width: 760px) { .rk-signal-grid { grid-template-columns: 1fr; } }
-.rk-card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: 4px; padding: 1rem 1.125rem; }
-.rk-card-field { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; }
-.rk-card-value { font-family: var(--font-mono); font-size: var(--vf-text-lg); font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
-.rk-card-desc { font-family: var(--font-sans); font-size: 0.8125rem; color: var(--ink-mid); line-height: 1.55; }
-.rk-card-desc em { color: var(--ink); font-style: italic; }
-
-
-.rk-foot { border-top: 1px solid var(--border); padding-top: 1.125rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); line-height: 1.85; }
-.rk-foot-lead { color: var(--teal); font-weight: 600; }
 
 /* ============================================================
    LANDING PAGE v2 — matched to prototype tvf-landing-v5-final
@@ -855,87 +740,68 @@ body.is-home main { padding: 0; }
   background-size: contain;
 }
 
-/* domains dropdown */
+/* The three menus: Domains, Patterns and Method.
+   From 1100px, where the links keep to one row, a menu hangs centred under its word. Narrower than that the links can wrap,
+   so a word can stand anywhere: until January 2027 a menu hung from its word there, and on a tablet held upright the
+   Method menu began off the left of the screen (148 of its 252 pixels at 820px). Now it is as wide as the row of links and
+   opens beneath the row its word is in, so it cannot leave the screen and the pointer goes straight down into it. On a
+   phone it opens in the list, under the word tapped (with the phone menu, at the end of this file).
+   Measured 31 December 2026 at 42 widths from 320 to 1920. */
 .nav-dd { position: relative; }
 /* display/align-items now come from .nav-list a — same box for every nav
    item, see the note there. Only the chevron gap is specific to these. */
 .nav-dd > a { gap: 5px; }
 .nav-chev { transition: transform .2s var(--ease); }
-.nav-dd:hover .nav-chev,
-.nav-dd:focus-within .nav-chev,
-.nav-dd > a[aria-expanded="true"] + .dd-menu ~ * .nav-chev,
 .nav-dd > a[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
-/* --dd-x is the horizontal half of the transform, factored into a variable so
-   the hidden and shown states cannot drift apart. Below 900px the menu anchors
-   to its trigger's RIGHT edge instead of centring on it: at 768px a centred
-   252px menu under a right-hand nav item reached 804px against a 768px
-   viewport and scrolled the whole page sideways. Measured on the deploy
-   preview, and confirmed NOT caused by the T-30 measure cap — removing that
-   rule left the overflow exactly where it was. It arrived with #39's nav work
-   and is queued to ship, so it is fixed here rather than shipped. */
 .dd-menu {
   --dd-x: -50%;
   position: absolute; top: calc(100% + 12px); left: 50%;
   transform: translate(var(--dd-x), 6px);
-  max-width: min(252px, calc(100vw - 24px));
   background: var(--ink); border: 1px solid color-mix(in srgb, var(--vf-surface) 15%, transparent);
-  min-width: 252px; padding: 8px 0; list-style: none;
+  width: 252px; margin: 0; padding: 8px 0; list-style: none;
   opacity: 0; visibility: hidden;
   transition: opacity .18s var(--ease), transform .18s var(--ease), visibility .18s;
   box-shadow: 0 18px 44px rgba(0,0,0,.4); z-index: 70;
 }
+.dd-menu--wide { width: 316px; }   /* the longest name on the Method menu, on one line */
 .dd-menu::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
-.nav-dd:hover .dd-menu,
-.nav-dd:focus-within .dd-menu,
+.site-header nav:not(.is-js) .nav-dd:focus-within > .dd-menu,
 .nav-dd > a[aria-expanded="true"] ~ .dd-menu {
   opacity: 1; visibility: visible; transform: translate(var(--dd-x), 0);
 }
-@media (max-width: 900px) {
-  /* Right-anchored: the menu's right edge meets the trigger's, so it can only
-     ever grow inward. */
-  .dd-menu { --dd-x: 0; left: auto; right: 0; }
+/* Only where there is a pointer: on a touch screen the hover of a tap stays, and a second tap could not close the menu. */
+@media (hover: hover) {
+  .nav-dd:not(.is-shut):hover .nav-chev { transform: rotate(180deg); }
+  .nav-dd:not(.is-shut):hover > .dd-menu { opacity: 1; visibility: visible; transform: translate(var(--dd-x), 0); }
 }
-
-/* ...but "inward" is only true while the trigger is near the right edge. Below
-   ~620px the nav WRAPS onto several rows, so a trigger can sit anywhere — and a
-   252px menu hung off the right edge of a left-sitting trigger runs off the
-   LEFT of the screen instead. Measured at 375px (the editor, 9 Aug: "on mobile
-   it's not easy to see the drop down menus, they are shunted slightly off the
-   page"): Patterns -157px, Method -172px, Monthly -69px. The 900px rule above
-   fixed a right overflow and created a left one; anchoring to the trigger at
-   all is the mistake once the row position is unpredictable.
-
-   So the menu stops being anchored to its trigger and is pinned to the header
-   container instead. It cannot leave the viewport in either direction because
-   it no longer depends on where the trigger sits.
-
-   Breakpoint is 767px, not the 620px I first tried: the nav still wraps at
-   621px and Method overflowed -98px there. Verified across
-   320/360/375/414/560/619/621/700/767/768/900/1120 — the boundary has to be the
-   width at which the nav stops wrapping, and anything less leaves a live gap. */
-@media (max-width: 767px) {
-  .site-header .container { position: relative; }
-  .nav-list > li.nav-dd { position: static; }
+@media (max-width: 1099px) {
+  .site-header .nav-list { position: relative; }
+  .site-header .nav-list > li.nav-dd { position: static; }
   .dd-menu {
-    --dd-x: 0;
-    left: var(--sp-3); right: auto;
-    /* Left-pinned with a capped width rather than stretched edge-to-edge: at
-       700px a full-bleed menu is an absurd 676px wide for four links. */
-    width: min(352px, calc(100vw - 24px)); min-width: 0; max-width: none;
+    --dd-x: 0; left: 0; right: 0; top: auto; width: auto;   /* top: auto keeps it under its own row of links */
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
   }
+  .dd-menu::before { content: none; }
+  .dd-menu > .dd-all { grid-column: 1 / -1; }
+  .dd-menu > li:not(.dd-g) + .dd-g { grid-column-start: 1; }   /* the first group starts the second row */
 }
-.dd-menu li { display: block; }
-.site-header .nav-list .dd-menu a,
-.dd-menu a {
-  display: flex; align-items: baseline; gap: 12px;
-  padding: 10px 18px; border-bottom: none;
-  font-size: var(--vf-text-xs); color: color-mix(in srgb, var(--vf-surface) 78%, transparent);
-  letter-spacing: .07em;
+.dd-menu li { display: block; margin: 0; }
+.site-header .nav-list .dd-menu a {
+  align-items: baseline; gap: 12px; padding: 6px 18px; line-height: 1.5;
+  color: color-mix(in srgb, var(--vf-surface) 78%, transparent);
 }
-.dd-menu a:hover { background: color-mix(in srgb, var(--vf-teal) 16%, transparent); color: var(--vf-surface-raised); border-bottom: none; opacity: 1; }
-.dc { color: var(--teal); font-weight: 600; font-family: var(--font-mono); font-size: var(--vf-text-xs); letter-spacing: .14em; }
-.dd-all { border-top: 1px solid color-mix(in srgb, var(--vf-surface) 12%, transparent); margin-top: 6px; padding-top: 8px; }
-.dd-all a { color: color-mix(in srgb, var(--vf-surface) 60%, transparent); }
+.site-header .nav-list .dd-menu a:hover { background: color-mix(in srgb, var(--vf-teal) 16%, transparent); color: var(--vf-surface-raised); }
+/* The page you are on: a bar beside its name, not the ring that marks a section in the row above. */
+.site-header .nav-list .dd-menu a[aria-current] { background: none; color: var(--vf-surface-raised); box-shadow: inset 3px 0 0 var(--vf-teal-light); }
+@media (max-width: 1099px) { .site-header .nav-list .dd-menu a { padding-block: 10px; } }   /* room for a finger */
+.dc { flex: none; min-width: 1.8em; color: color-mix(in srgb, var(--vf-teal-light) 60%, transparent); font-weight: 600; letter-spacing: .14em; }
+.dd-g > ul { list-style: none; margin: 0; padding: 0; }
+.dd-menu > .dd-g, .dd-menu > .dd-all { border-top: 1px solid color-mix(in srgb, var(--vf-surface) 12%, transparent); margin-top: 6px; padding-top: 6px; }
+.dd-h { display: block; padding: 4px 18px 2px; font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); line-height: 1.5; letter-spacing: .07em; color: color-mix(in srgb, var(--vf-surface) 60%, transparent); }
+.site-header .nav-list .dd-all a { color: color-mix(in srgb, var(--vf-surface) 60%, transparent); }
+/* Teal on the dark bar is 2.7 to 1, too faint for an outline to be seen by everyone. */
+.site-header :focus-visible { outline: 2px solid var(--vf-teal-light); outline-offset: 2px; }
+.site-header .dd-menu a:focus-visible { outline-offset: -2px; }
 
 /* search button */
 .searchbtn { color: color-mix(in srgb, var(--vf-surface) 72%, transparent); background: none; border: none; cursor: pointer; padding: 4px; transition: color .18s var(--ease); }
@@ -946,8 +812,7 @@ body.is-home main { padding: 0; }
    Record: docs/design-system/FRONT-PAGE-V2-2026-10.md. Tokens only; the
    three registers hold (Georgia argues, sans explains, mono labels data);
    hairlines and two heavy ink rules do the structural work — no boxes, no
-   shadows. The one gold moment is the VAT tag on a designated pattern's
-   ledger row.
+   shadows. The one gold moment is the VAT tag on a pattern's ledger row.
    ══════════════════════════════════════════════════════════════════════ */
 
 /* The global h2 carries a top hairline and padding for article prose; these
@@ -1300,52 +1165,6 @@ body.is-home main { padding: 0; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-
-/* ── Workflow diagram (Method page) ── */
-/* How the publication works (/method/): three cadences in bands, a mono label
-   for each, steps as hairline cells. Sequence and dependency, not volume, so no
-   Sankey; every count is computed at build time. */
-.cadence { margin: var(--sp-8) 0 var(--sp-12); }
-.cad-band { border-top: 2px solid var(--vf-ink); padding-top: var(--sp-3); }
-.cad-when {
-  font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .12em;
-  text-transform: uppercase; color: var(--vf-ink); margin: 0 0 var(--sp-3);
-}
-.cad-steps {
-  list-style: none; margin: 0; padding: 0; display: grid;
-  grid-template-columns: repeat(3, 1fr); border: 1px solid var(--vf-rule); border-radius: 4px;
-}
-.cad-steps--two { grid-template-columns: repeat(2, 1fr); }
-.cad-step { padding: var(--sp-4) var(--sp-5); background: var(--vf-surface-raised); position: relative; }
-.cad-step + .cad-step { border-left: 1px solid var(--vf-rule); }
-.cad-steps:not(.cad-steps--two) .cad-step + .cad-step::before {
-  content: "→"; position: absolute; left: -0.6em; top: var(--sp-4);
-  font-family: var(--vf-font-mono); color: var(--vf-ink-mid); background: var(--vf-surface-raised);
-  line-height: 1;
-}
-.cad-step--internal { background: var(--vf-surface); }
-.cad-step--internal .cad-name { color: var(--vf-ink-mid); }
-.cad-name { font-family: var(--vf-font-head); font-weight: 400; font-size: var(--vf-text-lg); margin: 0 0 6px; }
-.cad-name a { color: var(--vf-ink); }
-.cad-count {
-  font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .04em;
-  color: var(--vf-teal-dark); font-variant-numeric: tabular-nums; margin: 0 0 6px;
-}
-.cad-step p:not(.cad-count) { font-size: var(--vf-text-sm); line-height: 1.55; color: var(--vf-ink-mid); margin: 0; }
-.cad-link {
-  font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .04em;
-  color: var(--vf-ink-mid); margin: var(--sp-4) 0 var(--sp-6);
-}
-.cad-link span { color: var(--vf-ink); margin-right: 6px; }
-.cad-caption {
-  font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .04em;
-  color: var(--vf-ink-muted); margin-top: var(--sp-6); line-height: 1.5;
-}
-@media (max-width: 760px) {
-  .cad-steps, .cad-steps--two { grid-template-columns: 1fr; }
-  .cad-step + .cad-step { border-left: none; border-top: 1px solid var(--vf-rule); }
-  .cad-steps:not(.cad-steps--two) .cad-step + .cad-step::before { content: "↓"; left: var(--sp-5); top: -0.6em; padding: 0 4px; }
-}
 
 /* ── Patterns register (/patterns/) ── */
 .patreg-meta { font-family: var(--font-mono); font-size: var(--vf-text-xs); letter-spacing: .04em; color: var(--ink-muted); margin: -8px 0 32px; }
@@ -2348,11 +2167,10 @@ a.dmap-cell:hover, a.dmap-cell:focus-visible { outline: 2px solid var(--vf-teal)
 .page-intro,
 .container.feedback > .feedback__intake,
 .container.feedback > .feedback__ledger,
-/* Found by auditing every page type rather than guessing — these three were
-   the remaining body prose still running to the container: the reader-key
-   explanation on /method/ (120ch), the section-list item descriptions on
-   /synthesis/ (120ch), and the domain assessment on /domain/dNN/ (117ch). */
-.rk-section,
+/* Found by auditing every page type rather than guessing — these were the
+   remaining body prose still running to the container: the section-list item
+   descriptions on /synthesis/ (120ch), and the domain assessment on
+   /domain/dNN/ (117ch). */
 .content-list,
 .domain-assessment__body {
   max-width: var(--measure);
@@ -2460,7 +2278,6 @@ a.claim-flag:focus-visible { color: var(--vf-teal-dark); text-decoration: underl
    belongs to, and takes --text-lg to sit with the section standfirst next to it
    rather than shouting over it at --text-xl. Both sizes are on the ramp. */
 .page-intro,
-.rk-section,
 .content-list,
 .domain-assessment__body {
   margin-inline: 0;
@@ -2702,16 +2519,54 @@ a.claim-flag:focus-visible { color: var(--vf-teal-dark); text-decoration: underl
 .pflow-out b, .pflow-check b { font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .06em; text-transform: uppercase; font-weight: 400; color: var(--vf-ink-muted); }
 
 /* ── Simpler pages: claims collapse, Signals say where they sit, and a picture of the links (Nov 2026) ── */
-.hil { margin: 24px 0 32px; }
-.hil-cap { font-family: var(--vf-font-head); font-size: var(--vf-text-xl); color: var(--vf-ink); margin: 0 0 12px; }
-.hil-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: none; }
-.hil-step { position: relative; background: var(--vf-surface-raised); border: 1px solid var(--vf-rule); border-radius: 4px; padding: 12px 16px 12px 52px; }
-.hil-step:not(:last-child)::after { content: "\2195"; position: absolute; left: 14px; bottom: -22px; font-family: var(--vf-font-mono); font-size: var(--vf-text-base); color: var(--vf-teal-dark); line-height: 1; }
-.hil-n { position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 999px; background: var(--vf-ink); color: var(--vf-surface); font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); display: grid; place-items: center; }
-.hil-name { font-family: var(--vf-font-head); font-size: var(--vf-text-lg); font-weight: 400; color: var(--vf-ink); margin: 0 0 2px; }
-.hil-step p { font-family: var(--vf-font-body); font-size: var(--vf-text-sm); line-height: 1.5; color: var(--vf-ink-mid); margin: 0; }
-.hil-both { font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); color: var(--vf-ink-muted); margin: 18px 0 0; }
-@media (min-width: 900px) { .hil-steps { grid-template-columns: repeat(5, 1fr); gap: 16px; } .hil-step { padding: 44px 14px 14px; } .hil-step:not(:last-child)::after { content: "\2194"; left: auto; right: -17px; bottom: auto; top: 50%; } }
+/* The one picture on /method/. A hairline runs from the paper's square, forks to a claim and a pattern, and joins again at
+   what comes back. --hm is a mark's size, --hg the gap a line crosses. Narrow, the fork is a trunk with two branches, so it
+   never reads as one line from paper to claim to pattern. */
+.hil { --hm: 32px; --hg: 22px; --hl: color-mix(in srgb, var(--vf-ink) 45%, transparent); margin: var(--sp-5) 0 var(--sp-8); }
+.hil .hil-two, .hil .hil-list { list-style: none; margin: 0; padding: 0; }
+.hil-node { position: relative; display: grid; grid-template-columns: var(--hm) minmax(0, 1fr); column-gap: 16px; align-content: start; margin: 0; }
+.hil-node > * { grid-column: 2; }
+.hil-node > .mp, .hil-node > .mk { grid-column: 1; grid-row: 1 / span 2; width: var(--hm); height: var(--hm); }
+.hil-name { font-family: var(--vf-font-head); font-size: var(--vf-text-xl); font-weight: 400; line-height: 1.2; color: var(--vf-ink); margin: 0 0 2px; }
+.hil .hil-num { font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); line-height: 1.5; color: var(--vf-ink-muted); margin: 0 0 6px; }
+.hil-node > p:not(.hil-num), .hil-list > li { font-size: var(--vf-text-base); line-height: 1.55; color: var(--vf-ink-mid); margin: 0; }
+.hil-two { display: grid; gap: var(--hg); }
+.hil-list > li { padding: 8px 0; border-top: 1px solid var(--vf-rule); }
+.hil-list > li:first-child { border-top: 0; padding-top: 2px; }
+.hil-cap { font-size: var(--vf-text-sm); line-height: 1.55; color: var(--vf-ink-muted); margin: var(--sp-4) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--vf-rule); }
+/* the lines */
+.hil-paper::before, .hil-two::before, .hil-two::after, .hil-two > li::before, .hil-two > li::after { content: ""; position: absolute; background: var(--hl); }
+.hil-paper { padding-bottom: var(--hg); }
+.hil-paper::before { left: calc(var(--hm) / 2); width: 1px; top: calc(var(--hm) + 6px); bottom: 0; }
+.hil-two { position: relative; }
+@media (max-width: 719px) {
+  .hil .hil-two { padding: 0 0 var(--hg) calc(var(--hm) + 6px); }
+  .hil-two::before { left: calc(var(--hm) / 2); width: 1px; top: 0; bottom: 6px; }
+  .hil-two::after { content: none; }
+  .hil-two > li::before { left: calc(var(--hm) / -2 - 6px); width: calc(var(--hm) / 2); height: 1px; top: calc(var(--hm) / 2); }
+  .hil-two > li::after { content: none; }
+}
+@media (min-width: 720px) {
+  .hil .hil-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: var(--hg) 0; }
+  .hil-two::before, .hil-two::after { left: calc(var(--hm) / 2); width: calc(50% + 16px); height: 1px; }
+  .hil-two::before { top: 0; }
+  .hil-two::after { bottom: 0; }
+  .hil-two > li::before { left: calc(var(--hm) / 2); width: 1px; top: calc(var(--hg) * -1); height: calc(var(--hg) - 6px); }
+  .hil-two > li::after { left: calc(var(--hm) / 2); width: 1px; top: calc(var(--hm) + 6px); bottom: calc(var(--hg) * -1); }
+  .hil-back { padding-top: calc(var(--hg) + 6px); }
+  .hil-back::before { content: ""; position: absolute; left: calc(var(--hm) / 2); width: 1px; top: 0; height: var(--hg); background: var(--hl); }
+}
+
+/* Lists of the pages on how this publication works (data/method_pages.yaml): on /method/, and at the foot of each of them. */
+.mgroup { font-family: var(--vf-font-head); font-size: var(--vf-text-2xl); font-weight: 400; line-height: 1.2; color: var(--vf-ink); margin: var(--sp-8) 0 2px; }
+.mgroup-asks { font-size: var(--vf-text-base); color: var(--vf-ink-muted); margin: 0 0 var(--sp-3); }
+.mlist { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--vf-rule); }
+.mlist > li { margin: 0; padding: var(--sp-3) 0; border-top: 1px solid var(--vf-rule); }
+.mlist p { font-size: var(--vf-text-base); line-height: 1.5; color: var(--vf-ink-mid); margin: 2px 0 0; }
+.mnext { max-width: var(--measure); margin: var(--sp-12) 0 0; }
+.mnext-h { font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--vf-ink-muted); margin: 0 0 var(--sp-2); }
+.mnext-all { font-size: var(--vf-text-sm); margin: var(--sp-3) 0 0; }
+
 .evp-layer-d > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
 .evp-layer-d > summary::-webkit-details-marker { display: none; }
 .evp-layer-d > summary:focus-visible { outline: 2px solid var(--vf-teal); outline-offset: 4px; }
@@ -3340,19 +3195,27 @@ p, li, dd, blockquote, figcaption, h2, h3, h4 { text-wrap: pretty; }
 @media (max-width: 600px) {
   .site-header .container { position: relative; flex-wrap: nowrap; }
   .site-header nav { gap: 6px; margin-left: auto; flex-wrap: nowrap; }
+  .site-header nav.is-js .navtoggle { display: inline-flex; }
   .navtoggle {
-    display: inline-flex; align-items: center;
+    align-items: center;
     font-family: var(--vf-font-mono); font-size: var(--vf-text-xs); letter-spacing: .1em; text-transform: uppercase;
     color: var(--vf-surface); background: none;
     border: 1px solid color-mix(in srgb, var(--vf-surface) 35%, transparent); border-radius: 4px;
     padding: 8px 12px; cursor: pointer;
   }
-  /* The open list drops over the page below the header, so the header row does not move. */
-  .site-header .nav-list {
+  /* The open list drops over the page below the header, so the header row does not move. Without the script there is no
+     button, and the links stand in the header as rows; Method leads to a page that lists all of its own. */
+  .site-header nav.is-js .nav-list {
     display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 75;
-    flex-direction: column; align-items: flex-start; padding: 8px 24px 16px; background: var(--ink);
+    flex-direction: column; align-items: stretch; padding: 8px 24px 16px; background: var(--ink);
   }
-  .site-header nav.is-open .nav-list { display: flex; }
+  .site-header nav.is-js.is-open .nav-list { display: flex; }
+  .site-header nav.is-js .nav-list > li > a { width: max-content; }
+  .site-header .container:has(nav:not(.is-js)) { flex-wrap: wrap; }
+  /* Domains, Patterns and Method open in the list, under the word tapped. Until January 2027 they opened at its foot. */
+  .dd-menu, .nav-dd:hover > .dd-menu { display: none; position: static; width: auto; border: 0; box-shadow: none; padding: 0 0 8px; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .nav-dd > a[aria-expanded="true"] ~ .dd-menu { display: block; transform: none; }
+  .dd-menu > .dd-g, .dd-menu > .dd-all { border-top: 0; margin-top: 0; }
   /* With the menu on the same row the wordmark was squeezed onto two lines ("The Value / Forge"): keep it on one, a step smaller. */
   .brand__name { white-space: nowrap; font-size: var(--vf-text-xl); }
   /* Below about 350px the title and the button do not fit on one row: let them wrap rather than scroll sideways. */
@@ -3361,10 +3224,7 @@ p, li, dd, blockquote, figcaption, h2, h3, h4 { text-wrap: pretty; }
   .site-header .container, .site-header nav { flex-wrap: wrap; }
   /* The home page's pattern table was 5px too wide at 320px: it scrolls within itself instead of the page. */
   table.ledger { display: block; overflow-x: auto; }
-  .site-header .nav-list a { padding: 10px 2px; }
-  .dd-menu { position: static; transform: none; min-width: 0; max-width: none; box-shadow: none; border: 0; padding: 0 0 6px 14px; display: none; opacity: 1; visibility: visible; }
-  .nav-dd > a[aria-expanded="true"] ~ .dd-menu { display: block; transform: none; }
-  .nav-dd:hover .dd-menu, .nav-dd:focus-within .dd-menu { transform: none; }
+  .site-header .nav-list > li > a { padding: 10px 2px; }
 }
 /* --- Value-added time: the account and the cases --- */
 .vt-account { margin: var(--sp-6) 0; padding: var(--sp-5) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }

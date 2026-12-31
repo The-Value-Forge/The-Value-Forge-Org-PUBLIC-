@@ -222,7 +222,7 @@
   <section class="evp-layer">
     <details class="evp-layer-d">
     <summary class="evp-layer-sum"><h3 class="evp-layer-title">Published here, not scored</h3><span class="evp-layer-n">{{ len . }} item{{ if ne (len .) 1 }}s{{ end }}</span></summary>
-    <p class="evp-layer-lede">National reports and surveys, guidelines and consensus statements, and research that reached this site without a PubMed identifier. None of these has a score.</p>
+    <p class="evp-layer-lede">National reports and surveys, guidelines and consensus statements, and research we could not match to a record in PubMed. None of these has a score.</p>
     <ul class="evp-plain" role="list">{{ range . }}<li><time datetime="{{ .date }}">{{ (time .date).Format "2 Jan 2006" }}</time> <a href="/signal/{{ .slug }}/">{{ .title }}</a></li>{{ end }}</ul>
     </details>
   </section>

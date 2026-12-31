@@ -78,7 +78,8 @@ field is a scalar, one where it's a list, and one where it's absent.
 - **Pipeline-owned files are never hand-edited:** `data/patterns.json`, everything in
   `content/signal/`, `content/synthesis/`, `content/monthly/` arriving via the daily
   sync — edits are overwritten by the next sync. Repo-owned editorial data lives in
-  `data/vat_patterns.yaml` (gold gating) and `data/feedback.json`. The authored lane
+  `data/feedback.json`. The gold VAT tag on a pattern is worked out from the register
+  (`partials/patterns/vat-tag.html`). The authored lane
   (`content/editorial/`, `content/perspectives/`) is repo-owned — the sync never
   touches it.
 - **Asset pipeline:** tokens + main CSS are

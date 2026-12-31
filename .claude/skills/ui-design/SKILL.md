@@ -44,7 +44,7 @@ its ship order, rather than reintroducing techniques it has already ranked or SK
    labels, dates, nav, tags → `--vf-font-mono` (IBM Plex Mono). Never blur them, and
    never fake hierarchy with size alone.
 3. **Gold is VAT-only.** `--vf-gold*` appears only in `.vat-callout`, the VAT tag on a
-   designated pattern row, a claim whose evidence asked the person and favoured the care
+   pattern, or a claim, whose evidence asked the person and favoured the care
    (its speech mark, and its tile on the value-added time page), and
    Provisional/Updated pills — the single most consequential VAT moment per view.
    Decorative gold is forbidden.

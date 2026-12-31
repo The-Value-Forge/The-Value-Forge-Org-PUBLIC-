@@ -1,0 +1,10 @@
+{{- /* The gold tag on a pattern: its evidence shows that people were asked, and that the care helped them (/method/reading/,
+       "On a pattern"). Worked out from the readings that go with the status shown: the re-grade's while it is current, and
+       otherwise the ones the monthly review writes for each of the pattern's claims. So it comes and goes with the evidence.
+       Until January 2027 a list kept by hand decided it (data/vat_patterns.yaml), and the pages said both that the editor
+       chose and that the evidence did. Context: one pattern with its grade applied (patterns/graded-one.html). */ -}}
+{{- $rs := .vat | default slice }}{{ $own := slice -}}
+{{- if .grade_current }}{{ with .grade }}{{ with .vat }}{{ $own = $own | append . }}{{ end }}{{ range .claims }}{{ with .vat }}{{ $own = $own | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- with $own }}{{ $rs = . }}{{ end -}}
+{{- $asked := false }}{{ range $rs }}{{ if eq .person "shown" }}{{ $asked = true }}{{ end }}{{ end -}}
+{{- if and $asked (not (in (slice "discarded" "contested" "superseded") (lower .status))) }} <span class="ledger-vat" title="People were asked, and the care helped them">VAT</span>{{ end -}}

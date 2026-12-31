@@ -1,5 +1,5 @@
-# The production system, step by step. Rendered by layouts/shortcodes/production-flow.html
-# on /method/production/. Edit this when how the publication is made changes.
+# The production system, step by step. Drawn on /method/process/, as a map (partials/process/map.html) and
+# written out (partials/process/steps.html). Edit this when how the publication is made changes.
 #   by:     routine | program | readers | reviewers | editor
 #   kind:   rule (a program or fixed rule decides) | judgement (an AI model decides) | person
 #   set_by: the row of the timetable (`schedule`, below) that runs the step. The page shows such a step as on the
@@ -249,7 +249,7 @@ bands:
     by: reviewers
     kind: judgement
     set_by: slot9
-    does: A second reader, not told what Saturday's found, reads every title, description and paragraph published that week against its sources, each source fetched again. A part it cannot check is named under the article's title.
+    does: A second reader, not told what Saturday's found, reads every title, description and paragraph published that week against its sources, each source fetched again. A part it cannot check is named under the article's title. A program also asks PubMed whether any paper this site cites has since been retracted.
     out: Findings, each confirmed at source before anything is changed.
     id: review
     to:
@@ -268,7 +268,7 @@ bands:
     by: routine
     kind: judgement
     set_by: monday_repair
-    does: After the review, a repair session checks that the week is complete and that its corrections have a way to the site before Tuesday's email. It then takes up to three known faults off a list, finds the cause of each, and fixes and tests it. A change to the site's code waits for the editor's approval.
+    does: After the review, a repair session checks that the week is complete and that its corrections have a way to the site before Tuesday's email. It then takes up to three known faults off a list, finds the cause of each, and fixes and tests it. From January 2027, on the third Monday of the month, it also reads some of the pages that describe this publication against what it really does, so that each is read once a quarter. A change to the site's code or to those pages waits for the editor's approval.
     out: A complete week, and fixes waiting for approval.
     id: publish-repairs
     to: []

@@ -46,11 +46,7 @@ The marks are added up and set out of ten. Then a strength is not allowed to hid
 - a weak mark on a question that decides holds the score at 4 or below;
 - an in-between mark on one of those, or a weak mark on any other, holds it at 7 or below.
 
-| Score | Can you trust it? | Does it matter to the person? |
-|---|---|---|
-| **8 to 10** | Solid, for one paper. | It asked the person, and says how much. |
-| **5 to 7** | Worth weighing. It doesn't settle the matter. | It tells you part of what matters. |
-| **0 to 4** | A lead to follow, not an answer. | It tells you little about the person. |
+{{% score-bands %}}
 
 Few papers reach 8. Of the 163 scored by 20 December 2026, two did for trust and nine for what matters to the person.
 
@@ -72,7 +68,7 @@ The readers are AI models, two different ones. No person has checked each score.
 
 **Every score shows its working.** Under a Signal's scores, "How it got these scores" lists each question, its mark, what that mark means and what the reader found.
 
-The full written rules and the program are kept in this publication's repository; they are not yet part of its [public copy](/method/open-source/).
+The [full written rules](https://github.com/The-Value-Forge/The-Value-Forge-Org-PUBLIC-/blob/main/docs/method/EVIDENCE-RUBRIC.md), [what each reader is asked to record](https://github.com/The-Value-Forge/The-Value-Forge-Org-PUBLIC-/blob/main/docs/method/EVIDENCE-FACT-SHEET.md) and [the program](https://github.com/The-Value-Forge/The-Value-Forge-Org-PUBLIC-/blob/main/scripts/rubric_score.py) are in the site's [public copy](/method/open-source/).
 
 ## What changed in January 2027
 
@@ -91,4 +87,4 @@ Nothing else was read again. The marks already given to all 163 papers were put 
 - **Agreement is not correctness.** Before any score was shown here, two models scored the same papers separately, and gave the same mark on at least seven papers in ten on every question. That shows the rules can be applied the same way twice. It does not show the scores are right.
 - **A paper read only from its abstract scores lower than it may deserve.** An abstract often leaves out how the study guarded against bias. Each paper says whether it was read in full or from the abstract.
 - **Most papers do not test a claim.** Many are about care a claim covers, without testing it. The page says so.
-- **Some Signals carry no score.** Guidelines and consensus statements, national reports and surveys, and research that reached this site without a PubMed identifier. Each domain page lists them.
+- **Some Signals carry no score.** Guidelines and consensus statements, national reports and surveys, and research we could not match to a record in PubMed. Each domain page lists them.

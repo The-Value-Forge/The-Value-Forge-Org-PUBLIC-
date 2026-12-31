@@ -1,6 +1,8 @@
-{{- $sec := .Section -}}
+{{- $sec := .Section }}{{ $here := .RelPermalink -}}
+{{- $method := partialCached "method/pages.html" . "method-pages" -}}
 <nav aria-label="Primary navigation">
-  {{- /* Phones: the ten links fold behind one button (they took four rows, about a third of the first screen). */}}
+  {{- /* Phones: the ten links fold behind one button (they took four rows, about a third of the first screen).
+         Without its script the button is not shown and the links are. */}}
   <button class="navtoggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
   <ul class="nav-list" id="nav-list" role="list">
     <li><a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Briefing</a></li>
@@ -14,9 +16,9 @@
       </a>
       <ul class="dd-menu" role="list" aria-labelledby="nav-domains-btn">
         {{- range where (partial "domains/list.html" .) "archived" false }}
-        <li><a href="{{ .page.RelPermalink }}"><span class="dc">{{ .code }}</span>{{ .name }}</a></li>
+        <li><a href="{{ .page.RelPermalink }}"{{ if eq .page.RelPermalink $here }} aria-current="page"{{ end }}><span class="dc">{{ .code }}</span>{{ .name }}</a></li>
         {{- end }}
-        <li class="dd-all"><a href="/domain/">All domains, and those no longer covered →</a></li>
+        <li class="dd-all"><a href="/domain/"{{ if eq $here "/domain/" }} aria-current="page"{{ end }}>All domains, and those no longer covered →</a></li>
       </ul>
     </li>
     <li class="nav-dd">
@@ -24,27 +26,27 @@
         <svg class="nav-chev" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
       <ul class="dd-menu" role="list" aria-labelledby="nav-patterns-btn">
-        <li><a href="/patterns/"><span class="dc">VF-P</span>Pattern register</a></li>
-        <li><a href="/patterns/timeline/"><span class="dc">TL</span>Evidence Timeline</a></li>
-        <li><a href="/patterns/grading/"><span class="dc">GR</span>How we grade</a></li>
+        <li><a href="/patterns/"{{ if eq $here "/patterns/" }} aria-current="page"{{ end }}><span class="dc">VF-P</span>Pattern register</a></li>
+        <li><a href="/patterns/timeline/"{{ if eq $here "/patterns/timeline/" }} aria-current="page"{{ end }}><span class="dc">TL</span>Evidence Timeline</a></li>
+        <li><a href="/patterns/grading/"{{ if eq $here "/patterns/grading/" }} aria-current="page"{{ end }}><span class="dc">GR</span>How we grade</a></li>
       </ul>
     </li>
     <li><a href="/value-added-time/"{{ if eq $sec "value-added-time" }} aria-current="true"{{ end }}>Value-added time</a></li>
     <li><a href="/archive/"{{ if eq $sec "archive" }} aria-current="true"{{ end }}>Archive</a></li>
     <li class="nav-dd">
-      <a href="/method/" aria-haspopup="true" aria-expanded="false" id="nav-method-btn"{{ if eq $sec "method" }} aria-current="true"{{ end }}>Method
+      <a href="/method/" aria-haspopup="true" aria-expanded="false" id="nav-method-btn"{{ if and (index $method.by_url $here) (ne $sec "patterns") }} aria-current="true"{{ end }}>Method
         <svg class="nav-chev" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
-      <ul class="dd-menu" role="list" aria-labelledby="nav-method-btn">
-        <li><a href="/method/"><span class="dc">HW</span>How it works</a></li>
-        <li><a href="/method/process/"><span class="dc">PM</span>Process map</a></li>
-        <li><a href="/corrections/"><span class="dc">CR</span>Corrections</a></li>
-        <li><a href="/method/reading/"><span class="dc">KY</span>How to read this site</a></li>
-        <li><a href="/method/scoring/"><span class="dc">SC</span>How papers are scored</a></li>
-        <li><a href="/method/value-added-time/"><span class="dc">VT</span>What value-added time means</a></li>
-        <li><a href="/method/workings/"><span class="dc">WK</span>The workings</a></li>
-        <li><a href="/method/foundations/"><span class="dc">WS</span>What we stand on</a></li>
-        <li><a href="/method/open-source/"><span class="dc">OS</span>Open source</a></li>
+      <ul class="dd-menu dd-menu--wide" role="list" aria-labelledby="nav-method-btn">
+        {{- /* The pages and their order: data/method_pages.yaml. */}}
+        {{- range $i, $g := $method.groups }}
+        {{- with $g.name }}
+        <li class="dd-g"><span class="dd-h" id="dd-g{{ $i }}">{{ . }}</span><ul role="list" aria-labelledby="dd-g{{ $i }}">{{ end }}
+        {{- range $g.pages }}
+        <li><a href="{{ .url }}"{{ if eq .url $here }} aria-current="page"{{ end }}><span class="dc" aria-hidden="true">{{ .code }}</span>{{ .menu }}</a></li>
+        {{- end }}
+        {{- if $g.name }}</ul></li>{{ end }}
+        {{- end }}
       </ul>
     </li>
   </ul>
@@ -53,22 +55,24 @@
   </button>
 </nav>
 <script>
+/* A menu opens under the pointer, or by a click or Enter on its word, and aria-expanded says whether that click opened it.
+   Escape closes it from the keyboard and under the pointer. Without this script a menu opens on focus instead (main.css). */
 (function(){
-  var t=document.querySelector('.navtoggle');
-  if(t){ t.addEventListener('click', function(){ var o=t.getAttribute('aria-expanded')==='true'; t.setAttribute('aria-expanded', o?'false':'true'); t.closest('nav').classList.toggle('is-open', !o); }); }
-  document.querySelectorAll('.nav-dd > a').forEach(function(btn){
-    function open(){ btn.setAttribute('aria-expanded','true'); }
-    function close(){ btn.setAttribute('aria-expanded','false'); }
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      btn.getAttribute('aria-expanded') === 'true' ? close() : open();
-    });
-    document.addEventListener('click', function(e){
-      if (!btn.closest('.nav-dd').contains(e.target)) close();
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape') close();
-    });
+  var nav=document.currentScript.previousElementSibling, t=nav.querySelector('.navtoggle'), all=[].slice.call(nav.querySelectorAll('.nav-dd'));
+  nav.classList.add('is-js');
+  function set(dd, open){ dd.firstElementChild.setAttribute('aria-expanded', open?'true':'false'); }
+  t.addEventListener('click', function(){ var o=t.getAttribute('aria-expanded')==='true'; t.setAttribute('aria-expanded', o?'false':'true'); nav.classList.toggle('is-open', !o); });
+  all.forEach(function(dd){
+    var btn=dd.firstElementChild;
+    btn.addEventListener('click', function(e){ e.preventDefault(); dd.classList.remove('is-shut'); set(dd, btn.getAttribute('aria-expanded')!=='true'); });
+    dd.addEventListener('mouseenter', function(){ all.forEach(function(o){ if(o!==dd) set(o, false); }); });
+    dd.addEventListener('mouseleave', function(){ dd.classList.remove('is-shut'); });
+    dd.addEventListener('focusout', function(e){ if(e.relatedTarget && !dd.contains(e.relatedTarget)) set(dd, false); });
+  });
+  document.addEventListener('click', function(e){ all.forEach(function(dd){ if(!dd.contains(e.target)) set(dd, false); }); });
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Escape') return;
+    all.forEach(function(dd){ if(dd.contains(document.activeElement)) dd.firstElementChild.focus(); set(dd, false); dd.classList.add('is-shut'); });
   });
 })();
 </script>

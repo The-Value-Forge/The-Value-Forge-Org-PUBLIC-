@@ -3,6 +3,7 @@ eyebrow: "Reference"
 title: "The workings"
 description: "Every grade on this site written out as a chain of steps: what each step takes in, what it gives out, which steps are rules and which are judgements, and the question each thinker asks along the way."
 date: 2026-10-29
+lastmod: 2026-12-31
 sources:
   - authors: "Guyatt GH, Oxman AD, Vist GE, et al."
     title: "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations"
@@ -41,7 +42,9 @@ sources:
     pmid: "23360677"
 ---
 
-Every grade on this site comes out of the same chain of steps. This page writes the chain out, one step at a time, so that anyone can follow a grade back to where it came from and check it.
+Three judgements on this site are easy to confuse. A **score** describes one paper: how far it can be trusted, and how much it says about the person. A **confidence grade** says how sure all the evidence behind a claim makes us. A **pattern's status** says where a pattern stands in its life on the register. A high score does not raise a grade, and a high grade does not settle a status.
+
+This page is about the grade and the status. [How papers are scored](/method/scoring/) covers the scores. Every grade comes out of the same chain of steps, written out here one at a time, so that anyone can follow a grade back to where it came from and check it.
 
 Each step is marked as one of three kinds:
 - **Rule.** Given the same inputs, anyone applying it gets the same answer. Most rules are applied by code, so they cannot drift.
@@ -121,7 +124,7 @@ Five more fields sit beside it:
 - **accompanied** and **carers:** each either measured or not.
 - **equity:** results reported separately for frail or deprived people, or not.
 
-Each reading names the result that would show it wrong. Hard cases follow written rules. Symptom scales sit on harm. Physiological markers sit on process. An adverse effect is a harm, not a cost. A carer's gain is recorded for the carer, not the person. Mixed evidence is read at its weakest consistent point.
+The rung is recorded and is no longer shown. Since November 2026 the site shows whether the person was asked, and what they said. Each reading names the result that would show it wrong. Hard cases follow written rules. Symptom scales sit on harm. Physiological markers sit on process. An adverse effect is a harm, not a cost. A carer's gain is recorded for the carer, not the person. Mixed evidence is read at its weakest consistent point.
 
 *The question (McGilchrist):* does this see the whole person, or only the part that was measured?
 
@@ -169,7 +172,7 @@ A pattern moves one status at a time, and every downgrade is published with its 
 
 {{< rule kind="rule" >}}strong = { c : conf(c) ∈ { moderate, high } }<br>shown = count of c in strong where person = shown<br>firmly shown = count of those whose person-judged outcome is itself graded moderate or high<br>never measured = count of c in strong where person = never measured{{< /rule >}}
 
-The [profile](/method/value-added-time/) is these counts, for each domain and for the register, alongside how far each claim's evidence reached. It is computed by code from the readings stored with each claim. Nobody types the figures, and the site's checks fail if they drift. It is never combined into a score, because a score invites being read as a verdict on a service.
+The profile is these counts, for each domain and for the register, alongside how far each claim's evidence reached. It is computed by code from the readings stored with each claim. Nobody types the figures, and the site's checks fail if they drift. It is never combined into a score, because a score invites being read as a verdict on a service. It has not been shown since November 2026, because side by side the counts read as a ranking of domains ([value-added time](/method/value-added-time/#what-was-withdrawn-in-november-2026)). It is still kept, in the site's [public copy](/method/open-source/). A rising count would mean that the evidence asks people more often. It would say nothing about whether anyone's care improved.
 
 ## 10. Over time
 

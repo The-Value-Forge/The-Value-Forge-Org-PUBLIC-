@@ -20,13 +20,11 @@ The Value Forge is produced by AI. Large-language-model agents find the evidence
 
 Everything that produces an article: evidence surveillance, reading the sources, the weekly synthesis, the monthly review, grading, the value-added time readings, the checks before and after publication, and the repair of faults in the process itself. The work is done by Anthropic's Claude models, run as scheduled routines on a fixed weekly and monthly cadence. They work under a versioned constraint contract that governs what may be claimed, how evidence must be labelled, and what must be dropped.
 
-When a step is missing or a check fails, another AI session looks for the cause and puts it right. No person is alerted. Changes to the site's code wait for the editor's approval.
+When a step is missing or a check fails, another AI session looks for the cause and puts it right. No person is alerted. From 18 January 2027 a session like that also reads some of the pages that describe this publication each month, this one included, and tests them against what the publication really does. Each is read once a quarter. Until then, nothing tests them regularly. Changes to those pages and to the site's code wait for the editor's approval. What a session cannot settle, and what needs an editorial judgement, goes on a list for the editor.
 
 ## The production system, step by step
 
-Each step says who does it, whether a fixed rule or an AI's judgement decides, and whether it is running. The same steps are drawn as a process map, with how each week feeds the next and when each step last ran, on the [process map](/method/process/).
-
-{{< production-flow >}}
+[Every step is written out](/method/process/#steps) on the process map: who does it, whether a fixed rule or an AI's judgement decides, and what checks it. The same page draws how the steps lead to one another, and shows from the site's own data when each last ran.
 
 ## Two readers for the scores, three for what a paper means
 
@@ -69,7 +67,7 @@ These are rules, not guarantees, and the record shows the difference. When every
 
 ## Where people sit, and where they do not
 
-The editor writes and revises the rules and the method, decides which patterns carry value-added-time significance, writes the signed editorial lane, and decides what this publication is for. The editor does not read each article. Grading changes are proposed and checked by AI reviewers working through six lenses of thinking, under published permissions: they may narrow or downgrade a pattern on their own, may raise one only when every lens agrees, and may never award the highest status. Where a judgement is unresolved, it is published as unresolved.
+The editor writes and revises the rules and the method, writes the signed editorial lane, and decides what this publication is for. The editor does not read each article. Grading changes are proposed and checked by AI reviewers working through six lenses of thinking, under published permissions: they may narrow or downgrade a pattern on their own, may raise one only when every lens agrees, and may never award the highest status. Where a judgement is unresolved, it is published as unresolved.
 
 We think this is the honest way to run a publication of this kind on one person's spare time, and we say so rather than imply oversight that is not there. Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence state jointly that "AI and automation in evidence synthesis should be used with human oversight" (Flemyng et al., PMID 41220062). This publication does not meet that standard, and tells you so. No person outside the publication checks its work either: what you can check is the source behind every claim.
 
@@ -79,7 +77,7 @@ We think this is the honest way to run a publication of this kind on one person'
 
 **It makes no recommendations.** The Value Forge synthesises published evidence and names the gap between evidence and practice. It does not provide clinical advice, does not advise on the care of any individual patient, does not endorse or rank products, suppliers, or providers, and does not advise on commissioning, procurement, or investment decisions. Nothing published here constitutes clinical, professional, or financial advice, and nothing here should substitute for the judgement of a clinician with the patient in front of them.
 
-**Its method is open.** The rules, the pattern register with the history of each pattern's status, the corrections record and a curated copy of the site's source and its production rules are public. The copy is a snapshot without its history, and it leaves out the operational routines' private settings. Every claim carries a source you can follow, so anyone can check it.
+**Its method is open.** The rules, the pattern register with the history of each pattern's status, the corrections record and a curated copy of the site's source and its production rules are public. So are the rules for scoring a paper and the program that applies them. The copy is a snapshot without its history, and it leaves out the operational routines' private settings. Every claim carries a source you can follow, so anyone can check it.
 
 **It is entirely decoupled from the editor's employment.** The editor works in NHS management. The Value Forge is produced entirely in the editor's own time, using only personal resources and publicly available sources. It draws on no material from the editor's employment: no internal data, no internal documents, no patient information, no procurement-sensitive material, and no confidential information of any kind. The employer has no sight of, no influence over, and no involvement in this publication, and nothing published here represents the views of any NHS organisation. No local NHS organisation is named or identifiable in the publication's synthesised output — by rule, not by accident: the constraint contract strips local identifiers as a hard invariant, and the publication's evidence base is national and international published material only.
 

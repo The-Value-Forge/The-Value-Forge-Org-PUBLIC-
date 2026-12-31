@@ -10,8 +10,6 @@
 {{- $synths := where .Site.RegularPages "Section" "synthesis" -}}
 {{- $monthlies := where .Site.RegularPages "Section" "monthly" -}}
 {{- $patterns := partial "patterns/graded.html" (.Site.Data.patterns.patterns | default (slice)) -}}
-{{- $vatIds := slice -}}
-{{- with site.Data.vat_patterns -}}{{- with .ids -}}{{- $vatIds = . -}}{{- end -}}{{- end -}}
 {{- $latestSig := index (first 1 $signals.ByDate.Reverse) 0 -}}
 {{- $latestSyn := index (first 1 $synths.ByDate.Reverse) 0 -}}
 {{- $updated := $latestSig.Date -}}
@@ -98,8 +96,7 @@
 {{/* ─── The pattern register, as a ledger ──────────────────────────────
      Most recently revisited first. Status and dates are the register's own;
      the span glyph is one cell per domain, filled where the pattern holds.
-     Gold appears once, and only for a pattern editorially designated
-     VAT-consequential in data/vat_patterns.yaml. */}}
+     Gold is only for a pattern whose evidence earns it (patterns/vat-tag.html). */}}
 {{- $rows := slice -}}
 {{- range $patterns }}
 {{- $lastDate := .first_appeared | default "" -}}
@@ -120,9 +117,8 @@
     <tbody>
       {{- range first 7 (sort $rows "key" "desc") }}
       {{- $p := .p -}}
-      {{- $isVat := in $vatIds $p.id -}}
       <tr>
-        <td class="ledger-id">{{ $p.id }}{{ if $isVat }} <span class="ledger-vat" title="Designated VAT-consequential">VAT</span>{{ end }}{{ with $p.history }}{{ if eq (lower (index . 0).status) "established" }} <span class="ledger-founding" title="Recorded as established on entry, June 2026, before the promotion tests existed">Founding</span>{{ end }}{{ end }}</td>
+        <td class="ledger-id">{{ $p.id }}{{ partial "patterns/vat-tag.html" $p }}{{ with $p.history }}{{ if eq (lower (index . 0).status) "established" }} <span class="ledger-founding" title="Recorded as established on entry, June 2026, before the promotion tests existed">Founding</span>{{ end }}{{ end }}</td>
         <th scope="row" class="ledger-title"><a href="/patterns/{{ lower $p.id }}/">{{ $p.title }}</a></th>
         <td class="ledger-span" aria-label="Spans {{ delimit $p.domains ", " }}">
           {{- range sort $p.domains }}<span>{{ . }}</span>{{ end -}}

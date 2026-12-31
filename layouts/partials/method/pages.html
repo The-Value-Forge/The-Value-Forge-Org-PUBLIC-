@@ -1,0 +1,26 @@
+{{- /* The pages that say how this publication works, from data/method_pages.yaml. The Method menu, the opening page and the
+       links at the foot of each page are all drawn from what this returns, so they cannot differ. A title and a description
+       are the page's own. The build stops if the list names a page that is not there or has no title or description, names
+       a page or a code twice, points a reader on to a code that is not there, or leaves out a page under /method/: until
+       January 2027 the page saying that no person reads the articles was in no menu, and nothing noticed.
+       Usage: partialCached "method/pages.html" . "method-pages".
+       Returns a dict: groups (slice of dict name, asks, pages), by_code and by_url. A page is a dict code, menu, url,
+       title, description, next. */ -}}
+{{- $file := "data/method_pages.yaml" -}}
+{{- $groups := slice }}{{ $byCode := dict }}{{ $byUrl := dict -}}
+{{- range $g := site.Data.method_pages.groups -}}
+  {{- $rows := slice -}}
+  {{- range $row := $g.pages -}}
+    {{- with site.GetPage $row.page -}}
+      {{- if not (and .Title .Description) }}{{ errorf "%s: %s has no title or no description" $file $row.page }}{{ end -}}
+      {{- if index $byUrl .RelPermalink }}{{ errorf "%s names %s twice" $file $row.page }}{{ end -}}
+      {{- if index $byCode $row.code }}{{ errorf "%s uses the code %s twice" $file $row.code }}{{ end -}}
+      {{- $r := dict "code" $row.code "menu" $row.menu "url" .RelPermalink "title" .Title "description" .Description "next" ($row.next | default slice) -}}
+      {{- $rows = $rows | append $r }}{{ $byCode = merge $byCode (dict $row.code $r) }}{{ $byUrl = merge $byUrl (dict .RelPermalink $r) -}}
+    {{- else }}{{ errorf "%s names %s, and there is no such page" $file $row.page }}{{ end -}}
+  {{- end -}}
+  {{- $groups = $groups | append (dict "name" $g.name "asks" $g.asks "pages" $rows) -}}
+{{- end -}}
+{{- range $c, $r := $byCode }}{{ range $r.next }}{{ if or (eq . $c) (not (index $byCode .)) }}{{ errorf "%s: %s points on to %s, which is itself or not on the list" $file $c . }}{{ end }}{{ end }}{{ end -}}
+{{- with site.GetPage "/method" }}{{ range .RegularPagesRecursive }}{{ if not (index $byUrl .RelPermalink) }}{{ errorf "%s leaves out %s, so no menu would lead to it" $file .RelPermalink }}{{ end }}{{ end }}{{ end -}}
+{{- return dict "groups" $groups "by_code" $byCode "by_url" $byUrl -}}

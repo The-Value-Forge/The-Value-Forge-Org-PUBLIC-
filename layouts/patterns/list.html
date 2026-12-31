@@ -10,8 +10,6 @@
 {{- $pats := partial "patterns/graded.html" ($reg.patterns | default slice) -}}
 {{- $states := .Site.Data.pattern_lifecycle.states -}}
 {{- $months := partial "patterns/months.html" . -}}
-{{- $vatIds := slice -}}
-{{- with site.Data.vat_patterns -}}{{- with .ids -}}{{- $vatIds = . -}}{{- end -}}{{- end -}}
 <div class="container">
   {{ partial "page-masthead.html" . }}
   {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
@@ -89,7 +87,7 @@
           {{- range partial "patterns/by-id.html" $group }}
           {{- $p := . -}}
           <tr id="{{ lower $p.id }}">
-            <td class="ledger-id">{{ $p.id }}{{ if in $vatIds $p.id }} <span class="ledger-vat" title="Designated VAT-consequential">VAT</span>{{ end }}{{ with $p.history }}{{ if eq (lower (index . 0).status) "established" }} <span class="ledger-founding" title="Recorded as established on entry, June 2026, before the promotion tests existed">Founding</span>{{ end }}{{ end }}</td>
+            <td class="ledger-id">{{ $p.id }}{{ partial "patterns/vat-tag.html" $p }}{{ with $p.history }}{{ if eq (lower (index . 0).status) "established" }} <span class="ledger-founding" title="Recorded as established on entry, June 2026, before the promotion tests existed">Founding</span>{{ end }}{{ end }}</td>
             <th scope="row" class="ledger-title">
               <a href="{{ printf "/patterns/%s/" (lower $p.id) | relURL }}">{{ $p.title }}</a>
               {{- if and $p.grade_current $p.grade }}

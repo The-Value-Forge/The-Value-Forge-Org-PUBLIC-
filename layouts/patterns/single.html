@@ -12,8 +12,6 @@
 {{- $curDef := index $sk $cur -}}
 {{- $since := $p.first_appeared -}}
 {{- if not $since }}{{ with $p.history }}{{ with index . 0 }}{{ $since = .date }}{{ end }}{{ end }}{{ end -}}
-{{- $vat := false -}}
-{{- with site.Data.vat_patterns }}{{ with .ids }}{{ if in . $p.id }}{{ $vat = true }}{{ end }}{{ end }}{{ end -}}
 {{- $doms := partial "domains/list.html" . -}}
 <div class="container">
   <article class="content-body single--pattern reading-list" data-pagefind-body>
@@ -33,7 +31,7 @@
     <section class="pstand" aria-label="Where this pattern stands">
       <div class="pstand-now">
         <p class="pstand-label">Status now</p>
-        <p class="pstand-status">{{ partial "patterns/status.html" $cur }}{{ if $vat }} <span class="ledger-vat" title="Designated VAT-consequential">VAT</span>{{ end }}</p>
+        <p class="pstand-status">{{ partial "patterns/status.html" $cur }}{{ partial "patterns/vat-tag.html" $p }}</p>
         {{ with $curDef }}<p class="pstand-def">{{ .long }}</p>{{ end }}
         {{- with $p.history }}{{ $first := index . 0 }}{{ if eq (lower $first.status) "established" }}
         {{- /* The seven June 2026 patterns were registered as established before the

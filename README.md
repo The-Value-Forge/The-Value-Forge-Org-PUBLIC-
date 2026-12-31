@@ -54,14 +54,16 @@ assets/css/       tvf-tokens.css (design tokens) + main.css
 data/             patterns.json (the pattern register), evidence_scores.json (the paper scores),
                   known_errors.json (faults found and not yet put right), corrections/ (one note
                   for each correction)
-scripts/          drive_sync.py, which publishes each cycle, and four smaller scripts
+scripts/          drive_sync.py, which publishes each cycle; rubric_score.py, which turns what was
+                  recorded about a paper into its two scores; and four smaller scripts
 docs/             the foundation documents and the design reference
+docs/method/      the written rules for scoring a paper, and what each reader is asked to record
 docs/translation/ the instructions two routines run on today: the translator, which writes every
                   article and opens with the style charter, and the monthly review
 .claude/skills/   the craft notes AI sessions work from when they change the site
 ```
 
-Folder ids, channel addresses and the names of local places are taken out of the instructions.
+Folder ids, channel addresses and the names of local places are taken out of the instructions. The scoring rules name records of their own tests (under `store/` and `docs/audits/`) that stay in the private repository.
 
 The Action itself is not here, because a copy of it would run in this repository without its keys and fail. To publish from a repository of your own, run `scripts/drive_sync.py` and then `scripts/art_sync.py` on a schedule, with `GDRIVE_SERVICE_ACCOUNT_KEY`, `GDRIVE_FOLDER_ID` and `ART_POOL_FOLDER_ID` set, and commit what they change.
 

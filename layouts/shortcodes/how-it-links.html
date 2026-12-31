@@ -1,18 +1,43 @@
-{{- /* One picture of how a paper, a Signal, a claim, a pattern and the monthly
-       review link, and that every link can be followed both ways. Numbers are
-       counted from the site's own data. */ -}}
-{{- $papers := 0 }}{{ with site.Data.evidence_scores }}{{ $papers = len .papers }}{{ end -}}
-{{- $pats := 0 }}{{ range site.Data.patterns.patterns | default slice }}{{ if ne .status "discarded" }}{{ $pats = add $pats 1 }}{{ end }}{{ end -}}
+{{- /* The one picture of how it fits together, on /method/. It shows what depends on what, and nothing about when: the
+       timetable is drawn from data on /method/process/. Until January 2027 the page had two pictures. One was a straight line
+       from paper to monthly review, which is not how it works: a paper goes to a claim and to a pattern separately, and the
+       two can disagree. The shapes are the marks used on every page (marks/sprite.html). Each thing is counted once, from
+       the site's own data, and the patterns as the register counts them: all of them, with the discarded ones named. */ -}}
+{{- $sig := len (where site.RegularPages "Section" "signal") -}}
+{{- $scored := slice }}{{ range site.Data.evidence_scores.papers | default slice }}{{ $scored = $scored | append (.slugs | default (slice .slug)) }}{{ end }}{{ $scored = len (uniq $scored) -}}
+{{- $pats := partial "patterns/graded.html" (site.Data.patterns.patterns | default slice) }}{{ $gone := len (where $pats "status" "discarded") -}}
 {{- $claims := 0 -}}
 {{- range $d := partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" $d) }}{{ $pg := . }}{{ range $layer := slice "settled" "open" "natural_history" "setting_harms" "experience" "abroad" }}{{ $claims = add $claims (len (index $pg.Params.foundations $layer)) }}{{ end }}{{ end }}{{ end -}}
 <figure class="hil" id="how-it-links" aria-labelledby="hil-cap">
-  <figcaption id="hil-cap" class="hil-cap">How everything links</figcaption>
-  <ol class="hil-steps" role="list">
-    <li class="hil-step"><span class="hil-n">1</span><h2 class="hil-name"><a href="/signal/">A paper becomes a Signal</a></h2><p>Each week's research is published as a short article.{{ with $papers }} {{ . }} are scored so far.{{ end }}</p></li>
-    <li class="hil-step"><span class="hil-n">2</span><h2 class="hil-name">The Signal is scored</h2><p>Studies in the three domains get two scores out of ten: can you trust it, and does it matter to the person? A scored Signal shows how each was made, and which claim it bears on.</p></li>
-    <li class="hil-step"><span class="hil-n">3</span><h2 class="hil-name"><a href="/domain/">A claim on a domain page</a></h2><p>Each domain page lists what the evidence supports, {{ with $claims }}{{ . }} claims in all{{ end }}. Each claim shows every scored paper that bears on it, month by month.</p></li>
-    <li class="hil-step"><span class="hil-n">4</span><h2 class="hil-name"><a href="/patterns/">A pattern in the register</a></h2><p>When papers in different domains point the same way, the monthly review records a pattern, with its history.{{ with $pats }} {{ . }} are on the register.{{ end }}</p></li>
-    <li class="hil-step"><span class="hil-n">5</span><h2 class="hil-name"><a href="/monthly/">The monthly review</a></h2><p>Reads the month and regrades the patterns. Claims are revised with the weekly scoring, when a paper changes one.</p></li>
-  </ol>
-  <p class="hil-both">Every step links both ways. A claim lists its Signals; a Signal links back to its claim and to the patterns it feeds.</p>
+  <div class="hil-node hil-paper">
+    <span class="mp mp--m" aria-hidden="true"></span>
+    <h3 class="hil-name"><a href="/signal/">A paper</a></h3>
+    <p class="hil-num">{{ $sig }} Signals, {{ $scored }} of them scored</p>
+    <p>Each week’s research, guidance and national reports are published as short articles, called Signals. A study gets <a href="/method/scoring/">two scores out of ten</a>: can you trust it, and does it matter to the person? Guidance gets none. From here it can go two ways.</p>
+  </div>
+  <ul class="hil-two" role="list">
+    <li class="hil-node">
+      {{ partial "marks/use.html" (dict "id" "c-moderate") }}
+      <h3 class="hil-name"><a href="/domain/">To a claim</a></h3>
+      <p class="hil-num">Each week. {{ $claims }} claims</p>
+      <p>A claim is something the evidence in one field supports. Each scored paper is set beside the claim it bears on. One that could change the claim goes to a <a href="/method/production/#where-the-six-lenses-speak">review panel</a>, and only a decision there changes it.</p>
+    </li>
+    <li class="hil-node">
+      {{ partial "marks/use.html" (dict "id" "p-provisional") }}
+      <h3 class="hil-name"><a href="/patterns/">To a pattern</a></h3>
+      <p class="hil-num">Each month. {{ len $pats }} patterns{{ with $gone }}, {{ . }} of them discarded{{ end }}</p>
+      <p>A pattern is something seen across several papers or fields. The monthly review grades every one by <a href="/patterns/grading/">written tests</a>, starting from what the domain pages already say.</p>
+    </li>
+  </ul>
+  <div class="hil-node hil-back">
+    <svg class="mk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 class="hil-name">What comes back</h3>
+    <ul class="hil-list">
+      <li>Each <a href="/synthesis/">weekly synthesis</a> reads the new papers against what is already published, and says what each confirms, narrows or contradicts.</li>
+      <li>Where a claim and a pattern resting on the same papers stand two steps or more apart, the claim goes back to the panel.</li>
+      <li>From January 2027, when a claim changes, the words that repeat it on this site change with it.</li>
+      <li>From 9 January 2027 each issue is checked against its sources before it is published, and again after. An error found after is corrected where it was made, and <a href="/corrections/">listed</a>.</li>
+    </ul>
+  </div>
+  <figcaption id="hil-cap" class="hil-cap">What depends on what. The timetable is on the <a href="/method/process/">process map</a>. The links run both ways: a claim lists its papers, and a Signal leads to its claim and to the patterns it feeds. The numbers are counted each time the site is built.</figcaption>
 </figure>

@@ -1,0 +1,27 @@
+# The pages that say how this publication works. This is the one list behind the Method menu, the opening page (/method/)
+# and the links at the foot of each page. A page's title and description are its own, read from the page.
+# layouts/partials/method/pages.html reads this, and stops the build if a page is missing, listed twice or left out.
+#   page  its address            menu  its short name in the menu
+#   code  two letters, once each  next  the pages to read after it, by code; the foot of the page shows them
+groups:
+  - pages:    # these two serve all the rest, so they stand first and have no heading
+      - {code: HW, page: /method, menu: How it works}
+      - {code: KY, page: /method/reading, menu: How to read this site, next: [SC, GR]}
+  - name: What it is for
+    asks: What is care judged by, and why?
+    pages:
+      - {code: VT, page: /method/value-added-time, menu: What value-added time means, next: [WS, WK]}
+      - {code: WS, page: /method/foundations, menu: What we stand on, next: [VT, WK]}
+  - name: How it reaches a view
+    asks: How does a paper get its scores, and a claim or a pattern its grade?
+    pages:
+      - {code: SC, page: /method/scoring, menu: How papers are scored, next: [WK, OS]}
+      - {code: GR, page: /patterns/grading, menu: How we grade, next: [WK, SC]}
+      - {code: WK, page: /method/workings, menu: The workings, next: [WS, GR]}
+  - name: How to check it
+    asks: Who makes it, has each step run, and what has it got wrong?
+    pages:
+      - {code: PR, page: /method/production, menu: "How it is produced, and by whom", next: [PM, CR]}
+      - {code: PM, page: /method/process, menu: Process map, next: [PR, CR]}
+      - {code: CR, page: /corrections, menu: Corrections, next: [PR, PM]}
+      - {code: OS, page: /method/open-source, menu: Open source, next: [SC, PR]}

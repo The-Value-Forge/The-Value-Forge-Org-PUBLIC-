@@ -1,0 +1,14 @@
+{{- /* The foot of a page that says how this publication works: the two pages to read next, chosen in
+       data/method_pages.yaml, and the way back to all of them. Prints nothing on any other page. */ -}}
+{{- $m := partialCached "method/pages.html" . "method-pages" -}}
+{{- with index $m.by_url .RelPermalink }}{{ with .next }}
+<nav class="mnext" aria-labelledby="mnext-h">
+  <p class="mnext-h" id="mnext-h">Read next</p>
+  <ul class="mlist" role="list">
+    {{- range . }}{{ with index $m.by_code . }}
+    <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .description }}</p></li>
+    {{- end }}{{ end }}
+  </ul>
+  <p class="mnext-all"><a href="/method/">Every page on how this publication works</a></p>
+</nav>
+{{- end }}{{ end -}}

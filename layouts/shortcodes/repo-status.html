@@ -3,7 +3,7 @@
      site.Params.repo_url is set (Phase 6), then switches to the real link
      in one config edit — no template change needed at go-live. */}}
 {{- with site.Params.repo_url }}
-<p>A copy of the site's source is public. Its front page says when it was last refreshed from the working files. It does not carry their revision history.</p>
+<p>A copy of the site’s source is public. A program brings it up to date whenever something in it changes, and checks once a day. Its front page says when it was last refreshed.</p>
 <p><strong><a href="{{ . }}" rel="noopener">Read the source &rarr;</a></strong></p>
 {{- else }}
 <p>Not yet public. The site is in its early build phase, and the source currently lives in a private repository while that settles. It will be published here once that's ready — this page will link straight to it the moment it is.</p>

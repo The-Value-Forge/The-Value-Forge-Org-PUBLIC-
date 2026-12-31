@@ -38,6 +38,7 @@ sources:
     year: 2019
     detail: "111:105–114"
     pmid: "29432858"
+    doi: "10.1016/j.jclinepi.2018.01.012"
   - authors: "Ellis G, Gardner M, Tsiachristas A, et al."
     title: "Comprehensive geriatric assessment for older adults admitted to hospital"
     container: "Cochrane Database of Systematic Reviews"
@@ -45,7 +46,6 @@ sources:
     detail: "9:CD006211"
     doi: "10.1002/14651858.CD006211.pub3"
     pmid: "28898390"
-    doi: "10.1016/j.jclinepi.2018.01.012"
 ---
 
 Every step below is also written out as a chain of rules and judgements on [the workings](/method/workings/).
@@ -95,7 +95,7 @@ Whatever kind of claim it makes, every pattern is put through the same seven que
 1. **Does each source actually test the claim?** Each source is marked as testing it, bearing on it or not testing it. Only the first two are graded. A paper cited beside a claim is not the same as a paper that tests it.
 2. **Is each source independent?** A study counts once, however many times it is cited. Mandates, inquiries, guidance, board papers and this publication's own articles are listed as **recognition**: evidence that the issue is noticed, never evidence that the claim is true.
 3. **Does it apply here?** That means to NHS practice, and to populations in areas of high deprivation or spread thinly across rural areas. Average findings do not always reach the people this publication is most concerned with.
-4. **How far does its evidence reach towards the person?** Each claim about the effect of care carries a [value-added time reading](/method/value-added-time/), which places its evidence on one ladder: what the person would judge, harms they experience, being alive and at home, daily function, or only measures that serve the system, such as length of stay. A pattern whose evidence stops at the system says so.
+4. **How far does its evidence reach towards the person?** Each claim about the effect of care carries a [value-added time reading](/method/value-added-time/), made from its evidence: was the person asked, and what did they say? Where the evidence read measured only what serves the system, such as length of stay, the reading says that it holds no account from the person.
 5. **Is every domain earned?** A pattern claims a domain only when a source in that domain supports it.
 6. **What else could explain it?** The most plausible rival explanation is named, with the reason it is or is not ruled out.
 7. **What would prove it wrong?** Every pattern states an observable result that would count against it, and that result is looked for each month.
@@ -136,7 +136,7 @@ Grading is judgement, and two careful readers can disagree. The full re-grade of
 The scale is not the point. This publication judges care by **[value-added time](/method/value-added-time/)**: the difference care makes to the time a person has left, as that person would judge it. So every claim is asked two separate questions, and the answers are shown side by side, never merged.
 
 - **How sure are we?** That is the confidence grade above, from high to very low.
-- **How far does the evidence reach?** That is the value-added time reading, from what the person would judge down to what the system counts.
+- **Was the person asked?** That is the value-added time reading: whether people gave their own account, and whether it showed that the care helped them.
 
 They are separate because they come apart. Comprehensive geriatric assessment for older people in hospital makes it more likely that an older person is alive and in their own home months later, and we are confident of that (Ellis et al., 2017). Whether the time at home was better as they would judge it has not been measured. A rigorously graded claim about a process measure is still only a claim about a process.
 

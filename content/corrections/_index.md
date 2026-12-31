@@ -1,7 +1,7 @@
 ---
 eyebrow: "The record"
 title: "Corrections"
-description: "How often we are wrong, which articles have an error not yet corrected, and every correction made: what was said, what it now says and when. Kept permanently."
+description: "How often we are wrong, which articles have an error not yet corrected, when each check began, and every correction made: what was said, what it now says and when. Kept permanently."
 layout: "simple"
 ---
 
@@ -29,6 +29,7 @@ Most of the corrections below were found by checks that did not exist when we st
 | 28 December 2026 | **Older errors are corrected,** up to six a week, as well as those in the new issue. |
 | 31 December 2026 | **Guidance is told apart from studies, and set beside the UK's own.** Each paper is first asked whether it is a study, because only studies are scored. The separate reader now also asks what UK guidance already says on the same point. Four articles on guidance from abroad, or from an international panel, had not said. |
 | 9 January 2027 | **Each issue is checked before it is published,** and again after. We tried this in September 2026 and stopped after 12 days: when the check did not run, nothing was published. This one has until six in the evening. |
+| 18 January 2027 | **The pages that say how this publication works are tested too,** a few each month, against what it really does. Nothing tested them regularly before. More than 20 of the corrections made between 30 October and 31 December 2026 were to such pages. |
 
 ## This page was wrong
 
@@ -41,6 +42,11 @@ Most were found by this publication reading its own published corpus against its
 ## 31 December 2026
 
 - **Four guidelines and consensus statements were scored as if they were studies.** [How papers are scored](/method/scoring/) said that guidance was not scored, but nothing in the scoring rules did. Each got 1 out of 10 for trust, which told a reader only that a guideline is not a study. The four are a [US guideline on stroke rehabilitation](/signal/2026-12-25-stroke-rehabilitation-us-guideline-early-supported-discharge/), [recommendations from an international stroke recovery roundtable](/signal/2026-08-28-stroke-rehabilitation-roundtable-consensus/), a [UK statement on day surgery](/signal/2026-09-18-uk-day-surgery-consensus-statement-frailty/) and a [consensus on opioids for older people in chronic pain](/signal/2026-08-28-opioid-safety-consensus-older-adults/). They now have no score, and each page says why. No claim and no pattern rested on these scores. Each new paper is now asked first whether it is a study.
+- **Four pages described something this site no longer shows.** Until 14 November 2026 each claim was placed on a five-rung ladder, from the person's own judgement down to what serves the system, and the readings were counted for each domain, month by month. Both were [withdrawn](/method/value-added-time/#what-was-withdrawn-in-november-2026). [How this publication works](/method/), [How the publication runs](/method/process/), [The workings](/method/workings/) and [How we grade a pattern](/patterns/grading/) went on describing them for seven weeks as if a reader could see them.
+- **This site had two keys, and they disagreed.** An older one stood at the foot of [How this publication works](/method/). It said that the front page marks signals as rising or emerging, which it no longer does, and that the editor picks the patterns that carry the gold tag, where the evidence decides. It gave the labels New, Confirmed, Updated and Discarded the meanings they had before 23 December 2026. [There is now one key](/method/reading/). [How this publication is produced](/method/production/) had also said that the editor picks those patterns.
+- **[How papers are scored](/method/scoring/), [the key](/method/reading/) and the domain pages said that research without a PubMed number has no score.** Seven such papers had been found in PubMed by their DOI, and scored.
+- **[How we grade a pattern](/patterns/grading/) gave the wrong link for one source.** The DOI beside Ellis et al., 2017, led to Schünemann et al., 2019, which had none.
+- **[Open source](/method/open-source/) sent readers to the wrong page** for who is behind this publication and how it is paid for. That is on [How this publication is produced](/method/production/#independence-funding-and-conflicts-of-interest).
 
 ## 30 December 2026
 

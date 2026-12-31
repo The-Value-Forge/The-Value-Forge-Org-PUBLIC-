@@ -3,6 +3,7 @@ eyebrow: "Reference"
 title: "How to read this site"
 description: "Every mark, label and score used on this site, in one place: what each means and where you will meet it."
 date: 2026-12-31
+aliases: ["/method/reader-key/"]
 ---
 
 This page explains every mark and label you will meet here. Each is also explained where it appears; this is the whole set in one place.
@@ -17,6 +18,14 @@ This page explains every mark and label you will meet here. Each is also explain
 They are joined from left to right: papers bear on a claim, and the same papers can feed a pattern. The shape says what a mark is. The sign inside it says what happened. A dashed edge means not settled, or not asked.
 
 {{< mark-key >}}
+
+## What each kind of page is
+
+- A **Signal** is one finding, from a paper, a guideline or a national report: its design, what it shows and what it doesn't. Signals come out weekly, and only when they clear the evidence bar, so some weeks have more than others.
+- A **weekly synthesis** reads the week's evidence together, across the domains and against what this publication has already said. It says for each item whether it confirms, narrows, contradicts or extends that. A thin week is used to look back rather than padded.
+- A **monthly review** takes the month in depth and sets it against systems abroad, chosen on their outcomes and not their reputations. It says what was to be expected and did not appear, and it grades every pattern. It is written in the first week of the next month and published with the next weekly issue, so a month whose first weekend falls late comes out late.
+- A **domain assessment** is this publication's dated reading of one field, with the graded claims it rests on beneath it. It is revised only from outside evidence, never from the patterns that cite it.
+- The **pattern register** holds every pattern, with its status, its grade and its dated history.
 
 ## On a paper
 
@@ -45,17 +54,36 @@ The rest do not:
 - **New ground.** No claim on a domain page covers this care yet.
 - **Outside the three domains.** No claim here could cover it.
 
-**New, Confirmed, Updated and Discarded** are labels on a Signal: whether the finding is appearing in this publication for the first time, reinforces one already reported, revises one, or replaces one. They describe the paper's place in this publication's record. They are not the same as new ground, above.
+**New, Confirmed, Updated and Discarded** are labels on a Signal, given when a paper is found and before it is scored. Since 23 December 2026 they compare it with the claims on the domain pages.
 
-Some Signals carry no score: guidelines and consensus statements, national reports and surveys, and research that reached this site without a PubMed identifier. Each domain page lists them.
+- **New.** It doesn't test any claim here.
+- **Confirmed.** It agrees with a claim.
+- **Updated.** It narrows a claim, has a result on an open question, or goes the other way on weaker evidence.
+- **Discarded.** It goes the other way, on evidence at least as strong. The claim it goes against is named, so that decisions built on it can be looked at again.
 
-**"Why there is no score"** takes the place of the study review on a guideline or a consensus statement. The scores ask how a study was done, and a set of recommendations is not a study.
+Before that date they compared a finding with what had been published here. "New" is wider than new ground, above: a paper about care that a claim covers is still New if it doesn't test the claim.
+
+Some Signals carry no score: guidelines and consensus statements, national reports and surveys, and research we could not match to a record in PubMed. Each domain page lists them.
+
+**"Why there is no score"** takes the place of the study review on a guideline or a consensus statement. The scores ask how a study was done, and a set of recommendations is not a study. What the UK's own guidance says on the same point matters more to a reader here. Since 31 December 2026 the check of each article on guidance asks whether it says so.
 
 ## On any article
 
 **"Error not yet corrected"**, under a title: we have found something wrong in the article and have not put it right yet. The note comes off when the article is corrected, and [the corrections page](/corrections/) then says what changed.
 
 **"Not fully checked"**, under a title: the second reader, which checks each article against its sources after it is published, could not check the parts the note names, usually because it could not open the whole source. The note comes off when a later reading can check them.
+
+**Evidence labels** say what kind of evidence something is. They stand under a title, and in small type beside a source in the text.
+
+- **Meta-analysis.** A systematic review that pools its studies' figures.
+- **Primary Study.** Original research: a trial, a cohort or another study.
+- **Guidance.** From NICE, NHS England, a royal college, or a national or international body in any country.
+- **Audit/Data.** An audit, a register, a service evaluation or a set of operational data.
+- **Synthesis.** A narrative or scoping review, a consensus statement, or a review by experts that doesn't pool figures.
+- **Preprint.** Not yet reviewed by other researchers, so provisional.
+- **Unverified.** Its source or its date could not be fully confirmed.
+
+**Pattern, Synthesis and Signal**, set beside a statement in a monthly review, mark a reading that is this publication's own and not any one source's. *Pattern*: the same thing came up in several sources or several weeks. *Synthesis*: a conclusion drawn by reading sources together. *Signal*: a weak sign, worth watching and not yet a pattern.
 
 ## On a claim
 
@@ -66,6 +94,15 @@ Each domain page has one row for each claim, read from left to right.
 - **The claim.** Its circle is filled to show how sure the evidence makes us: high, moderate, low or very low. [How we grade](/patterns/grading/). Papers do not fill it as they arrive; only a decision does.
 - **The speech bubble.** People's own account of their life or health, in the evidence behind the claim: **it helped**, **no benefit shown**, or **none in the evidence read**. It can differ from the claim beside it. Care can keep people alive or out of hospital and make no difference that they report themselves. [Value-added time](/method/value-added-time/) explains why this matters.
 - **The patterns** that the same papers feed. A sign inside a hexagon is its status, in words beneath; an empty one is provisional.
+
+The four grades of confidence, on a claim and on a pattern:
+
+| Grade | What it means |
+|---|---|
+| **High** | We are very sure the claim is true as worded. Further research is unlikely to change it. |
+| **Moderate** | Probably true as worded. Further research could change it. |
+| **Low** | It may be true; the evidence doesn't yet pin it down. Low is not the same as wrong. |
+| **Very low** | Very uncertain. Worth watching, not acting on alone. |
 
 "No paper since May 2026" means none published here bears on the claim; it still rests on the evidence cited beneath it. Open a row for that evidence, each decision with its reason, and each paper.
 
@@ -87,9 +124,9 @@ A pattern has a **status**, the sign inside its hexagon, and a **trajectory**: i
 
 {{< trajectory-key >}}
 
-A pattern's own page also lists the claims its papers bear on.
+A pattern's number, wherever it appears in an article, leads to the pattern's own page: its full dated history, its evidence, every article that bears on it, and the claims its papers bear on.
 
-Two tags can sit beside a pattern's number. **Founding** marks a pattern recorded as established when the register opened in June 2026, before the tests for promotion existed. **VAT** marks a pattern whose evidence shows that people were asked, and that the care helped them. No pattern carries it now.
+Two tags can sit beside a pattern's number. **Founding** marks a pattern recorded as established when the register opened in June 2026, before the tests for promotion existed. **VAT** marks a pattern whose evidence shows that people were asked, and that the care helped them. {{< vat-count >}}
 
 ## The timeline, week by week
 
@@ -99,11 +136,11 @@ Two tags can sit beside a pattern's number. **Founding** marks a pattern recorde
 
 ## Domains
 
-- **D01** Acute frailty
-- **D03** Palliative care
-- **D04** Therapies and allied health professions
+- **D01** Acute frailty. When does specialist frailty care change outcomes, and how?
+- **D03** Palliative care. How does community palliative care affect where people die, time in hospital, and the people caring for them?
+- **D04** Therapies and allied health professions. When, and in what order, does therapy help across the pathway?
 
-D02 (clinical psychology) and D05 (OPAT) are archived: they are no longer covered, and their pages remain, labelled.
+Every article names its domains in the line above its title. D02 (clinical psychology) and D05 (OPAT) are archived: they have not been covered since November 2026. Their pages remain, labelled, and articles about them keep their codes.
 
 ## Colour
 

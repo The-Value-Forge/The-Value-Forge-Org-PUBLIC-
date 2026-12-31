@@ -1,43 +1,16 @@
 {{ define "main" }}
 {{- $toc := partial "toc-h2.html" . -}}
 <div class="container art-wrap">
-{{ partial "article-rail.html" (dict "page" . "kind" "Method" "label" "On this page" "toc" ($toc | append (dict "ID" "reader-key" "Title" "How to read this publication"))) }}
+{{ partial "article-rail.html" (dict "page" . "kind" "Method" "label" "On this page" "toc" $toc) }}
 {{/* /method/ is read top to bottom, so it is a READING page: one centred column
      for the masthead and everything under it, the same as the method sub-pages.
      As a left-aligned index it left ~700px of dead space on a wide screen
-     (the editor, 7 November 2026). */}}
+     (the editor, 7 November 2026).
+     Until January 2027 a second key to the site was printed here, under the text. It and /method/reading/ had come to
+     disagree. There is one key now, there, and its old address (/method/reader-key/) leads to it. */}}
 <div class="content-body single--method method-index">
   {{ partial "page-masthead.html" . }}
   {{ with .Content }}<div class="page-intro">{{ . }}{{ partial "sources.html" $ }}</div>{{ end }}
-
-  {{/* The reader key, embedded (formerly its own /method/reader-key/ page —
-       an alias on this page preserves that URL). A native section of the page,
-       not a page-within-a-page: plain h2, then the key's sections. */}}
-  <section class="rk rk--embedded" id="reader-key" aria-labelledby="reader-key-title">
-    <div class="page-intro">
-      <h2 id="reader-key-title">How to read this publication</h2>
-      <p>Everything above describes how the publication works. This key describes how to read it: the lens, the domains, what you are reading, and every grade, label and status on the site.</p>
-    </div>
-    {{ partial "reader-key-body.html" . }}
-  </section>
-
-  {{/* Open source is already linked twice above (nav dropdown, the inline
-       bridge paragraph) - excluded here to avoid a third, redundant entry.
-       Everything else under /method/ (currently just Production) lists
-       below, under its own heading rather than appearing as an unlabelled
-       list straight after the reader key (the editor, 24 Jul). */}}
-  {{ $related := where .Pages "RelPermalink" "!=" "/method/open-source/" }}
-  {{ if $related }}
-    <h2>Further reading</h2>
-    <ul class="content-list" role="list">
-      {{ range $related.ByDate.Reverse }}
-        <li class="content-list__item">
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-        </li>
-      {{ end }}
-    </ul>
-  {{ end }}
 </div>
 </div>
 {{ end }}

@@ -1,0 +1,14 @@
+{{- /* Every page on how this publication works, on /method/: the groups and their order from data/method_pages.yaml, each page's
+       title and description from the page itself. */ -}}
+{{- $m := partialCached "method/pages.html" .Page "method-pages" }}{{ $here := .Page.RelPermalink -}}
+{{- range $i, $g := $m.groups }}
+{{- with $g.name }}
+<h3 class="mgroup" id="group-{{ $i }}">{{ . }}</h3>
+<p class="mgroup-asks">{{ $g.asks }}</p>
+{{- end }}
+<ul class="mlist" role="list"{{ if $g.name }} aria-labelledby="group-{{ $i }}"{{ end }}>
+  {{- range $g.pages }}{{ if ne .url $here }}
+  <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .description }}</p></li>
+  {{- end }}{{ end }}
+</ul>
+{{- end -}}

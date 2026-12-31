@@ -36,7 +36,7 @@ change it in `tvf-tokens.css` and let every page consume it.
 | `--vf-teal` | `#167684` | Domain IDs, section labels, links — all analytical/navigational colour. Was `#1B8694` until 21 Nov 2026, which measured 3.84:1 on the page colour, so every body link failed 4.5:1 |
 | `--vf-teal-light` | `#E1F5EE` | Domain tag backgrounds, "Established" pill fill |
 | `--vf-teal-dark` | `#0F6E56` | Pattern status text, deep teal accents |
-| `--vf-gold` | `#B8945A` | Value-added time: the VAT callout accent, the VAT tag on a designated pattern row, and a claim where the person was asked and the care helped them. **Nowhere else.** |
+| `--vf-gold` | `#B8945A` | Value-added time: the VAT callout accent, and a claim, or a pattern's VAT tag, where the person was asked and the care helped them. **Nowhere else.** |
 | `--vf-gold-light` | `#FAF0E0` | VAT callout block background |
 | `--vf-gold-dark` | `#8B6020` | VAT label text |
 | `--vf-contested` / `-light` | `#A32D2D` / `#FCEBEB` | "Contested" evidence pill |

@@ -97,7 +97,7 @@
 
   <section id="loops" class="proc-sec">
     <h2>4 · How each week feeds the next</h2>
-    <p class="proc-p">The publication only builds knowledge if what it publishes is read back in and changes what it says next. These are the loops meant to do that. Each card's state and figures are read from the site's data now, not written down.</p>
+    <p class="proc-p">The publication only builds knowledge if what it publishes is read back in and changes what it says next. These are the loops meant to do that. Each card's state and figures are read from the site's data now, not written down. A state says that a step left what it should have, in time. It does not say that the step followed its rules, which other programs check, or that what it produced is right, which nothing on this page can show. The nearest measure of that is <a href="/corrections/#how-often">how often we are wrong</a>.</p>
     {{ partial "process/landscape.html" (dict "A" $sA "C" $sC "D" $sD "E" $sE "G" $sG) }}
     <div class="proc-loops">
       <article class="proc-loop proc-loop--{{ $sA }}"><p class="proc-state">{{ index $word $sA }}</p><h3>A · The weekly look-back</h3>
@@ -135,7 +135,8 @@
       <tr><td><a href="/domain/">Domain claims</a> and their histories</td><td>The weekly scoring run and the review panel, through the publish gate</td><td>Weekly</td><td>{{ with $lastDec }}{{ (time .).Format "2 Jan 2006" }}{{ else }}No decision yet{{ end }}</td></tr>
       <tr><td>A Signal's scores and "where this sits"</td><td>The weekly scoring run</td><td>Weekly</td><td>{{ with $sc }}Papers to {{ (time .).Format "2 Jan 2006" }}{{ else }}None yet{{ end }}</td></tr>
       <tr><td><a href="/corrections/">Corrections</a></td><td>The Monday review, and corrections made by hand</td><td>When an error is confirmed</td><td>{{ with $lc }}{{ (time .).Format "2 Jan 2006" }}{{ end }}</td></tr>
-      <tr><td><a href="/method/value-added-time/">Value-added time profile</a></td><td>A program, from each claim and Signal</td><td>Each publishing run; a month's snapshot is fixed when the month closes</td><td>{{ $m := "" }}{{ range $k, $v := site.Data.vat_history }}{{ if gt $k $m }}{{ $m = $k }}{{ end }}{{ end }}{{ with $m }}{{ (time (printf "%s-01" .)).Format "January 2006" }}{{ end }}</td></tr>
+      <tr><td><a href="/value-added-time/">What has cleared the bar</a></td><td>Built from the domain claims and the scored papers</td><td>When either changes</td><td>{{ with (cond (gt $lastDec $sc) $lastDec $sc) }}{{ (time .).Format "2 Jan 2006" }}{{ end }}</td></tr>
+      <tr><td><a href="/method/">How this publication works</a>, and the pages under it</td><td>A working session, with the editor's approval. From 18 January 2027 Monday's repair session tests what they say</td><td>When the process changes. Each is tested once a quarter</td><td>{{ (site.GetPage "/method").Lastmod.Format "2 Jan 2006" }}</td></tr>
       <tr><td><a href="/">Front page</a>, <a href="/archive/">archive</a>, <a href="/feed/">feed</a> and search</td><td>Built from everything above</td><td>Every publishing run</td><td>{{ $now.Format "2 Jan 2006" }}</td></tr>
       </tbody>
     </table></div>
@@ -162,5 +163,6 @@
     <p class="proc-p">Everything on this page is read from the site's own published data when the site is built: the Signals, syntheses and monthly reviews, the pattern register, the evidence ledger's scores, each claim's history and the correction notes. Last built {{ $now.Format "2 January 2006, 15:04 UTC" }}.</p>
     <p class="proc-p">It cannot see the routines' own run records, their internal briefs, or the drafts they pass between them, because none of those is published. A step that leaves no trace on the site is shown by its schedule, never as running. The watcher reads those records on the weekly cycle's three days and hands what is wrong to a repair session. What only the editor can fix goes on a list.</p>
   </section>
+  {{ partial "method/next.html" . }}
 </div>
 {{ end }}
