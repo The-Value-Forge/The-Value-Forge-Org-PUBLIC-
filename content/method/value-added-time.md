@@ -95,7 +95,7 @@ Three studies this publication has read are all about time in hospital and time 
 <p class="vt-case__ask"><strong>What the standard asks.</strong> Unnecessary by whose measure? The days were judged by the hospital's clock. Nobody asked the people in those beds what the days were to them, or what leaving sooner gave back.</p>
 </article>
 <article class="vt-case">
-<p class="vt-case__answer">Measured what the person lives through, did not ask them</p>
+<p class="vt-case__answer">In part: it measured what people live through, without asking them</p>
 <h3><a href="/signal/2026-06-26-hospital-at-home-preserves-function/">Hospital at home and steps</a></h3>
 <p>A randomised trial at one Danish hospital included 111 adults admitted with acute illness, with a median age of about 64. People with major physical or cognitive impairment were excluded. Those treated at home took about 1,763 more steps in their first 24 hours and rated their satisfaction a little higher (Larsen et al., 2026).</p>
 <p class="vt-case__ask"><strong>What the standard asks.</strong> Steps are something the person lives through, and satisfaction is a verdict on the service. Neither tells you what the time at home was worth to the person. The trial also left out many of the people this publication writes for.</p>
@@ -134,15 +134,15 @@ The people this publication writes about have little time and know it: frail old
 
 The standard puts one question to the evidence: **was the person asked?** It is asked in two places.
 
-**Of every paper.** Research papers in the three domains covered here are scored on [ten written criteria](/method/scoring/). One of them is this question, and it has three answers:
+**Of every study.** Studies in the three domains covered here get [two scores out of ten](/method/scoring/). The second asks whether the paper matters to the person, and this question decides it. It has three answers:
 
 - **The person was asked.** The paper measured the person's own judgement of their life or health: a quality-of-life questionnaire they answered, goals they set, their self-rated health, or an interview with the people receiving the care.
 - **It measured what the person lives through, and did not ask them.** Symptoms, function, survival. Satisfaction with a service counts here and no higher, and so does anything reported on the person's behalf by a relative or a clinician.
 - **System measures only.** Length of stay, readmission, documentation.
 
-Every scored paper shows its answer in words.
+Every scored paper shows its answer in words, and one that asked the person carries a small tail, like speech, on its square.
 
-**Of every claim.** Each claim about what care does, on a domain's evidence page, carries the same question for the evidence behind it: yes, and the result favoured the care; yes, and no benefit was shown; or not measured in the evidence read. A note beside it says what was measured.
+**Of every claim.** Each claim about what care does, on a domain's evidence page, carries the same question for the evidence behind it. The answer is a speech bubble, people's own account of their life or health: it helped; no benefit shown; or none in the evidence read. A note beneath it says what was measured.
 
 Survival is not placed below the person's judgement because it matters less. It is there because it says nothing about what the time held.
 
@@ -154,7 +154,7 @@ This is a different question from how sure we are. Every claim also carries a [c
 
 ## What these answers cannot tell you
 
-- **"Not measured in the evidence read" is not "never measured".** The answers on the claims were made mostly from abstracts, and an abstract often leaves out an outcome the full paper reports. One answer has been found wrong in this way, and another through a misread abstract; both were corrected and are on the [corrections page](/corrections/). Each paper's card says whether it was read in full or from the abstract.
+- **"None in the evidence read" is not "never asked".** The answers on the claims were made mostly from abstracts, and an abstract often leaves out an outcome the full paper reports. One answer has been found wrong in this way, and another through a misread abstract; both were corrected and are on the [corrections page](/corrections/). Each paper's card says whether it was read in full or from the abstract.
 - **The answers are made by AI.** Those on the claims were checked by a second pass that could not see the first, and the more cautious answer stood. Those on the papers are scored twice, separately. No person has checked each one.
 
 ## What was withdrawn in November 2026

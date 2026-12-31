@@ -1,0 +1,43 @@
+{{- /* The corrections page, first section (January 2027): how many articles of each issue needed correcting, and which
+       have an error we know of and have not corrected. Both from data/known_errors.json, which the daily sync writes
+       from the review's own record. Called as {{% %}}, so that its headings reach the "On this page" rail. */ -}}
+{{- with site.Data.known_errors }}
+{{- $wrong := 0 }}{{ $of := 0 }}{{ range where .issues "wrong" "!=" nil }}{{ $wrong = add $wrong .wrong }}{{ $of = add $of .published }}{{ end }}
+{{- $first := (index .issues 0).issue }}
+{{- $list := slice }}{{ range $path, $e := .waiting }}{{ with site.GetPage (printf "/%s" $path) }}{{ $list = $list | append (dict "page" . "date" .Date "found" $e.found "serious" $e.serious) }}{{ end }}{{ end }}
+{{- $all := len (where site.RegularPages "Section" "in" (slice "signal" "synthesis" "monthly")) }}
+{{- $bad := where $list "serious" true }}{{ $rest := where $list "serious" false }}
+
+## How often we are wrong {#how-often}
+
+Every Monday a separate AI reader checks each title, description and paragraph of the latest issue against its sources. Since the issue of {{ (time $first).Format "2 January 2006" }} it has found something to correct in **{{ $wrong }}&nbsp;of&nbsp;{{ $of }}** articles.
+
+<table class="known-errors-n">
+<thead><tr><th scope="col">Issue</th><th scope="col">Articles that needed correcting</th></tr></thead>
+<tbody>
+{{- range first 8 (sort .issues "issue" "desc") }}
+<tr><td>{{ (time .issue).Format "2 January 2006" }}</td><td>{{ if eq .wrong nil }}Not checked{{ else }}{{ .wrong }} of {{ .published }}{{ end }}</td></tr>
+{{- end }}
+</tbody>
+</table>
+
+The true number is higher, because the check misses some. The issue of 18 December 2026 was read twice, the second time by a reader who was not told what the first had found. It found nearly all of the first reader's 44 errors again, and more besides. Of those 44, 13 could have misled a reader about what the evidence shows.
+
+## Errors not yet corrected {#not-yet-corrected}
+
+{{ if $list }}**{{ len $list }}&nbsp;of&nbsp;{{ $all }}** articles {{ if eq (len $list) 1 }}has{{ else }}have{{ end }} an error that we know of and have not corrected yet.{{ with $bad }} In {{ len . }} of them it could mislead a reader about what the evidence shows.{{ end }} Each says so under its title until it is put right. We correct up to six of these a week, those that could mislead first. Until January 2027 the articles did not say so.
+
+<details class="ch-more known-errors">
+<summary>Show {{ if gt (len $list) 1 }}all {{ len $list }}{{ else }}it{{ end }}</summary>
+{{- range $g := slice (dict "t" "Could mislead a reader" "l" $bad) (dict "t" "Others" "l" $rest) }}{{ with $g.l }}
+<p><strong>{{ $g.t }}</strong></p>
+<ul>
+{{- range sort . "date" "desc" }}
+<li><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a> <span>found {{ (time .found).Format "2 January 2006" }}</span></li>
+{{- end }}
+</ul>
+{{- end }}{{ end }}
+</details>
+{{ else }}No article has an error that we know of and have not corrected.
+{{ end }}
+{{- end }}

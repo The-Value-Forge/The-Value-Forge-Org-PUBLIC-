@@ -5,6 +5,8 @@ Canonical source: Drive `PROJECT-intellectual-foundation-v3` (full, population-g
 Companions (Drive): `PROJECT-system-foundation-v2`, `PROJECT-design-rationale-v1`, `VALUE-FORGE-GOVERNANCE-v1`.
 
 > This is the repo-safe, decoupled rendering. The full original is deliberately grounded in a named, specific deprived population and lives in Drive; this copy renders that population generically so the repo stays decoupled and safe to make public. Read this when the work needs grounding — when the system has drifted, or "what good looks like" judgement is being made.
+>
+> **Scope since:** five domains were covered when this was written. Since 6 November 2026 three are: acute frailty, palliative care, and therapies and AHPs. Clinical psychology and OPAT are archived.
 
 ---
 

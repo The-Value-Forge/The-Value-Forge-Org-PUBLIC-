@@ -7,7 +7,7 @@
 {{- $live := partial "domains/list.html" . -}}
 {{- $rank := dict "high" 4 "moderate" 3 "low" 2 "very_low" 1 -}}
 {{- $gname := dict "high" "High" "moderate" "Moderate" "low" "Low" "very_low" "Very low" -}}
-{{- $pa := dict "shown" "Yes, and the result favoured the care" "not_shown" "Yes; no benefit was shown" "unmeasured" "Not measured in the evidence read" -}}
+{{- $V := site.Data.score_words.voice }}{{ $pa := dict "shown" (strings.FirstUpper $V.shown) "not_shown" (strings.FirstUpper $V.not_shown) "unmeasured" (strings.FirstUpper $V.unmeasured) -}}
 {{- $layers := slice "settled" "natural_history" "setting_harms" "experience" "abroad" -}}
 {{- $claims := slice }}{{ $read := 0 }}{{ $acc := 0 -}}
 {{- range $d := $live }}{{ if not $d.archived }}{{ $f := $d.page.Params.foundations }}{{ range $L := $layers }}{{ range $i, $e := index $f $L }}{{ with $e.vat }}{{ $read = add $read 1 }}{{ if eq .accompanied "measured" }}{{ $acc = add $acc 1 }}{{ end -}}
@@ -19,7 +19,7 @@
 {{- $strongnot := slice }}{{ range sort $claims "key" "desc" }}{{ if and (ne .person "shown") (ge (index $rank .conf) 3) }}{{ $strongnot = $strongnot | append . }}{{ end }}{{ end -}}
 {{- $papers := site.Data.evidence_scores.papers | default slice -}}
 {{- $askedp := where $papers "asked" 2 -}}
-{{- $goodp := slice }}{{ range sort $askedp "date" "desc" }}{{ if in (slice "strong" "moderate") .evidence_band }}{{ $goodp = $goodp | append . }}{{ end }}{{ end -}}
+{{- $goodp := slice }}{{ range sort $askedp "date" "desc" }}{{ if in (slice "strong" "moderate") .trust_band }}{{ $goodp = $goodp | append . }}{{ end }}{{ end -}}
 {{- $ls := partial "domains/live-slugs.html" . -}}
 {{- $nsig := 0 }}{{ range where site.RegularPages "Section" "signal" }}{{ if intersect (partial "as-slice.html" .Params.domain) $ls }}{{ $nsig = add $nsig 1 }}{{ end }}{{ end -}}
 <div class="container">
@@ -27,7 +27,7 @@
   {{ partial "page-masthead.html" . }}
 
   <div class="vtc-intro">
-    <p>Each domain's page keeps a list of claims about what care does. New papers are scored on ten written criteria and set beside the claims they bear on.</p>
+    <p>Each domain's page keeps a list of claims about what care does. New papers are given <a href="/method/scoring/">two scores out of ten</a> and set beside the claims they bear on.</p>
     <p>This page puts one question to every claim, the question behind <a href="/method/value-added-time/">value-added time</a>. <strong>A claim clears the bar when the evidence behind it asked the person about their own life or health, and the result favoured the care.</strong> Beside it is a second grade: how sure the evidence makes us. The two are shown side by side and never combined.</p>
   </div>
 
@@ -35,7 +35,7 @@
     <h2 id="vtc-f" class="vtc-h">In numbers</h2>
     <ol class="vtc-steps" role="list">
       <li><span class="vtc-n">{{ $nsig }}</span><span class="vtc-l">Signals published</span><span class="vtc-d">papers and reports in the three domains, read and written up since May 2026</span></li>
-      <li><span class="vtc-n">{{ len $papers }}</span><span class="vtc-l">papers scored</span><span class="vtc-d">against the ten criteria, twice and separately</span></li>
+      <li><span class="vtc-n">{{ len $papers }}</span><span class="vtc-l">papers scored</span><span class="vtc-d">by two readers, each without seeing the other's marks</span></li>
       <li><span class="vtc-n">{{ len $askedp }}</span><span class="vtc-l">asked the person</span><span class="vtc-d">measured the person's own judgement of their life or health</span></li>
       <li><span class="vtc-n">{{ $read }}</span><span class="vtc-l">claims read for it</span><span class="vtc-d">claims about what care does, each asked whether the person was asked</span></li>
       <li class="vtc-steps__end"><span class="vtc-n">{{ len $cleared }}</span><span class="vtc-l">cleared the bar</span><span class="vtc-d">the person was asked, and the result favoured the care</span></li>
@@ -52,18 +52,14 @@
          of domains (withdrawn November 2026). Without script, every claim is
          listed in full below the chart. */ -}}
   {{- $labels := site.Data.vat_labels | default dict -}}
-  {{- $cols := slice "very_low" "low" "moderate" "high" -}}
-  {{- $rows := slice
-        (dict "key" "shown" "head" "Asked, and it helped them" "sub" "The person's own judgement favoured the care")
-        (dict "key" "not_shown" "head" "Asked, no benefit shown" "sub" "The person was asked; nothing favoured the care")
-        (dict "key" "unmeasured" "head" "Not asked" "sub" "In the evidence read, nobody asked the person") -}}
   <section class="vtx" aria-labelledby="vtx-h">
     <h2 id="vtx-h" class="vtx-h">Was the person asked?</h2>
-    <p class="vtm-lede">Every claim in each domain is a tile. The bigger the tile, the surer the evidence: each step up in confidence doubles its size. The colour says whether anyone asked the person, and what they said. Gold is value-added time: the person was asked, and it helped them.</p>
+    <p class="vtm-lede">Every claim in each domain is a tile. The bigger the tile, the surer the evidence: each step up in confidence doubles its size. The colour is people's own account of their life or health, where the evidence has one. Gold is value-added time: by their own account, it helped.</p>
     <ul class="vtm-key" role="list">
-      <li><span class="vtm-sw vtm-sw--shown"></span>Asked, and it helped them</li>
-      <li><span class="vtm-sw vtm-sw--not_shown"></span>Asked, no benefit shown</li>
-      <li><span class="vtm-sw vtm-sw--unmeasured"></span>Not asked, in the evidence read</li>
+      <li><b>{{ $V.name }}</b></li>
+      <li><span class="vtm-sw vtm-sw--shown"></span>{{ $pa.shown }}</li>
+      <li><span class="vtm-sw vtm-sw--not_shown"></span>{{ $pa.not_shown }}</li>
+      <li><span class="vtm-sw vtm-sw--unmeasured"></span>{{ $pa.unmeasured }}</li>
       <li class="vtm-key-size"><span class="vtm-sz vtm-sz--1"></span><span class="vtm-sz vtm-sz--2"></span><span class="vtm-sz vtm-sz--3"></span><span class="vtm-sz vtm-sz--4"></span>Very low to high confidence</li>
     </ul>
     {{- $order := dict "shown" 3 "not_shown" 2 "unmeasured" 1 -}}
@@ -73,9 +69,9 @@
       <h3 class="vtm-dh">{{ $d.name }}</h3>
       <div class="vtm-map">
       {{- range sort $tiles "tk" "desc" }}
-        <button type="button" class="vtx-pill vtm-t vtm-t--{{ .person }} vtm-t--{{ .conf }}" data-dom="{{ lower .code }}" data-claim="{{ lower .id }}" data-g="{{ .person }}" data-w="{{ index (dict "high" 8 "moderate" 4 "low" 2 "very_low" 1) .conf }}" data-sum="{{ index (split .text ". ") 0 | truncate 170 }}" data-ans="{{ index $pa .person }}" data-conf="{{ index $gname .conf }}"{{ if eq .person "shown" }} data-pconf="{{ index $gname .pconf }}"{{ end }} aria-describedby="vtm-pop" aria-controls="vtx-d-{{ lower .id }}">
+        <button type="button" class="vtx-pill vtm-t vtm-t--{{ .person }} vtm-t--{{ .conf }}" data-dom="{{ lower .code }}" data-claim="{{ lower .id }}" data-g="{{ .person }}" data-w="{{ index (dict "high" 8 "moderate" 4 "low" 2 "very_low" 1) .conf }}" data-sum="{{ index (split .text ". ") 0 | truncate 170 }}" data-ans="{{ $V.name }}: {{ index $V .person }}" data-conf="{{ index $gname .conf }}"{{ if eq .person "shown" }} data-pconf="{{ index $gname .pconf }}"{{ end }} aria-describedby="vtm-pop" aria-controls="vtx-d-{{ lower .id }}">
           <span class="vtm-tl">{{ index $labels .id | default (.text | truncate 40) }}</span>
-          <span class="vtm-tc">{{ index $gname .conf }}{{ with partial "evidence/unique-papers.html" (where (site.Data.evidence_scores.readings | default slice) "claim" .id) }}<span class="vtm-new">{{ len . }} new</span>{{ end }}</span>
+          <span class="vtm-tc">{{ partial "marks/use.html" (dict "id" (printf "c-%s" .conf)) }}{{ index $gname .conf }}{{ with partial "evidence/unique-papers.html" (where (site.Data.evidence_scores.readings | default slice) "claim" .id) }}<span class="vtm-new">{{ len . }} new</span>{{ end }}</span>
         </button>
       {{- end }}
       </div>
@@ -124,14 +120,14 @@
         <h3 class="vtx-dt">{{ index $labels .id | default (.text | truncate 60) }}</h3>
         <p class="vtx-dc">{{ .text }}</p>
         <dl class="vtx-dg">
-          <div><dt>Was the person asked?</dt><dd>{{ index $pa .person }}</dd></div>
+          <div><dt>{{ $V.name }}</dt><dd>{{ index $pa .person }}</dd></div>
           {{ if eq .person "shown" }}<div><dt>How sure we are of what they said</dt><dd>{{ index $gname .pconf }}</dd></div>{{ end }}
           <div><dt>How sure we are of the claim</dt><dd>{{ index $gname .conf }}</dd></div>
         </dl>
         {{ with .evidence }}<p class="vtx-built"><b>Built on</b> {{ . | truncate 260 }}</p>{{ end }}
         {{- $since := partial "evidence/unique-papers.html" (sort (where (site.Data.evidence_scores.readings | default slice) "claim" .id) "date" "desc") -}}
-        {{- $tests := slice }}{{ $rest := slice }}{{ range $since }}{{ if eq .relation "bears_on" }}{{ $rest = $rest | append . }}{{ else }}{{ $tests = $tests | append . }}{{ end }}{{ end }}{{ $show := $tests | append $rest -}}
-        {{- $rel := dict "confirms" "Confirms it" "qualifies" "Narrows it" "contradicts" "Contradicts it" "answers_open" "Answers it in part" "bears_on" "About this care" -}}
+        {{- $tests := slice }}{{ $rest := slice }}{{ range $since }}{{ if in (slice "bears_on" "source") .relation }}{{ $rest = $rest | append . }}{{ else }}{{ $tests = $tests | append . }}{{ end }}{{ end }}{{ $show := $tests | append $rest -}}
+        {{- $rel := dict "confirms" "Confirms it" "qualifies" "Narrows it" "contradicts" "Contradicts it" "answers_open" "Answers it in part" "source" "Part of its evidence" "bears_on" "About this care" -}}
         {{- if $since }}
         <div class="vtx-since"><p class="vtx-since-h"><b>Since then</b> {{ len $since }} paper{{ if ne (len $since) 1 }}s{{ end }} published here</p>
           <ul role="list">{{ range first 3 $show }}{{ $sp := site.GetPage (printf "/signal/%s" .slug) }}<li><span class="vtx-rel vtx-rel--{{ .relation }}">{{ index $rel .relation }}</span><a href="{{ with $sp }}{{ .RelPermalink }}{{ else }}/signal/{{ .slug }}/{{ end }}">{{ .title }}</a></li>{{ end }}</ul>
@@ -179,10 +175,10 @@
 
   <section aria-labelledby="vtc-p">
     <h2 id="vtc-p" class="vtc-h">New papers that asked the person</h2>
-    <p class="vtc-lede">Papers scored since May 2026 that measured the person's own judgement and whose evidence was rated strong or moderate. These are papers, not claims: each is a single study read on its own, and it bears on a claim only where its Signal says so.</p>
+    <p class="vtc-lede">Papers scored since May 2026 that measured the person's own judgement and that score 5 or more out of 10 for trust. These are papers, not claims: each is a single study read on its own, and it bears on a claim only where its Signal says so.</p>
     <ul class="vtc-papers" role="list">
     {{- range $goodp }}{{ $sp := site.GetPage (printf "/signal/%s" .slug) }}
-      <li><span class="vtc-pd">{{ (time .date).Format "2 Jan 2006" }}</span><a href="{{ with $sp }}{{ .RelPermalink }}{{ else }}/signal/{{ .slug }}/{{ end }}">{{ .title }}</a><span class="vtc-pb">Evidence {{ .evidence_band }}</span></li>
+      <li><span class="vtc-pd">{{ (time .date).Format "2 Jan 2006" }}</span><a href="{{ with $sp }}{{ .RelPermalink }}{{ else }}/signal/{{ .slug }}/{{ end }}">{{ .title }}</a>{{ partial "marks/paper.html" (dict "r" .) }}</li>
     {{- end }}
     </ul>
   </section>
@@ -191,7 +187,7 @@
     <h2 id="vtc-l" class="vtc-h">What this page cannot tell you</h2>
     <ul>
       <li>It rates evidence, never care, a service or a team, and it does not rank the domains.</li>
-      <li>"Not measured in the evidence read" is not "never measured". Most readings were made from abstracts.</li>
+      <li>"None in the evidence read" is not "never asked". Most readings were made from abstracts.</li>
       <li>The readings are made by AI under <a href="/method/scoring/">published rules</a>. No person has checked each one, and corrections are on the <a href="/corrections/">corrections page</a>.</li>
     </ul>
   </section>

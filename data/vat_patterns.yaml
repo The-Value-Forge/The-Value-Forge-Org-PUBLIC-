@@ -7,18 +7,8 @@
 # This file is repo-owned (hand-edited). It deliberately does NOT live in
 # data/patterns.json, which is pipeline-owned and must never be hand-edited.
 #
-# VF-P1 seeded 5 Jul 2026 on the reasoning that "earlier specialist input →
-# better outcomes" converts waiting into value-added patient time.
-#
-# FOR THE EDITOR'S DECISION (28 Oct 2026): that reasoning predates the
-# definition (docs/method/VALUE-ADDED-TIME.md). VF-P1 is now three claims: care
-# from the start of an admission (moderate), long delays harm (low), and moving
-# the same input earlier (very low, not shown). Its VAT readings, in
-# data/pattern_grades.yaml, show no person-judged outcome measured at moderate
-# confidence or better. The designation still fits the delay claim — waiting is
-# time the care takes from the person, the cost side of the standard — but the
-# original rationale (earlier is better) is the part the evidence no longer
-# supports. The id is left in place: designation is editorial, not computed.
-# Remove or add ids as the editorial judgement changes.
-ids:
-  - VF-P1
+# VF-P1 carried the tag from 5 July 2026 on the reasoning that earlier specialist
+# input turns waiting into value-added time. It came off with January 2027's site
+# edit: no study behind it shows that the person was asked and was better for it,
+# which is what gold means on this site (content/method/reading.md).
+ids: []

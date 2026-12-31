@@ -13,18 +13,6 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-# googleapiclient isn't needed for the pure functions; stub the imports so the
-# module loads in environments without the Drive client installed.
-import types
-for mod in ("google", "google.oauth2", "google.oauth2.service_account",
-            "googleapiclient", "googleapiclient.discovery", "googleapiclient.http"):
-    sys.modules.setdefault(mod, types.ModuleType(mod))
-sys.modules["google.oauth2"].service_account = sys.modules["google.oauth2.service_account"]
-for name, attr in (("googleapiclient.discovery", "build"),
-                   ("googleapiclient.http", "MediaIoBaseDownload"),
-                   ("google.oauth2.service_account", "Credentials")):
-    setattr(sys.modules[name], attr, object)
-
 from drive_sync import (  # noqa: E402
     merge_patterns_delta,
     reference_warnings,
@@ -190,17 +178,17 @@ def test_a_discard_is_held_until_its_sources_are_read():
     """VF-P6 was discarded on 19 December 2026 with two sources unread."""
     was = _p1(CURRENT)
     for grades, says in (({}, "no grade card"),
-                         ({"VF-P1": {"status": "provisional", "evidence": {"unverified": 0}}}, "says provisional"),
-                         ({"VF-P1": {"status": "discarded", "evidence": {"unverified": 2}}}, "counts 2"),
-                         ({"VF-P1": {"status": "discarded", "evidence": {}}}, "counts None")):
+                         ({"VF-P1": {"status": "provisional", "unread": []}}, "says provisional"),
+                         ({"VF-P1": {"status": "discarded", "unread": [{"name": "a"}, {"name": "b"}]}}, "lists 2"),
+                         ({"VF-P1": {"status": "discarded", "evidence": {}}}, "does not say")):
         merged, errors, warnings = merge_patterns_delta(CURRENT, _discard(), "2026-08", grades)
         assert _p1(merged) == was, (says, _p1(merged))
         assert errors == [] and any("VF-P1" in w and says in w for w in warnings), (says, warnings)
 
 
 def test_a_discard_its_grade_card_supports_goes_through():
-    for evidence in ({"unverified": 0}, {"unverified": 1, "favours_opposite": True}):
-        grades = {"VF-P1": {"status": "discarded", "evidence": evidence}}
+    for card in ({"unread": []}, {"unread": [{"name": "a"}], "evidence": {"favours_opposite": True}}):
+        grades = {"VF-P1": {"status": "discarded", **card}}
         merged, errors, warnings = merge_patterns_delta(CURRENT, _discard(), "2026-08", grades)
         assert _p1(merged)["status"] == "discarded" and _p1(merged)["history"][-1]["date"] == "2026-08"
         assert errors == [] and warnings == [], warnings
@@ -225,7 +213,7 @@ def test_a_discard_already_on_the_record_survives_the_replay_of_every_delta():
     entry was typed a month early, so the first replay moves it to the delta's own
     month (23 December 2026) and the next changes nothing."""
     done, _, _ = merge_patterns_delta(CURRENT, _discard("2026-08"), "2026-08",
-                                      {"VF-P1": {"status": "discarded", "evidence": {"unverified": 0}}})
+                                      {"VF-P1": {"status": "discarded", "unread": []}})
     was_provisional = {"patterns": [{"id": "VF-P1", "status": "provisional", "history": []}]}
     out, _, _ = merge_patterns_delta(done, was_provisional, "2026-08", {})
     out, _, warnings = merge_patterns_delta(out, _discard("2026-08"), "2026-09", {})
@@ -265,6 +253,36 @@ def test_a_history_filed_a_month_early_repairs_itself_once():
     assert [h["date"] for h in _p1(out)["history"]] == ["2026-06", "2026-07", "2026-11"]
     again, _, warnings = merge_patterns_delta(out, november, "2026-11", {})
     assert again == out and not any("filed" in w for w in warnings), warnings
+
+
+def test_a_pattern_new_in_a_misdated_delta_first_appeared_in_the_deltas_month():
+    """VF-P19 and VF-P20 came in with November 2026's review and were shown as on
+    the register since October. The delta still says October, every day."""
+    new = {"id": "VF-P19", "title": "New", "status": "provisional", "first_appeared": "2026-10",
+           "history": [_entry("2026-10", "New this month.")]}
+    november = {"patterns": [new]}
+    held = json.loads(json.dumps(CURRENT))  # as the first sync after 23 December left it
+    held["patterns"].append(dict(json.loads(json.dumps(new)), history=[_entry("2026-11", "New this month.")]))
+    for start in (CURRENT, held):
+        out, errors, _ = merge_patterns_delta(start, november, "2026-11", {})
+        p = next(p for p in out["patterns"] if p["id"] == "VF-P19")
+        assert errors == [] and (p["first_appeared"], [h["date"] for h in p["history"]]) == ("2026-11", ["2026-11"]), p
+        again, errors, warnings = merge_patterns_delta(out, november, "2026-11", {})
+        assert again == out and errors == [] and not any("filed" in w for w in warnings), (errors, warnings)
+    assert new["first_appeared"] == "2026-10", "the delta itself must not be changed"
+
+
+def test_a_pattern_with_an_entry_of_its_own_for_that_month_keeps_its_first_month():
+    """VF-P16 to VF-P18 really did come in with October's review."""
+    october = {"patterns": [{"id": "VF-P16", "title": "October's", "status": "provisional", "first_appeared": "2026-10",
+                             "history": [_entry("2026-10", "October's reading.")]}]}
+    november = {"patterns": [{"id": "VF-P16", "first_appeared": "2026-10", "history": [_entry("2026-10", "November's.")]}]}
+    out, _, _ = merge_patterns_delta(CURRENT, october, "2026-10", {})
+    out, errors, _ = merge_patterns_delta(out, november, "2026-11", {})
+    p = next(p for p in out["patterns"] if p["id"] == "VF-P16")
+    assert errors == [] and p["first_appeared"] == "2026-10" and [h["date"] for h in p["history"]] == ["2026-10", "2026-11"], p
+    _, errors, _ = merge_patterns_delta(out, {"patterns": [dict(p, first_appeared="2026-11")]}, "2026-12", {})
+    assert any("immutable" in e for e in errors), "any other change of the first month is still refused"
 
 
 def test_a_corrected_entry_is_never_put_back_by_the_replay():
@@ -667,6 +685,74 @@ def test_size_guard_is_wired_into_the_sync_loop():
     assert "check_artefact_size(name, data)" in src, "the size guard is not called"
     assert "integrity_errors.extend(size_errors)" in src, \
         "a stub monthly must reach the red-failing path, not the warnings block"
+
+
+def _card(**over):
+    c = {"claim": "What the evidence supports.", "starting": [{"d": "D01", "v": "qualifies", "note": "n"}],
+         "evidence": {"fitting": 2, "not_testing": 1, "recognition": 0, "span_earned": ["D01"]},
+         "unread": [], "disproof": "A trial finding otherwise.", "finding": "Two trials agree."}
+    return dict(c, **over)
+
+
+def _january(**over):
+    reg = {"patterns": [{"id": "VF-P1", "title": "Old", "status": "provisional", "confidence": "low",
+                         "first_appeared": "2026-06", "domains": ["D01"],
+                         "history": [{"date": "2026-12", "status": "provisional", "note": "n"}]}]}
+    hand = {"VF-P1": {"status": "qualified", "graded_through": "2026-12", "searched": "2026-12-25",
+                      "unread": [{"name": "A report"}, {"name": "A paper", "pmid": "1"}]}}
+    p = dict({"id": "VF-P1", "title": "New", "status": "qualified",
+              "history": [{"date": "2027-01", "status": over.get("status", "qualified"), "note": "n",
+                           "references": [{"pmid": "2"}]}]}, **over)
+    delta = {"generated": "2027-01-09", "patterns": [p]}
+    once, e1, w1 = merge_patterns_delta(reg, delta, "2027-01", hand)
+    twice, _, _ = merge_patterns_delta(once, delta, "2027-01", hand)
+    assert once == twice, "replaying the delta changed the register"
+    return once["patterns"][0], w1
+
+
+def test_the_monthlys_card_reaches_the_register():
+    p, warns = _january(card=_card(), vat=[{"claim": "a", "confidence": "low"}, {"claim": "b", "confidence": "moderate"}])
+    c = p["card"]
+    assert p["title"] == "New" and not warns, warns
+    assert (c["status"], c["confidence"], c["graded_through"], c["graded"]) == ("qualified", "low", "2027-01", "2027-01-09")
+    assert c["searched"] == "2026-12-25", "the date we last looked was lost"
+    assert [x["text"] for x in c["claims"]] == ["a", "b"]
+
+
+def test_a_missing_or_broken_card_is_reported_and_not_used():
+    p, warns = _january()
+    assert "card" not in p and any("no grade card" in w for w in warns), warns
+    for bad in ({"claim": ""}, {"evidence": {"fitting": "two"}}, {"unread": None}, {"searched": "last week"},
+                {"starting": [{"d": "D01", "v": "agrees"}]}):
+        p, warns = _january(card=_card(**bad))
+        assert "card" not in p and any("cannot be used" in w for w in warns), (bad, warns)
+
+
+def test_a_discard_needs_a_card_that_accounts_for_every_unread_source():
+    none_fit = {"fitting": 0, "not_testing": 3, "recognition": 0, "span_earned": []}
+    p, _ = _january(status="discarded", card=_card(evidence=none_fit))
+    assert p["status"] == "provisional" and "card" not in p, "unread sources left out, and it was discarded"
+    read = [{"name": "A report"}, {"name": "A paper", "pmid": "1"}]
+    p, _ = _january(status="discarded", card=_card(evidence=none_fit, read_now=read))
+    assert p["status"] == "discarded" and p["card"]["status"] == "discarded"
+    p, _ = _january(status="discarded", card=_card(read_now=read))
+    assert p["status"] == "provisional", "a source fits, and it was discarded"
+
+
+def test_the_week_waits_for_its_check_and_never_past_six():
+    import datetime as dt
+    from drive_sync import waits_for_check
+    sat = lambda h: dt.datetime(2027, 1, 9, h, 30, tzinfo=dt.timezone.utc)
+    draft = {"synthesis--2027-01-08-week-ending-8-january.md", "signal--2027-01-08-x.md"}
+    assert waits_for_check(draft, [], sat(12)), "an unchecked week was published"
+    assert not waits_for_check(draft | {"checked-2027-01-08.json"}, [], sat(12)), "a checked week was held"
+    assert waits_for_check(draft | {"checked-2027-01-01.json"}, [], sat(12)), "last week's check let this week through"
+    assert not waits_for_check(draft, [], sat(18)), "it waited past six"
+    assert not waits_for_check(draft, [], sat(12) + dt.timedelta(days=1)), "it waited on a Sunday"
+    assert not waits_for_check(draft, ["2027-01-08-week-ending-8-january.md"], sat(12)), "it held a published week"
+    assert not waits_for_check(set(), [], sat(12))
+    assert not waits_for_check({"synthesis--2027-01-01-week-ending-1-january.md"}, [],
+                               sat(12) - dt.timedelta(days=7)), "it waited before there was a check"
 
 
 if __name__ == "__main__":

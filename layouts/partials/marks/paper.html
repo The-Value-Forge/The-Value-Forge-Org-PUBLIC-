@@ -1,0 +1,13 @@
+{{- /* A paper: a square holding how far it can be trusted, out of ten. Solid, both readers read the whole paper; outlined,
+       they read its abstract. A tail, like a speech bubble's: the study asked the person. Teal, it came in the latest
+       week; red, it contradicts the claim. Context: dict "r" (a row of data/evidence_scores.json), optional "link" (true: the square
+       opens the paper's review), "does" (a relation: its sign and words are added), "new" (true), "size" (m, a little larger). */ -}}
+{{- $r := .r }}{{ $full := eq (int $r.read) 2 }}{{ $asked := eq (int $r.asked) 2 }}{{ $new := .new | default false }}{{ $does := .does | default "" -}}
+{{- $rel := index site.Data.score_words.relations $does | default dict -}}
+{{- $say := printf "Trust %d of 10, read %s%s%s" (int $r.trust) (cond $full "in full" "from its abstract") (cond $asked ", asked the person" "") (cond $new ", new this week" "") -}}
+{{- $cls := printf "mp%s%s%s%s%s" (cond $full " mp--full" "") (cond $asked " mp--asked" "") (cond (eq $does "contradicts") " mp--against" "") (cond $new " mp--new" "") (cond (eq (.size | default "") "m") " mp--m" "") -}}
+{{- if .link -}}
+<a class="{{ $cls }}" href="/signal/{{ $r.slug }}/" title="{{ (time $r.date).Format "2 Jan 2006" }}{{ with $rel.word }} · {{ . }}{{ end }} · {{ $say }} · {{ $r.title }}"><span aria-hidden="true">{{ int $r.trust }}</span><span class="sr-only">{{ $r.title }}. {{ with $rel.word }}{{ . }}. {{ end }}{{ $say }}.</span></a>
+{{- else -}}
+<span class="{{ $cls }}"><span aria-hidden="true">{{ int $r.trust }}</span><span class="sr-only">{{ $say }}. </span></span>
+{{- end -}}

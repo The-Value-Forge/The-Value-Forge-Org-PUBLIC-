@@ -1,0 +1,16 @@
+{{- /* The papers on one claim sorted into months, for evidence/lane.html. Takes a dict: papers (the readings for this
+       claim), decisions (from claim-decisions.html), months (a slice of dicts: key, name, full, pre, before), ruled
+       ("claim|slug" for each paper a decision has named). Returns a dict: rows (one per month: m, the month; a, papers
+       that test the claim; b, papers about the same care that don't; d, decisions; wait, true while a paper waits for
+       one) and up (the most testing papers in any month, which sets how high the line sits). */ -}}
+{{- $rel := site.Data.score_words.relations }}{{ $ruled := .ruled | default slice }}{{ $decs := .decisions -}}
+{{- $all := partial "evidence/unique-papers.html" (sort (.papers | default slice) "date") }}{{ $rows := slice }}{{ $up := 0 -}}
+{{- range $m := .months }}{{ $a := slice }}{{ $b := slice }}{{ $d := slice }}{{ $wait := false -}}
+  {{- range $all }}{{ $k := substr .date 0 7 }}{{ if or (eq $k $m.key) (and $m.before (lt $k $m.key)) -}}
+    {{- if (index $rel .relation).tests }}{{ $a = $a | append . }}{{ if and (ne .relation "confirms") (not (in $ruled (printf "%s|%s" .claim .slug))) }}{{ $wait = true }}{{ end }}{{ else }}{{ $b = $b | append . }}{{ end -}}
+  {{- end }}{{ end -}}
+  {{- range $decs }}{{ $k := substr .date 0 7 }}{{ if or (eq $k $m.key) (and $m.before (lt $k $m.key)) }}{{ $d = $d | append . }}{{ end }}{{ end -}}
+  {{- if gt (len $a) $up }}{{ $up = len $a }}{{ end -}}
+  {{- $rows = $rows | append (dict "m" $m "a" $a "b" $b "d" $d "wait" $wait) -}}
+{{- end -}}
+{{- return (dict "rows" $rows "up" $up) -}}

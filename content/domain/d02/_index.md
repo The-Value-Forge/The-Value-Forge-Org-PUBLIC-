@@ -4,7 +4,7 @@ domain_code: D02
 description: Collaborative care and psychological therapy improve depression in physical illness and later life; antidepressants alone help the oldest little; treating the mind has not been shown to lengthen life; older people are referred at a fraction of their need
 archived:
   since: "2026-11"
-  note: "Not covered from November 2026, when this publication narrowed to acute frailty, palliative care and therapies. The assessment and evidence below are kept as they stood in October 2026 and will not be re-assessed, but an error found in them is still corrected and listed on the corrections page. Like the other domains, its evidence was read mostly from abstracts and guidelines; unlike them, it will not be re-read against full papers, so an outcome a study reported only in its full text may be recorded here as not measured. Until the pipeline is rebuilt, new Signals in this field may still be published and listed below."
+  note: "Not covered from November 2026, when this publication narrowed to acute frailty, palliative care and therapies. The assessment and evidence below are kept as they stood in October 2026 and will not be re-assessed, but an error found in them is still corrected and listed on the corrections page. Like the other domains, its evidence was read mostly from abstracts and guidelines; unlike them, it will not be re-read against full papers, so an outcome a study reported only in its full text may be recorded here as not measured. The last Signal in this field was published on 13 November 2026."
 assessment:
   version: 3
   assessed: '2026-10-21'
@@ -778,13 +778,6 @@ sources:
     detail: "350:h638"
     pmid: "25687344"
     doi: "10.1136/bmj.h638"
-  - authors: "Coventry PA"
-    title: "Author's reply to Sharpe"
-    container: "BMJ"
-    year: 2015
-    detail: "350:h1288"
-    pmid: "25757466"
-    doi: "10.1136/bmj.h1288"
   - authors: "Camacho EM, Ntais D, Coventry P, et al."
     title: "Long-term cost-effectiveness of collaborative care (vs usual care) for people with depression and comorbid diabetes or cardiovascular disease: a Markov model informed by the COINCIDE randomised controlled trial"
     container: "BMJ Open"
@@ -821,6 +814,48 @@ sources:
     container: "NICE"
     year: 2018
     url: "https://www.nice.org.uk/guidance/ng97"
+  - authors: "Licht-Strunk E, van der Windt DA, van Marwijk HW, et al."
+    title: "The prognosis of depression in older patients in general practice and the community. A systematic review"
+    container: "Family practice"
+    year: 2007
+    detail: "24(2):168-80"
+    pmid: "17237495"
+    doi: "10.1093/fampra/cml071"
+  - authors: "Sami MB, Nilforooshan R"
+    title: "The natural course of anxiety disorders in the elderly: a systematic review of longitudinal trials"
+    container: "International psychogeriatrics"
+    year: 2015
+    detail: "27(7):1061-9"
+    pmid: "25192470"
+    doi: "10.1017/S1041610214001847"
+  - authors: "Allida S, Cox KL, Hsieh CF, et al."
+    title: "Pharmacological, psychological, and non-invasive brain stimulation interventions for treating depression after stroke"
+    container: "The Cochrane database of systematic reviews"
+    year: 2020
+    detail: "1(1):CD003437"
+    pmid: "31989584"
+    doi: "10.1002/14651858.CD003437.pub4"
+  - authors: "Cuijpers P, Harrer M, Miguel C, et al."
+    title: "Five decades of research on psychological treatments of depression: A historical and meta-analytic overview"
+    container: "The American psychologist"
+    year: 2025
+    detail: "80(3):297-310"
+    pmid: "37971844"
+    doi: "10.1037/amp0001250"
+  - authors: "Williams ACC, Fisher E, Hearn L, et al."
+    title: "Psychological therapies for the management of chronic pain (excluding headache) in adults"
+    container: "The Cochrane database of systematic reviews"
+    year: 2020
+    detail: "8(8):CD007407"
+    pmid: "32794606"
+    doi: "10.1002/14651858.CD007407.pub4"
+  - authors: "Burke A, Bachmann M, Jones CEL, et al."
+    title: "Recovery, completion and further referral after Improving Access to Psychological Therapies in Norfolk and Waveney"
+    container: "BJPsych open"
+    year: 2025
+    detail: "11(4):e140"
+    pmid: "40620069"
+    doi: "10.1192/bjo.2025.10045"
 ---
 
 ## The standing claim

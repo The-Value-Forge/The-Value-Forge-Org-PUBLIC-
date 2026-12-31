@@ -1,0 +1,13 @@
+{{- /* The patterns an article feeds: the automatic inverse of the register's provenance.
+       A pattern claims this article when the article's slug appears in any of its
+       history entries' `supporting` arrays (v3.5+ structured provenance), or, for the
+       record before that, when the article's body names the id. Context: the Page.
+       Returns a slice of patterns. */ -}}
+{{- $slug := "" }}{{ with .File }}{{ $slug = .ContentBaseName }}{{ else }}{{ $slug = .Title | urlize }}{{ end -}}
+{{- $raw := .RawContent }}{{ $out := slice -}}
+{{- range site.Data.patterns.patterns | default slice }}{{ $hit := false -}}
+  {{- range .history }}{{ range .supporting }}{{ if eq . $slug }}{{ $hit = true }}{{ end }}{{ end }}{{ end -}}
+  {{- if not $hit }}{{ if findRE (printf `%s\b` .id) $raw 1 }}{{ $hit = true }}{{ end }}{{ end -}}
+  {{- if $hit }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

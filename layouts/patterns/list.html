@@ -36,9 +36,9 @@
     {{- range $fp := $pats }}{{ with $fp.history }}{{ if eq (lower (index . 0).status) "established" }}{{ $founding = $founding | append $fp.id }}{{ end }}{{ end }}{{ end -}}
     {{- with $founding }}
     <div class="lifecycle-notes">
-    <p class="lifecycle-founding"><b>Before these rules.</b> The register's first {{ len . }} patterns were recorded in June 2026 as established on entry, before the promotion tests were written in July. They are marked <span class="ledger-founding">Founding</span> below. Since then every new pattern has entered as provisional.</p>
+    <p class="lifecycle-founding"><b>Before these rules.</b> The register's first {{ len . }} patterns were recorded in June 2026 as established on entry, before the promotion tests were written in July. They are marked <span class="ledger-founding">Founding</span> below. Since then every new pattern has entered as provisional or emerging.</p>
     {{- with site.Data.pattern_grades }}
-    <p class="lifecycle-founding"><b>Re-graded {{ (time .graded).Format "January 2006" }}.</b> Every pattern was graded against <a href="/patterns/grading/">written rules</a> by two independent passes, which agreed on {{ .agreement.status }} statuses. Where the pipeline's register has not yet caught up, the statuses below are the re-graded ones, and each pattern's page says what changed. The register itself moves at its next monthly review.</p>
+    <p class="lifecycle-founding"><b>Re-graded {{ (time .graded).Format "January 2006" }}.</b> The 18 patterns then on the register were graded against <a href="/patterns/grading/">written rules</a> by two independent passes, which agreed on {{ .agreement.status }} statuses. {{ $again := slice }}{{ range $k, $v := .patterns }}{{ if $v.graded }}{{ $again = $again | append $k }}{{ end }}{{ end }}{{ with $again }}Since then {{ len . }} have been graded again, by one reader and then the review panel. {{ end }}Where a monthly review has graded a pattern since its last grade here, the review's status is the one shown. Each pattern's page says which.</p>
     {{- end }}
     <p class="lifecycle-founding"><b>What a grade means.</b> Confidence measures how certain the evidence we have assessed makes each claim as worded: the pattern's own sources and the settled evidence for its domains, not the whole literature. Low means unproven, not implausible; where a claim is strong in principle but thin in trials, its parts are graded apart. <a href="/patterns/grading/#what-a-confidence-grade-does-and-does-not-mean">More →</a></p>
     </div>
@@ -62,7 +62,7 @@
     {{ len $pats }} patterns · Register as of {{ $reg.intelligence_window }} · Generated {{ $reg.generated }} · <a href="/patterns/grading/">How we grade →</a> · <a href="/patterns/timeline/">The evidence timeline →</a>
   </p>
 
-  {{ partial "patterns/trajectory-key.html" (dict "open" true) }}
+  {{ partial "patterns/trajectory-key.html" (dict) }}
 
   <div class="patreg-groups" data-pagefind-body>
     {{- /* Strongest standing first, then the downgrades a reader most needs to
@@ -105,7 +105,7 @@
                      carried here again so that one fetch still holds the record. */}}
               {{ with $p.history }}<details class="ledger-history"><summary>The record, {{ len . }} entr{{ if eq (len .) 1 }}y{{ else }}ies{{ end }}</summary><ol role="list">
                 {{- range . }}<li><span class="ledger-history-when">{{ .date }} · {{ lower .status }}</span> {{ .note }}</li>{{ end }}
-                {{- with $p.grade }}{{ if $p.grade_current }}<li><span class="ledger-history-when">{{ substr site.Data.pattern_grades.graded 0 7 }} · re-graded {{ .status }}, {{ replace .confidence "_" " " }} confidence</span> {{ .claim }}</li>{{ end }}{{ end }}
+                {{- with $p.grade }}{{ if $p.grade_current }}<li><span class="ledger-history-when">{{ substr (.graded | default site.Data.pattern_grades.graded) 0 7 }} · re-graded {{ .status }}, {{ replace .confidence "_" " " }} confidence</span> {{ .claim }}</li>{{ end }}{{ end }}
               </ol></details>{{ end }}
             </th>
             <td class="ledger-span" aria-label="Spans {{ delimit $p.domains ", " }}">

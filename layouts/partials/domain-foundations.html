@@ -3,9 +3,9 @@
 
        Layout, the template for every domain:
          1. the reading, always visible;
-         2. the evidence map: one row per layer, one cell per entry, the cell
-            carrying that entry's confidence as a letter AND a fill, so colour is
-            never the only signal; every cell links to its entry;
+         2. the evidence map: one row per layer, one circle per entry, filled to
+            that entry's confidence (the claim's mark, marks/sprite.html); every
+            circle links to its entry;
          3. each layer as a closed <details> whose summary states its count and
             confidence spread, so a closed page still says what is in it. The
             first-principles register opens by default: it is what a reader who
@@ -23,7 +23,6 @@
       "setting_harms" "Setting harms" "settled" "What works" "experience" "Experience"
       "standards" "Standards" "abroad" "Abroad" "open" "Open" -}}
 {{- $order := slice "first_principles" "natural_history" "setting_harms" "settled" "experience" "standards" "abroad" "open" -}}
-{{- $letter := dict "high" "H" "moderate" "M" "low" "L" "very_low" "VL" -}}
 {{- $cname := dict "high" "High" "moderate" "Moderate" "low" "Low" "very_low" "Very low" -}}
 <section class="dfound" aria-labelledby="dfound-title">
   <header class="dfound-head">
@@ -35,7 +34,7 @@
 
   {{- /* The evidence map. */}}
   <figure class="dmap" aria-labelledby="dmap-cap">
-    <figcaption id="dmap-cap" class="dmap-cap">Evidence map <span class="dmap-cap-note">one cell per entry, lettered by confidence; select a cell to open it</span></figcaption>
+    <figcaption id="dmap-cap" class="dmap-cap">Evidence map <span class="dmap-cap-note">one circle per entry, filled to show how sure we are; select one to open it</span></figcaption>
     <ol class="dmap-rows" role="list">
       {{- range $key := $order }}{{ with index $f $key }}
       <li class="dmap-row">
@@ -43,23 +42,21 @@
         <span class="dmap-cells">
           {{- if eq $key "first_principles" }}
             {{- range $i, $row := . }}{{ range $j, $p := $row.parts }}
-            <a class="dmap-cell dmap-cell--{{ $p.confidence }}" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $row.belief }} — {{ index $cname $p.confidence }} confidence"><span aria-hidden="true">{{ index $letter $p.confidence }}</span><span class="sr-only">{{ $row.belief }}, part {{ add $j 1 }}: {{ index $cname $p.confidence }} confidence</span></a>
+            <a class="dmap-cell" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $row.belief }} — {{ index $cname $p.confidence }} confidence">{{ partial "marks/use.html" (dict "id" (printf "c-%s" $p.confidence)) }}<span class="sr-only">{{ $row.belief }}, part {{ add $j 1 }}: {{ index $cname $p.confidence }} confidence</span></a>
             {{- end }}{{ end }}
           {{- else if eq $key "standards" }}
-            {{- range $i, $e := . }}
-            <a class="dmap-cell dmap-cell--std" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $e.name }}"><span aria-hidden="true">S</span><span class="sr-only">Standard: {{ $e.name }}</span></a>
-            {{- end }}
+            <a class="dmap-std" href="#fnd-{{ $key }}">{{ len . }} standards, each with a standing rather than a grade</a>
           {{- else }}
             {{- range $i, $e := . }}
             {{- $label := $e.claim | default $e.question | default $e.finding -}}
-            <a class="dmap-cell dmap-cell--{{ $e.confidence }}" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $label | truncate 140 }} — {{ index $cname $e.confidence }} confidence"><span aria-hidden="true">{{ index $letter $e.confidence }}</span><span class="sr-only">{{ $label | truncate 140 }}: {{ index $cname $e.confidence }} confidence</span></a>
+            <a class="dmap-cell" href="#fnd-{{ $key }}-{{ $i }}" title="{{ $label | truncate 140 }} — {{ index $cname $e.confidence }} confidence">{{ partial "marks/use.html" (dict "id" (printf "c-%s" $e.confidence)) }}<span class="sr-only">{{ $label | truncate 140 }}: {{ index $cname $e.confidence }} confidence</span></a>
             {{- end }}
           {{- end }}
         </span>
       </li>
       {{- end }}{{ end }}
     </ol>
-    <p class="dmap-key" aria-hidden="true"><span class="dmap-cell dmap-cell--high">H</span> high <span class="dmap-cell dmap-cell--moderate">M</span> moderate <span class="dmap-cell dmap-cell--low">L</span> low <span class="dmap-cell dmap-cell--very_low">VL</span> very low <span class="dmap-cell dmap-cell--std">S</span> standard, which carries a standing rather than a grade</p>
+    <p class="dmap-key" aria-hidden="true">{{ range $k := slice "high" "moderate" "low" "very_low" }}<span>{{ partial "marks/use.html" (dict "id" (printf "c-%s" $k)) }}{{ index $cname $k }}</span>{{ end }}</p>
   </figure>
 
   {{- range $key := $order }}{{ with index $f $key }}

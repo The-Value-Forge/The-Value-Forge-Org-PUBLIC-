@@ -112,6 +112,10 @@ foundations:
       claim: "Comprehensive geriatric assessment for older people in hospital, on a geriatric ward or by a mobile team, makes it more likely they are alive and in their own home 3 to 12 months later (about 60 in 100 against 56 in 100), because fewer move into a care home; it does not change mortality or dependence, and may cost slightly more. Most trials of this outcome began assessment after the first 72 hours, so they show that assessment works, not that it must start at the front door."
       claim_type: effect
       confidence: high
+      confidence_history:
+        - date: "2026-11-21"
+          confidence: high
+          note: "Reworded to match its source. It said assessment \"started on admission\"; most trials of living at home began it after the first 72 hours. Confidence unchanged."
       outcome: "Alive and at home (neither dead nor in a care home)"
       evidence: "Cochrane review, 29 trials in nine mostly high-income countries, 13,766 people; living at home from 16 trials, 6,799 people, high certainty (Ellis et al., 2017)"
       pmids: ["28898390"]
@@ -144,6 +148,10 @@ foundations:
       claim: "Multicomponent non-drug delirium prevention probably reduces new delirium in hospitalised adults outside intensive care by about two fifths, from 18% to 11%, in medical and surgical wards alike; no trial measured frailty. It probably makes little or no difference to mortality."
       claim_type: effect
       confidence: moderate
+      confidence_history:
+        - date: "2026-11-21"
+          confidence: moderate
+          note: "Reworded to match its source: from \"cuts\" delirium to \"probably reduces\" it, in hospitalised adults outside intensive care, with little or no difference to mortality. Confidence unchanged."
       outcome: "Delirium"
       evidence: "Cochrane review of 22 trials; the delirium figure pools the 14 trials of multicomponent prevention, 3,693 adults, moderate certainty because no trial could be blinded; inpatient mortality from 10 trials, low certainty (Burton et al., 2021)"
       pmids: ["34826144"]
@@ -160,6 +168,10 @@ foundations:
       claim: "Structured exercise from the first days of an acute stay, in people with a mean age of 87, reverses the loss of function that usual care produces. The authors saw no adverse effects of the exercise itself; new delirium and falls were commoner in the exercise group, though neither difference was statistically significant."
       claim_type: effect
       confidence: moderate
+      confidence_history:
+        - date: "2026-11-07"
+          confidence: moderate
+          note: "Reworded to match its source. It said the exercise had \"no adverse effects\"; it now adds that new delirium and falls were commoner in the exercise group, though neither difference was statistically significant. Confidence unchanged."
       outcome: "Function"
       evidence: "One randomised trial, single centre, 370 people (Martínez-Velilla et al., 2019)"
       pmids: ["30419096"]
@@ -336,7 +348,7 @@ foundations:
       year: 2022
       status: "Annual one-day national audit"
       asks: "Benchmarks time to initial assessment (4 hours) and to consultant review."
-      measured: "In 2022, 90% of 152 hospitals said they used a validated frailty tool, but only 45% of 3,604 patients aged 70 and over were assessed with one. Frail patients were less likely to be seen within 4 hours or reviewed by a consultant in time. Assessment by an acute frailty service went with more same-day discharge (odds ratio 1.55)."
+      measured: "In 2022, 117 hospitals, 90% of those that answered, said they used a validated frailty tool, but only 45% of 3,604 patients aged 70 and over were assessed with one. Frail patients were less likely to be seen within 4 hours or reviewed by a consultant in time. Among the 2,142 patients with features of frailty, assessment by an acute frailty service went with more same-day discharge (odds ratio 1.55); the services may have seen the people more likely to go home."
       evidence: "A process audit. The gap it measures, between policy on paper and assessment at the bedside, is the finding."
       pmids: ["39014306", "38192597"]
     - name: "National Hip Fracture Database and Best Practice Tariff"
@@ -977,12 +989,6 @@ sources:
     year: 2017
     detail: "9:CD006211"
     pmid: "28898390"
-  - authors: "Ellis G, Whitehead MA, Robinson D, O'Neill D, Langhorne P"
-    title: "Comprehensive geriatric assessment for older adults admitted to hospital: meta-analysis of randomised controlled trials"
-    container: "BMJ"
-    year: 2011
-    detail: "343:d6553"
-    pmid: "22034146"
   - authors: "Baztán JJ, Suárez-García FM, López-Arrieta J, et al."
     title: "Effectiveness of acute geriatric units on functional decline, living at home, and case fatality among older patients admitted to hospital for acute medical disorders: meta-analysis"
     container: "BMJ (Clinical research ed.)"
@@ -1039,7 +1045,7 @@ sources:
     detail: "2(2):CD000313"
     pmid: "35199849"
     doi: "10.1002/14651858.CD000313.pub6"
-  - authors: "Prescott M, Collinson M, Forster A, Clegg A, et al."
+  - authors: "Prescott M, Collinson M, Hall AJ, et al."
     title: "Home-based extended rehabilitation for older people with frailty (HERO): a multicentre randomised controlled trial"
     container: "Health Technology Assessment"
     year: 2026
@@ -1223,7 +1229,7 @@ The content of these standards is evidence-based: it is the CGA, unit-based care
 
 ## Where practice stands
 
-**The gap between policy and the bedside is measured, and it is wide.** In the Society for Acute Medicine's 2022 national audit, 90% of 152 hospitals said they used a validated frailty tool, but only 45% of 3,604 patients aged 70 and over were assessed with one (Kamwa et al., 2024). Frail patients were less likely to be seen within 4 hours of arrival (moderate frailty, adjusted OR 0.67) or reviewed by a consultant within the recommended time (OR 0.55) than robust patients (Knight et al., 2023). The people the standards exist for are the people least likely to receive them on time.
+**The gap between policy and the bedside is measured, and it is wide.** In the Society for Acute Medicine's 2022 national audit, 117 hospitals, 90% of those that answered, said they used a validated frailty tool, but only 45% of 3,604 patients aged 70 and over were assessed with one (Kamwa et al., 2024). Frail patients were less likely to be seen within 4 hours of arrival (moderate frailty, adjusted OR 0.67) or reviewed by a consultant within the recommended time (OR 0.55) than robust patients (Knight et al., 2023). The people the standards exist for are the people least likely to receive them on time.
 
 **Acute frailty services exist, but their reach is selective.** Assessment by an acute frailty service went with more same-day discharge (adjusted OR 1.55), a process outcome from a cross-sectional design (Kamwa et al., 2024). A single-centre evaluation of an emergency-department frailty service found shorter stays and fewer admissions among those reviewed, but only 8.1% of 5,717 eligible presentations were reviewed, and they were chosen rather than allocated (Zhang et al., 2026). It shows what the model can do, not that it reliably does it.
 

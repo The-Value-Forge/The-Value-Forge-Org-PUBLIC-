@@ -1,5 +1,6 @@
-{{- /* PREVIEW ONLY. The domain page as a list of baseline claims, each with the
-       scored papers that have arrived since. Context: the domain page. */ -}}
+{{- /* The domain page as a list of claims, each read left to right as one chain: the papers since May 2026, month by
+       month; the claim, and how sure the evidence makes us; the patterns the same papers feed (26 December 2026, when
+       two sections that listed every claim twice became one). Context: the domain page. */ -}}
 {{- $f := .Params.foundations -}}
 {{- $code := .Params.domain_code -}}
 {{- $prefix := printf "%s-" $code -}}
@@ -13,32 +14,43 @@
       (dict "key" "setting_harms" "title" (index $lt "setting_harms") "lede" "")
       (dict "key" "experience" "title" (index $lt "experience") "lede" "")
       (dict "key" "abroad" "title" (index $lt "abroad") "lede" "") -}}
-{{- /* Reading order (revised 20 November 2026, at the editor's request, to
-       follow the chronology): a map of six blocks; where the claims come from
-       (the assessment, the starting point); the claims; how each has been
-       tested since; what has changed; then, below this partial, the newest
-       Signals and the patterns. How the page is made,
-       and the key to the blocks, sit at the foot and beside the cards. */ -}}
+{{- /* Reading order: a map of five blocks; where the claims come from (the assessment, the starting point); the
+       claims, and what has tested them; what has changed; then, below this partial, the newest Signals and the
+       patterns. How the page is made sits at the foot. */ -}}
 {{- $moving := slice "contradicts" "qualifies" "answers_open" -}}
 {{- $relword := dict "contradicts" "Contradicts" "qualifies" "Narrows" "answers_open" "Answers in part" -}}
 {{- $ctext := dict -}}{{- $nclaims := 0 -}}
 {{- range $L := $layers }}{{ range $i, $e := index $f $L.key }}{{ $cid := $e.id | default (printf "%s-%s-%d" $code $L.key $i) }}{{ $nclaims = add $nclaims 1 }}{{ $ctext = merge $ctext (dict $cid ($e.claim | default $e.question | default $e.finding)) }}{{ end }}{{ end -}}
-{{- $m := 0 }}{{ $c := 0 }}{{ $a := 0 }}{{ $n := 0 -}}
-{{- range $all }}{{ if in $moving .relation }}{{ $m = add $m 1 }}{{ else if eq .relation "confirms" }}{{ $c = add $c 1 }}{{ else if eq .relation "bears_on" }}{{ $a = add $a 1 }}{{ else }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+{{- /* A paper that would move a claim waits only until a decision names it (22 December 2026). */ -}}
+{{- $ruled := slice }}{{ range site.Data.evidence_scores.decisions | default slice }}{{ $dc := .claim }}{{ range .slugs }}{{ $ruled = $ruled | append (printf "%s|%s" $dc .) }}{{ end }}{{ end -}}
+{{- $open := slice }}{{ range $all }}{{ if and (in $moving .relation) (not (in $ruled (printf "%s|%s" .claim .slug))) }}{{ $open = $open | append . }}{{ end }}{{ end -}}
+{{- $decs := slice }}{{ range $L := $layers }}{{ range $i, $e := index $f $L.key }}{{ $cid := $e.id | default (printf "%s-%s-%d" $code $L.key $i) }}{{ range partial "evidence/claim-decisions.html" (dict "id" $cid "history" $e.confidence_history) }}{{ $decs = $decs | append (merge . (dict "claim" $cid)) }}{{ end }}{{ end }}{{ end -}}
+{{- $decs = sort $decs "date" "desc" -}}
+{{- $dcl := slice }}{{ range $decs }}{{ if not (in $dcl .claim) }}{{ $dcl = $dcl | append .claim }}{{ end }}{{ end -}}
 {{- /* Papers, each counted once: a paper that bears on two claims has two records. */ -}}
 {{- $allp := partial "evidence/unique-papers.html" $all -}}
-{{- $m = len (partial "evidence/unique-papers.html" (where $all "relation" "in" $moving)) }}{{ $c = len (partial "evidence/unique-papers.html" (where $all "relation" "confirms")) }}{{ $a = len (partial "evidence/unique-papers.html" (where $all "relation" "bears_on")) }}{{ $n = len (partial "evidence/unique-papers.html" (where $all "relation" "in" (slice "new_ground" "out_of_scope"))) -}}
+{{- $m := len (partial "evidence/unique-papers.html" (where $all "relation" "in" $moving)) }}{{ $c := len (partial "evidence/unique-papers.html" (where $all "relation" "confirms")) }}{{ $src := len (partial "evidence/unique-papers.html" (where $all "relation" "source")) }}{{ $a := len (partial "evidence/unique-papers.html" (where $all "relation" "bears_on")) }}{{ $n := len (partial "evidence/unique-papers.html" (where $all "relation" "new_ground")) }}{{ $oos := len (partial "evidence/unique-papers.html" (where $all "relation" "out_of_scope")) -}}
 {{- $asked := len (partial "evidence/unique-papers.html" (where $all "asked" 2)) -}}
 {{- $latest := "" }}{{ range $all }}{{ if gt .date $latest }}{{ $latest = .date }}{{ end }}{{ end -}}
-{{- /* The claim histories (20 November 2026): one time axis for the page,
-       from the month of the first scored paper to the build date. */ -}}
+{{- /* The months every row shares: from the first scored paper to now. After a year the oldest fold into "Before". */ -}}
 {{- $first := "" }}{{ range site.Data.evidence_scores.readings | default slice }}{{ if or (eq $first "") (lt .date $first) }}{{ $first = .date }}{{ end }}{{ end -}}
-{{- $t0 := (time (printf "%s-01" (substr $first 0 7))) -}}
-{{- $u0 := $t0.Unix }}{{ $u1 := now.Unix -}}
 {{- $written := $f.built | default .Params.assessment.assessed -}}
 {{- $mine := slice }}{{ range $all }}{{ if hasPrefix .claim $prefix }}{{ $mine = $mine | append . }}{{ end }}{{ end -}}
-{{- $lane := dict "u0" $u0 "u1" $u1 "written" $written -}}
-<section class="evp" aria-labelledby="evp-title">
+{{- $mm := time (printf "%s-01" (substr $first 0 7)) }}{{ $keys := slice -}}
+{{- range seq 0 240 }}{{ if le $mm.Unix now.Unix }}{{ $keys = $keys | append $mm }}{{ $mm = $mm.AddDate 0 1 0 }}{{ end }}{{ end -}}
+{{- $wm := substr (string $written) 0 7 }}{{ $months := slice -}}
+{{- $lk := len $keys }}{{ range $i, $k := $keys }}{{ $left := sub $lk $i }}{{ $key := $k.Format "2006-01" -}}
+  {{- if eq $left 13 }}{{ $months = $months | append (dict "key" $key "name" "Before" "full" (printf "Up to %s" ($k.Format "January 2006")) "pre" (lt $key $wm) "before" true) -}}
+  {{- else if le $left 12 }}{{ $months = $months | append (dict "key" $key "name" ($k.Format "Jan") "full" ($k.Format "January 2006") "pre" (lt $key $wm)) }}{{ end -}}
+{{- end -}}
+{{- /* This week: the papers dated within a week of the newest scored one. */ -}}
+{{- $newest := "" }}{{ range site.Data.evidence_scores.readings | default slice }}{{ if gt .date $newest }}{{ $newest = .date }}{{ end }}{{ end -}}
+{{- $week := ((time $newest).AddDate 0 0 -7).Format "2006-01-02" -}}
+{{- $lane := dict "ruled" $ruled "months" $months -}}
+{{- $npre := 0 }}{{ range $months }}{{ if .pre }}{{ $npre = add $npre 1 }}{{ end }}{{ end -}}
+{{- $V := site.Data.score_words.voice -}}
+{{- $pl := partialCached "evidence/pattern-links.html" "pl" -}}
+<section class="evp" aria-labelledby="evp-title" style="--cols: {{ len $months }}; --pre: {{ $npre }}">
   <header class="evp-head">
     <h2 id="evp-title" class="evp-title">The evidence, claim by claim</h2>
     {{- /* The page's map (20 November 2026): one block per part, each with the
@@ -47,25 +59,21 @@
     {{- $nsig := 0 }}{{ range where site.RegularPages "Section" "signal" }}{{ if in (partial "as-slice.html" .Params.domain) $dk }}{{ $nsig = add $nsig 1 }}{{ end }}{{ end -}}
     {{- $nsyn := 0 }}{{ range where site.RegularPages "Section" "synthesis" }}{{ if in (partial "as-slice.html" .Params.domain) $dk }}{{ $nsyn = add $nsyn 1 }}{{ end }}{{ end -}}
     {{- $npat := 0 }}{{ with site.Data.patterns }}{{ range partial "patterns/graded.html" .patterns }}{{ if in .domains $code }}{{ $npat = add $npat 1 }}{{ end }}{{ end }}{{ end -}}
-    {{- $tested := slice }}{{ range $mine }}{{ if not (in $tested .claim) }}{{ $tested = $tested | append .claim }}{{ end }}{{ end -}}
-    {{- $mc := slice }}{{ range $all }}{{ if and (in $moving .relation) (not (in $mc .claim)) }}{{ $mc = $mc | append .claim }}{{ end }}{{ end -}}
+    {{- $withp := slice }}{{ range $mine }}{{ if not (in $withp .claim) }}{{ $withp = $withp | append .claim }}{{ end }}{{ end -}}
     {{- $asd := "" }}{{ with .Params.assessment }}{{ $asd = (time .assessed).Format "2 Jan 2006" }}{{ end -}}
     <div class="evp-intro">
       <p><b>For people who run or deliver care for older people.</b> This page sets out what the research in this field supports, as {{ $nclaims }} claims, each with how sure the evidence makes us, and follows each claim as new research is published.</p>
       {{- /* The one-line summary is the page description, already shown as the masthead's standfirst: it is not repeated here (it was, word for word, until 26 November 2026). */}}
-      <p><b>What the scores are.</b> They rate research papers, not care, services or teams. They are made by AI under <a href="/method/scoring/">published rules</a>; no person has checked each one.</p>
+      <p><b>What the scores are.</b> They rate research papers, not care, services or teams. Each paper has two, out of ten: can you trust it, and does it matter to the person? They are made by AI under <a href="/method/scoring/">published rules</a>; no person has checked each one.</p>
       <p>The page reads in this order:</p>
     </div>
     <nav class="evt" aria-label="On this page">
       <a class="evt-b" href="#evp-source-title"><span class="evt-k">1 · Where the claims come from</span><span class="evt-n evt-n--date">{{ $asd | default "—" }}</span><span class="evt-d">the assessment the claims were set out in, and every graded entry</span></a>
-      <a class="evt-b" href="#evp-claims"><span class="evt-k">2 · The claims</span><span class="evt-n">{{ $nclaims }}</span><span class="evt-d">in six sections, each with how sure the evidence makes us</span></a>
-      {{- if $mine }}
-      <a class="evt-b" href="#chh-title"><span class="evt-k">3 · How each claim has been tested</span><span class="evt-n">{{ len $tested }} <small>of {{ $nclaims }}</small></span><span class="evt-d">claims with a paper since May 2026; {{ $asked }} of {{ len $allp }} papers asked the person</span></a>
-      {{- end }}
-      <a class="evt-b{{ if $mc }} evt-b--flag{{ end }}" href="#evx-title"><span class="evt-k">4 · What has changed</span><span class="evt-n">{{ len $mc }}</span><span class="evt-d">claim{{ if ne (len $mc) 1 }}s{{ end }} a paper published since May 2026 would change</span></a>
-      <a class="evt-b" href="#latest"><span class="evt-k">5 · Newest Signals and Syntheses</span><span class="evt-n">{{ $nsig }}</span><span class="evt-d">Signals and {{ $nsyn }} syntheses in this domain</span></a>
+      <a class="evt-b" href="#evp-claims"><span class="evt-k">2 · The claims, and what has tested them</span><span class="evt-n">{{ $nclaims }}</span><span class="evt-d">claims, {{ len $withp }} with a paper since May 2026; {{ $asked }} of {{ len $allp }} papers asked the person</span></a>
+      <a class="evt-b{{ if $open }} evt-b--flag{{ end }}" href="#evx-title"><span class="evt-k">3 · What has changed</span><span class="evt-n">{{ len $dcl }}</span><span class="evt-d">claim{{ if ne (len $dcl) 1 }}s{{ end }} changed, or looked at and left as {{ if ne (len $dcl) 1 }}they were{{ else }}it was{{ end }}{{ with $open }}; {{ len . }} paper{{ if ne (len .) 1 }}s{{ end }} waiting for a decision{{ end }}</span></a>
+      <a class="evt-b" href="#latest"><span class="evt-k">4 · Newest Signals and Syntheses</span><span class="evt-n">{{ $nsig }}</span><span class="evt-d">Signals and {{ $nsyn }} syntheses in this domain</span></a>
       {{- if $npat }}
-      <a class="evt-b" href="#dp-heading"><span class="evt-k">6 · Patterns</span><span class="evt-n">{{ $npat }}</span><span class="evt-d">patterns across fields this domain is part of</span></a>
+      <a class="evt-b" href="#dp-heading"><span class="evt-k">5 · Patterns</span><span class="evt-n">{{ $npat }}</span><span class="evt-d">patterns across fields this domain is part of</span></a>
       {{- end }}
     </nav>
   </header>
@@ -100,57 +108,98 @@
       </details>
     </section>
   </section>
-  <h3 id="evp-claims" class="evp-part">The claims, section by section</h3>
-  <p class="evp-part-lede">Every claim from the assessment, in six sections, each with how sure the evidence makes us and the papers published since that bear on it. Open a claim for its evidence and the papers on it.</p>
+  <h3 id="evp-claims" class="evp-part">The claims, and what has tested them</h3>
+  <p class="evp-part-lede">Read each row from left to right: the papers published since May 2026 that bear on the claim, month by month; the claim, and how sure the evidence makes us; and the patterns the same papers feed. A claim moves only when a decision changes it, never because papers pile up.</p>
+  <div class="ch-key">
+    <div>
+      <p class="mkey-h">A square is a paper</p>
+      <ul role="list">
+        <li><span class="mp" aria-hidden="true">6</span>Its trust score, out of ten</li>
+        <li><span class="mp mp--full" aria-hidden="true">6</span>Solid: read in full, not only its abstract</li>
+        <li><span class="mp mp--asked" aria-hidden="true">6</span>A speech tail: the study asked the person</li>
+        <li><span class="mp mp--new" aria-hidden="true">6</span>Teal: new this week</li>
+        <li>{{ partial "marks/use.html" (dict "id" "r-confirms") }}Above the line, it tests the claim. This one confirms it</li>
+      </ul>
+      <p class="mkey-n">Below the line, it is about the same care but doesn't test the claim.</p>
+    </div>
+    <div>
+      <p class="mkey-h">A circle is a claim</p>
+      <ul role="list">
+        <li class="ch-key-scale"><span>{{ range slice "very_low" "low" "moderate" "high" }}{{ partial "marks/use.html" (dict "id" (printf "c-%s" .)) }}{{ end }}</span>How sure we are: very low, low, moderate, high</li>
+        <li>{{ partial "marks/use.html" (dict "id" "d-unchanged") }}On the line, a decision. This one left the claim as it was</li>
+        <li>{{ partial "marks/use.html" (dict "id" "v-not_shown") }}{{ $V.name }} of their life or health</li>
+      </ul>
+    </div>
+    <div>
+      <p class="mkey-h">A hexagon is a pattern</p>
+      <ul role="list">
+        <li>{{ partial "marks/use.html" (dict "id" "p-provisional") }}Seen across several papers or fields</li>
+        <li>{{ partial "marks/use.html" (dict "id" "p-qualified") }}The sign inside is its status. This one is narrowed</li>
+      </ul>
+    </div>
+  </div>
+  {{ partial "evidence/key.html" (dict) }}
   {{- range $layers }}
   {{- $L := . -}}
   {{- with index $f $L.key }}
-  {{- /* The core two layers stay open; the others open only if a claim in them has moved. */ -}}
-  {{- /* Sections start open so every claim is visible in one line; each
-         claim's evidence stays folded (cold read, 21 Nov 2026). */ -}}
-  {{- $lopen := true -}}
+  {{- /* Sections start open, so every claim is visible; its evidence, decisions and papers stay folded beneath it. */ -}}
   {{- $lp := printf "%s-%s-" $code $L.key -}}
   <section class="evp-layer" id="layer-{{ replace $L.key "_" "-" }}">
-    <details class="evp-layer-d"{{ if $lopen }} open{{ end }}>
+    <details class="evp-layer-d" open>
     <summary class="evp-layer-sum"><h3 class="evp-layer-title">{{ $L.title }}</h3><span class="evp-layer-n">{{ len . }} claim{{ if ne (len .) 1 }}s{{ end }}</span></summary>
     {{ with $L.lede }}<p class="evp-layer-lede">{{ . }}</p>{{ end }}
-    <ol class="evp-claims" role="list">
+    <div class="ch-cols" aria-hidden="true"><div><p>Papers, by month</p><ol class="lane-names">{{ range $months }}<li>{{ .name }}</li>{{ end }}</ol></div><p>The claim</p><p>Patterns the same papers feed</p></div>
+    <ol class="ch-list" role="list">
       {{- range $i, $e := . }}
       {{- $cid := $e.id | default (printf "%s-%s-%d" $code $L.key $i) -}}
-      {{- $papers := where $all "claim" $cid }}{{ $np := len (partial "evidence/unique-papers.html" $papers) -}}
-      {{- $mv := len (partial "evidence/unique-papers.html" (where $papers "relation" "in" (slice "contradicts" "qualifies" "answers_open"))) -}}
-      <li class="evp-claim{{ if $mv }} evp-claim--moved{{ end }}" id="{{ lower $cid }}">
-        <details class="evp-claim-d"{{ if $mv }} open{{ end }}>
-        <summary class="evp-claim-sum">
-          <span class="evp-claim-text">{{ if eq $L.key "abroad" }}<b>{{ $e.country }}.</b> {{ $e.finding }}{{ else }}{{ $e.claim | default $e.question }}{{ end }}</span>
-          <span class="evp-claim-meta">{{ partial "patterns/confidence.html" $e.confidence }}<span class="evp-claim-n">{{ if $papers }}{{ $np }} paper{{ if ne $np 1 }}s{{ end }} since May 2026{{ else }}No paper since May 2026{{ end }}</span>{{ if $mv }}<span class="evp-claim-n"><b>{{ $mv }} would change it</b></span>{{ end }}</span>
-        </summary>
+      {{- $papers := where $all "claim" $cid }}{{ $uniq := partial "evidence/unique-papers.html" $papers }}{{ $np := len $uniq -}}
+      {{- $nt := 0 }}{{ range $uniq }}{{ if (index site.Data.score_words.relations .relation).tests }}{{ $nt = add $nt 1 }}{{ end }}{{ end -}}
+      {{- $cd := partial "evidence/claim-decisions.html" (dict "id" $cid "history" $e.confidence_history) -}}
+      {{- $uv := len (partial "evidence/unique-papers.html" (where $open "claim" $cid)) -}}
+      {{- /* the patterns on the same papers, the one sharing most first */ -}}
+      {{- $pats := slice }}{{ range index $pl.by_claim $cid }}{{ $pid := . }}{{ $pp := partial "patterns/graded-one.html" (index (where (site.Data.patterns.patterns | default slice) "id" $pid) 0) }}{{ $pats = $pats | append (dict "id" $pid "title" $pp.title "status" (lower $pp.status) "n" (len (partial "evidence/unique-papers.html" (index $pl.pairs (printf "%s|%s" $pid $cid))))) }}{{ end }}{{ $pats = sort $pats "n" "desc" -}}
+      <li class="ch{{ if not $papers }} ch--quiet{{ end }}{{ if not $pats }} ch--nopat{{ end }}" id="{{ lower $cid }}">
+        {{- $lr := partial "evidence/lane-rows.html" (merge $lane (dict "papers" $papers "decisions" $cd)) }}
+        <div class="ch-row" style="--up: {{ $lr.up }}">
+          <div class="ch-papers">{{ partial "evidence/lane.html" (merge $lr (dict "new" $week)) }}</div>
+          <div class="ch-claim">
+            <p class="ch-name">{{ partial "marks/use.html" (dict "id" (printf "c-%s" $e.confidence)) }}<b>{{ index site.Data.vat_labels $cid | default ($e.claim | default $e.question | default $e.finding | truncate 48) }}</b></p>
+            <p class="ch-grade">{{ replace $e.confidence "_" " " | humanize }} confidence{{ with $e.vat }}<span class="ch-voice ch-voice--{{ .person }}">{{ partial "marks/use.html" (dict "id" (printf "v-%s" .person)) }}{{ $V.name }}: {{ index $V .person }}</span>{{ end }}</p>
+            <p class="ch-text">{{ if eq $L.key "abroad" }}{{ $e.country }}. {{ $e.finding }}{{ else }}{{ $e.claim | default $e.question }}{{ end }}</p>
+            <p class="ch-meta">{{ if $papers }}{{ $np }} paper{{ if ne $np 1 }}s{{ end }} since May 2026; {{ if $nt }}{{ $nt }} {{ if eq $L.key "open" }}answer{{ if eq $nt 1 }}s{{ end }} it in part{{ else }}test{{ if eq $nt 1 }}s{{ end }} it{{ end }}, above the line{{ else }}none {{ if eq $L.key "open" }}answers{{ else }}tests{{ end }} it{{ end }}{{ else }}No paper since May 2026{{ end }}{{ if $uv }} · <b>{{ $uv }} waiting for a decision</b>{{ else }}{{ with $cd }}{{ $d := index . 0 }} · {{ $d.label }}, {{ (time $d.date).Format "2 Jan 2006" }}{{ end }}{{ end }}</p>
+        <details class="ch-more">
+        <summary>{{ if $papers }}The evidence{{ with $cd }}, the decision{{ if gt (len .) 1 }}s{{ end }}{{ end }} and the paper{{ if ne $np 1 }}s{{ end }}{{ else }}The evidence{{ with $cd }} and the decision{{ if gt (len .) 1 }}s{{ end }}{{ end }}{{ end }}</summary>
+        <div class="ch-in">
+        <p class="ch-h">What it rests on</p>
         <p class="dfound-facts"><span class="dfound-ev">{{ $e.evidence | default $e.model }}{{ range $e.pmids }} · <a href="https://pubmed.ncbi.nlm.nih.gov/{{ . }}/" rel="external noopener">PMID {{ . }}</a>{{ end }}</span></p>
         {{- with $e.vat }}
-        {{- $pa := dict "shown" "Yes, and the result favoured the care" "not_shown" "Yes; no benefit was shown" "unmeasured" "Not measured in the evidence read" -}}
-        <p class="evp-asked"><span class="evp-asked-q">Was the person asked?</span> <span class="evp-asked-a evp-asked-a--{{ .person }}">{{ index $pa .person }}{{ with .person_confidence }} ({{ replace . "_" " " }} confidence){{ end }}.</span> {{ .note }} <a class="evp-asked-go" href="/value-added-time/#claim-{{ lower $cid }}">See it among every claim</a></p>
+        <p class="ch-h">{{ $V.name }}</p>
+        <p class="ch-asked"><span class="ch-asked-a ch-asked-a--{{ .person }}">{{ index $V .person | strings.FirstUpper }}{{ with .person_confidence }} ({{ replace . "_" " " }} confidence){{ end }}.</span> {{ .note }} <a href="/value-added-time/#claim-{{ lower $cid }}">See it among every claim</a></p>
+        {{- end }}
+        {{- with $cd }}
+        <p class="ch-h">Decisions on this claim</p>
+        <ul class="evd" role="list">{{ range . }}<li>{{ partial "marks/use.html" (dict "id" (printf "d-%s" .outcome)) }}<div><p class="evd-k">{{ .label }} <time datetime="{{ .date }}">{{ (time .date).Format "2 Jan 2006" }}</time></p><p>{{ .note }}</p></div></li>{{ end }}</ul>
         {{- end }}
         {{- with $papers }}
-        {{- $sorted := sort . "date" "desc" -}}
-        {{- $moves := 0 }}{{ $conf := 0 }}{{ $about := 0 -}}
-        {{- range . }}{{ if in (slice "contradicts" "qualifies" "answers_open") .relation }}{{ $moves = add $moves 1 }}{{ else if eq .relation "confirms" }}{{ $conf = add $conf 1 }}{{ else }}{{ $about = add $about 1 }}{{ end }}{{ end -}}
-        <p class="evp-since">Published since May 2026 · {{ len . }} paper{{ if ne (len .) 1 }}s{{ end }}, over time</p>
-        {{ partial "evidence/claim-lane.html" (merge $lane (dict "papers" . "history" $e.confidence_history)) }}
-        {{- with index (partialCached "evidence/pattern-links.html" "pl").by_claim $cid }}
-        <p class="evp-pats">The same papers also feed {{ if gt (len .) 1 }}these patterns{{ else }}this pattern{{ end }} in the register: {{ range $k, $pid := . }}{{ if $k }}, {{ end }}{{ $pp := index (where (site.Data.patterns.patterns | default slice) "id" $pid) 0 }}<a href="/patterns/{{ lower $pid }}/">{{ $pid }}</a> ({{ lower ($pp.status | default "provisional") }}){{ end }}.</p>
+        <p class="ch-h">Papers since May 2026, newest first</p>
+        <ol class="pc-list" role="list">{{ range sort . "date" "desc" }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
         {{- end }}
-        <p class="evp-sum">{{ if $moves }}<b>{{ $moves }} would change it.</b> {{ else }}None changes it. {{ end }}{{ $conf }} confirm{{ if eq $conf 1 }}s{{ end }} it{{ if $about }}; {{ $about }} {{ if eq $about 1 }}is{{ else }}are{{ end }} about this care without testing the claim{{ end }}.</p>
-        <p class="evp-legend"><span><span class="evc-bar" aria-hidden="true"><i class="s2"></i></span> met</span><span><span class="evc-bar" aria-hidden="true"><i class="s1"></i></span> in part</span><span><span class="evc-bar" aria-hidden="true"><i class="s0"></i></span> not met</span><span>Five blocks for evidence, five for signal. <a href="/method/reading/#on-a-paper">How to read them</a></span></p>
-        <ol class="evc-list" role="list">{{ range first 3 $sorted }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
-        {{- with after 3 $sorted }}
-        <details class="evc-rest"><summary>Show the other {{ len . }}</summary>
-          <ol class="evc-list" role="list">{{ range . }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
+        {{- with after 3 $pats }}
+        <p class="ch-h">Other patterns the same papers feed</p>
+        <ul class="ch-pats ch-pats--in" role="list">{{ range . }}<li>{{ partial "marks/use.html" (dict "id" (printf "p-%s" .status)) }}<div><a href="/patterns/{{ lower .id }}/">{{ .title }}</a>{{ if not (in (slice "provisional" "emerging") .status) }}<span class="ch-pst">{{ partial "patterns/word.html" .status }}</span>{{ end }}</div></li>{{ end }}</ul>
+        {{- end }}
+        </div>
         </details>
-        {{- end }}
-        {{- else }}
-        <p class="evp-none">No paper published here since May 2026 bears on this. The claim rests on the evidence cited above.</p>
-        {{- end }}
-        </details>
+          </div>
+          {{- with $pats }}
+          <ul class="ch-pats" role="list">
+            {{- range first 3 . }}
+            <li>{{ partial "marks/use.html" (dict "id" (printf "p-%s" .status)) }}<div><a href="/patterns/{{ lower .id }}/">{{ .title }}</a>{{ if not (in (slice "provisional" "emerging") .status) }}<span class="ch-pst">{{ partial "patterns/word.html" .status }}</span>{{ end }}</div></li>
+            {{- end }}
+            {{- with after 3 . }}<li class="ch-pats-more">and {{ len . }} more</li>{{ end }}
+          </ul>
+          {{- end }}
+        </div>
       </li>
       {{- end }}
     </ol>
@@ -161,11 +210,11 @@
   {{- $other := slice -}}{{- $new := slice -}}
   {{- range $all }}{{ if eq .claim "NONE" }}{{ $new = $new | append . }}{{ else if not (hasPrefix .claim $prefix) }}{{ $other = $other | append . }}{{ end }}{{ end -}}
   {{- with $new }}
-  <section class="evp-layer">
+  <section class="evp-layer" id="layer-new-ground">
     <details class="evp-layer-d">
-    <summary class="evp-layer-sum"><h3 class="evp-layer-title">New ground</h3><span class="evp-layer-n">{{ len . }} paper{{ if ne (len .) 1 }}s{{ end }}</span></summary>
-    <p class="evp-layer-lede">Papers on ground none of the claims above covers.</p>
-    <ol class="evc-list" role="list">{{ range sort . "date" "desc" }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
+    <summary class="evp-layer-sum"><h3 class="evp-layer-title">New ground</h3>{{ $nn := len (partial "evidence/unique-papers.html" .) }}<span class="evp-layer-n">{{ $nn }} paper{{ if ne $nn 1 }}s{{ end }}</span></summary>
+    <p class="evp-layer-lede">Papers on ground none of the claims above covers{{ with $oos }}, and {{ . }} found when scored to be outside the three domains{{ end }}.</p>
+    <ol class="pc-list" role="list">{{ range sort . "date" "desc" }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
     </details>
   </section>
   {{- end }}
@@ -173,7 +222,7 @@
   <section class="evp-layer">
     <details class="evp-layer-d">
     <summary class="evp-layer-sum"><h3 class="evp-layer-title">Published here, not scored</h3><span class="evp-layer-n">{{ len . }} item{{ if ne (len .) 1 }}s{{ end }}</span></summary>
-    <p class="evp-layer-lede">National reports, guidance and surveys, and research that reached this site without a PubMed identifier. None of these has been scored.</p>
+    <p class="evp-layer-lede">National reports and surveys, guidelines and consensus statements, and research that reached this site without a PubMed identifier. None of these has a score.</p>
     <ul class="evp-plain" role="list">{{ range . }}<li><time datetime="{{ .date }}">{{ (time .date).Format "2 Jan 2006" }}</time> <a href="/signal/{{ .slug }}/">{{ .title }}</a></li>{{ end }}</ul>
     </details>
   </section>
@@ -182,47 +231,24 @@
   <section class="evp-layer">
     <details class="evp-layer-d">
     <summary class="evp-layer-sum"><h3 class="evp-layer-title">Bearing on a claim in another domain</h3><span class="evp-layer-n">{{ len . }} paper{{ if ne (len .) 1 }}s{{ end }}</span></summary>
-    <ol class="evc-list" role="list">{{ range sort . "date" "desc" }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
+    <ol class="pc-list" role="list">{{ range sort . "date" "desc" }}{{ partial "evidence/card.html" . }}{{ end }}</ol>
     </details>
   </section>
   {{- end }}
-  {{- with $mine }}
-  <div class="chh" aria-labelledby="chh-title">
-    <h3 id="chh-title" class="evp-part">How each claim has been tested</h3>
-    <p class="chh-lede">One row for each claim a scored paper bears on. The line is the claim's confidence: it moves only when a decision changes the claim, never because papers pile up. Each mark is one paper, on the week it arrived. <a href="/method/reading/#how-each-claim-has-been-tested">How to read it</a></p>
-    {{ partial "evidence/claim-key.html" (dict "written" $written) }}
-    <div class="chh-axis" aria-hidden="true"><span></span><svg viewBox="-12 0 664 24">
-      {{- $mm := $t0 }}{{ range seq 0 30 }}{{ if le $mm.Unix $u1 }}{{ $mx := mul (div (float (sub $mm.Unix $u0)) (float (sub $u1 $u0))) 640.0 }}<text x="{{ printf "%.1f" $mx }}" y="12">{{ if eq ($mm.Format "01") "01" }}{{ $mm.Format "Jan 06" }}{{ else }}{{ $mm.Format "Jan" }}{{ end }}</text><line x1="{{ printf "%.1f" $mx }}" x2="{{ printf "%.1f" $mx }}" y1="16" y2="22"/>{{ end }}{{ $mm = $mm.AddDate 0 1 0 }}{{ end }}
-    </svg></div>
-    {{- range $L := $layers }}{{ with index $f $L.key }}
-    {{- $hit := slice }}{{ range $i, $e := . }}{{ $cid := $e.id | default (printf "%s-%s-%d" $code $L.key $i) }}{{ $ps := where $mine "claim" $cid }}{{ if $ps }}{{ $hit = $hit | append (dict "e" $e "id" $cid "ps" $ps) }}{{ end }}{{ end }}
-    <h4 class="chh-sec">{{ $L.title }}</h4>
-    {{- range $hit }}
-    <div class="chh-row">
-      <div class="chh-lab"><a href="#{{ lower .id }}" class="chh-text">{{ if eq $L.key "abroad" }}{{ .e.country }}: {{ .e.finding | truncate 140 }}{{ else }}{{ .e.claim | default .e.question | truncate 140 }}{{ end }}</a>
-        <span class="chh-meta">{{ partial "patterns/confidence.html" .e.confidence }} · {{ len .ps }} paper{{ if ne (len .ps) 1 }}s{{ end }}</span></div>
-      {{ partial "evidence/claim-lane.html" (merge $lane (dict "papers" .ps "history" .e.confidence_history)) }}
-    </div>
-    {{- end }}
-    {{- $q := sub (len .) (len $hit) }}{{ if $q }}
-    <p class="chh-quiet">{{ if $hit }}{{ $q }} other claim{{ if ne $q 1 }}s{{ end }}{{ else }}All {{ $q }} claim{{ if ne $q 1 }}s{{ end }}{{ end }} in this section: no paper since May 2026.</p>
-    {{- end }}
-    {{- end }}{{ end }}
-  </div>
-  {{- end }}
   <div class="evx" role="note" aria-labelledby="evx-title">
     <h3 id="evx-title" class="evp-part">What has changed since May 2026</h3>
-    <p class="evp-part-lede"><b>Contradicts:</b> the paper found the opposite of what the claim says. <b>Narrows:</b> it limits where, or for whom, the claim holds. <b>Answers in part:</b> it gives part of an answer to an open question. {{ $decided := false }}{{ range $L := $layers }}{{ range (index $f $L.key) }}{{ if .confidence_history }}{{ $decided = true }}{{ end }}{{ end }}{{ end }}{{ if not $decided }}No claim has been changed by one yet: each waits for a decision. {{ end }}A decision changes the claim's confidence, never the paper's score.</p>
-    {{- if $m }}
+    <p class="evp-part-lede">Every decision on a claim here, newest first, including those that left it as it was. A paper that contradicts a claim, narrows it, or partly answers an open question is put to a decision; so is a claim that seems to disagree with a pattern. A decision can raise or lower the claim's confidence, narrow its wording, or leave it the same. It never changes a paper's score.</p>
+    {{- if or $open $decs }}
     <ul class="evx-list" role="list">
-      {{- $movers := sort (where $all "relation" "in" $moving) "date" "desc" -}}
+      {{- with $open }}
+      {{- $movers := sort $open "date" "desc" -}}
       {{- $seen := slice -}}
       {{- range $movers }}
       {{- if not (in $seen .claim) }}{{ $seen = $seen | append .claim }}
       {{- $same := where $movers "claim" .claim -}}
       {{- $here := hasPrefix .claim $prefix }}
       <li class="evx-row">
-        <span class="evx-rel evc-rel--{{ .relation }}">{{ index $relword .relation }}</span>
+        <span class="evx-rel">{{ partial "marks/use.html" (dict "id" "d-waiting") }}<span>{{ index $relword .relation }}<br>Waiting for a decision</span></span>
         <span class="evx-body">
           {{- if $here }}<a class="evx-claim" href="#{{ lower .claim }}">{{ index $ctext .claim }}</a>
           {{- else }}{{ $dom := lower (index (split .claim "-") 0) }}{{ $cid := .claim }}{{ $other := "" }}{{ $otitle := "" }}
@@ -236,16 +262,31 @@
       </li>
       {{- end }}
       {{- end }}
+      {{- end }}
+      {{- range $decs }}
+      <li class="evx-row">
+        <span class="evx-rel">{{ partial "marks/use.html" (dict "id" (printf "d-%s" .outcome)) }}<span>{{ if .kept }}{{ .label }}{{ else }}<b>{{ .label }}</b>{{ end }}<time datetime="{{ .date }}">{{ (time .date).Format "2 Jan 2006" }}</time></span></span>
+        <span class="evx-body">
+          <a class="evx-claim" href="#{{ lower .claim }}">{{ index site.Data.vat_labels .claim | default (index $ctext .claim | truncate 90) }}</a>
+          <span class="evx-paper">{{ .note }}</span>
+          {{- range .slugs }}{{ with site.GetPage (printf "/signal/%s" .) }}
+          <span class="evx-paper"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> · <a href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ end }}{{ end }}
+          {{- with .patterns }}<span class="evx-paper">{{ range $i, $p := . }}{{ if $i }}, {{ end }}<a href="/patterns/{{ lower $p }}/">{{ $p }}</a>{{ end }}</span>{{ end }}
+        </span>
+      </li>
+      {{- end }}
     </ul>
     {{- else }}
-    <p class="evx-none">Nothing published since May 2026 contradicts, narrows or answers a claim here.</p>
+    <p class="evx-none">Nothing published since May 2026 has been put to a decision here.</p>
+    {{- end }}
+    {{- if $n }}
+    <p class="evx-none"><b>New topics.</b> {{ $n }} paper{{ if ne $n 1 }}s{{ end }} published since May 2026 {{ if eq $n 1 }}is{{ else }}are{{ end }} on ground no claim here covers. <a href="#layer-new-ground">See {{ if eq $n 1 }}it{{ else }}them{{ end }}</a></p>
     {{- end }}
   </div>
   <section class="evp-about" aria-labelledby="evp-about-title">
     <h3 id="evp-about-title" class="evp-part">About this page</h3>
-    <p>Each claim is something the evidence in this field supports, with how sure we are of it, as set out in the assessment{{ with $asdl }} of {{ . }}{{ end }}. Under each are the research papers published here since May 2026 that bear on it. Each paper is scored on <a href="/method/scoring/">ten written criteria</a>. The paper is scored, not the care. The scoring is done by AI under published rules; no person has checked each score.</p>
-    <p>Of the {{ len $allp }} papers scored here, {{ $m }} would change a claim, {{ $c }} confirm one, {{ $a }} cover the same care without testing a claim, and {{ $n }} are on ground no claim covers.{{ if gt (add $m $c $a $n) (len $allp) }} A paper that bears on two claims can count in two of these.{{ end }}{{ with $latest }} The most recent scored paper was published on {{ (time .).Format "2 January 2006" }}; Signals published after it are scored in a later weekly cycle.{{ end }} <a href="/method/#how-it-links">How everything links</a>.</p>
-    {{ partial "evidence/key.html" (dict "open" false) }}
+    <p>Each claim is something the evidence in this field supports, with how sure we are of it, as set out in the assessment{{ with $asdl }} of {{ . }}{{ end }}. Under each are the research papers published here since May 2026 that bear on it. Each paper has <a href="/method/scoring/">two scores out of ten</a>, made from written questions. The paper is scored, not the care, and scores are never added up across papers. The scoring is done by AI under published rules; no person has checked each score.</p>
+    <p>Of the {{ len $allp }} papers scored here, {{ $m }} contradict a claim, narrow it or partly answer it, {{ $c }} confirm one, {{ with $src }}{{ . }} {{ if eq . 1 }}is{{ else }}are{{ end }} already part of the evidence for one, {{ end }}{{ $a }} cover the same care without testing a claim, {{ if not $oos }}and {{ end }}{{ $n }} are on ground no claim covers{{ with $oos }}, and {{ . }} {{ if eq . 1 }}is{{ else }}are{{ end }} outside the three domains{{ end }}.{{ if gt (add $m $c $src $a $n $oos) (len $allp) }} A paper that bears on two claims can count in two of these.{{ end }}{{ with $latest }} The most recent scored paper was published on {{ (time .).Format "2 January 2006" }}; Signals published after it are scored in a later weekly cycle.{{ end }} <a href="/method/#how-it-links">How everything links</a>.</p>
   </section>
 </section>
 <script>(function(){function o(){var h=location.hash;if(h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true;}var d=t.querySelector(':scope > details');if(d)d.open=true;}o();window.addEventListener('hashchange',o);})();</script>

@@ -24,13 +24,11 @@
   # non-site files (docs/, .claude/, scripts/, root *.md, .github/). Builds (exit 1)
   # whenever anything under these site paths changed. Fail-safe: if the diff can't be
   # computed (e.g. missing cached ref) git errors non-zero → Netlify builds anyway.
-  # Production only (30 November 2026): deploy previews and branch deploys are
-  # skipped, because Netlify's build credits ran out and production stopped
-  # publishing; a day of preview builds on one pull request had spent them.
-  # Previews are checked from local builds and screenshots instead. To bring
-  # previews back, delete the CONTEXT test at the start of this line.
-  # Credits returned on 3 December 2026; previews stay off to conserve them.
-  ignore = "[ \"$CONTEXT\" != production ] && exit 0; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- content data assets layouts static archetypes i18n hugo.toml netlify.toml package.json"
+  # Previews were switched off here from 30 November 2026 until this line changed,
+  # in the belief that they had spent the month's credits. A preview costs none; a
+  # production deploy costs 15. Main had taken 21 site updates by 26 November, and
+  # December's credits ran out on the 22nd with no preview built all month.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- content data assets layouts static archetypes i18n hugo.toml netlify.toml package.json"
 
 [build.environment]
   HUGO_VERSION = "0.147.0"

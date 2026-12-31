@@ -13,7 +13,7 @@ It is written for the people who hold that journey's design in their hands. **Sy
 
 ## What it is
 
-The Value Forge is a systematic clinical intelligence archive. It gathers, assesses, and synthesises published evidence across its three domains weekly (until its pipeline is rebuilt, the weekly and monthly routines also read the two domains it no longer covers, and publish what clears the evidence bar there), and produces a monthly meta-synthesis — the flagship Monthly edition, a deep cross-domain review substantially fuller than the weekly synthesis.
+The Value Forge is a systematic clinical intelligence archive. It gathers, assesses, and synthesises published evidence across its three domains weekly, and produces a monthly meta-synthesis — the flagship Monthly edition, a deep cross-domain review substantially fuller than the weekly synthesis.
 
 The site is a presentation layer over an already-running pipeline. The pipeline produces finished, dated intelligence. The website makes it permanent, navigable, and genuinely public.
 

@@ -66,18 +66,20 @@
     <section class="pgrade" aria-labelledby="grade-title">
       <header class="pgrade-head">
         <h2 id="grade-title" class="pgrade-title">How it grades</h2>
-        <p class="pgrade-meta">Graded {{ (time site.Data.pattern_grades.graded).Format "January 2006" }} · {{ partial "patterns/confidence-claims.html" $g }} · {{ if eq $g.passes "agreed" }}two independent passes agreed{{ else }}two independent passes{{ end }}</p>
+        <p class="pgrade-meta">Graded {{ (time ($g.graded | default site.Data.pattern_grades.graded)).Format "January 2006" }} · {{ partial "patterns/confidence-claims.html" $g }} · {{ if $g.by }}{{ $g.by }}{{ else if $g.graded }}one reader and the review panel{{ else if eq $g.passes "agreed" }}two independent passes agreed{{ else }}two independent passes{{ end }}</p>
       </header>
       {{- with $g.revision }}
       <p class="pgrade-change pgrade-revised">{{ with $g.revised }}<b>Revised {{ (time .).Format "2 January 2006" }}.</b> {{ end }}{{ . }}</p>
       {{- end }}
       {{- if $p.grade_current }}{{ if ne $p.register_status $g.status }}
-      <p class="pgrade-change">The register recorded this pattern as <b>{{ $p.register_status }}</b>. Graded against the <a href="/patterns/grading/">written rules</a>, it is <b>{{ $g.status }}</b>. The register moves at its next monthly review.</p>
+      <p class="pgrade-change">The register recorded this pattern as <b>{{ partial "patterns/word.html" $p.register_status | lower }}</b>. Graded against the <a href="/patterns/grading/">written rules</a>, it is <b>{{ partial "patterns/word.html" $g.status | lower }}</b>. The register moves at its next monthly review.</p>
       {{- end }}{{ else }}
       <p class="pgrade-change">This grade was made against the record up to {{ (time (printf "%s-01" $g.graded_through)).Format "January 2006" }}. The register has moved since, so the status shown is the register's own until the next grade.</p>
       {{- end }}
       <dl class="pgrade-list">
-        <div><dt>The claim the evidence supports</dt><dd>{{ $g.claim }}
+        {{- /* The page opens with the claim while the grade is current, so it is not said twice. */}}
+        {{- if or $g.claims (not $p.grade_current) }}
+        <div><dt>{{ if $p.grade_current }}The claim, part by part{{ else }}The claim the evidence supports{{ end }}</dt><dd>{{ if not $p.grade_current }}{{ $g.claim }}{{ end }}
           {{- with $g.claims }}
           <ul role="list" class="pgrade-claims">
             {{- range . }}
@@ -85,35 +87,60 @@
             {{- end }}
           </ul>
           {{- end }}</dd></div>
+        {{- end }}
+        {{- if $g.starting }}
         <div><dt>Starting point</dt><dd><ul role="list" class="pgrade-start">
           {{- range $g.starting }}<li><a href="/domain/{{ lower .d }}/">{{ .d }}</a> <span class="pgrade-v pgrade-v--{{ .v }}">{{ .v }}</span> {{ .note }}</li>{{ end }}
         </ul></dd></div>
+        {{- end }}
+        {{- /* What the graders could not open. A paper the weekly scoring has read since is
+               found by its PubMed number, so the count moves without anyone editing the card.
+               A report has no number, and carries the day it was opened. */ -}}
+        {{- $notread := slice }}{{ $since := slice }}
+        {{- range $g.unread }}
+          {{- $hit := false }}{{ with .pmid }}{{ with where site.Data.evidence_scores.papers "pmid" . }}{{ $hit = index . 0 }}{{ end }}{{ end }}
+          {{- if $hit }}{{ $since = $since | append (merge . (dict "url" (printf "/signal/%s/" $hit.slug))) }}{{ else if .read }}{{ $since = $since | append . }}{{ else }}{{ $notread = $notread | append . }}{{ end }}
+        {{- end }}
         <div><dt>The evidence</dt><dd>
           <span class="pgrade-n"><b>{{ $g.evidence.fitting }}</b> test or bear on it</span>
           <span class="pgrade-n"><b>{{ $g.evidence.not_testing }}</b> cited but do not test it</span>
-          <span class="pgrade-n"><b>{{ $g.evidence.unverified }}</b> not yet read at source</span>
-          <span class="pgrade-n"><b>{{ $g.evidence.recognition }}</b> endorsements, not counted</span>
+          <span class="pgrade-n"><b>{{ len $notread }}</b> not yet read at source</span>
+          {{- with $since }}
+          <span class="pgrade-n"><b>{{ len . }}</b> read since this grade, not yet weighed</span>{{ end }}
+          <span class="pgrade-n"><b>{{ $g.evidence.recognition }}</b> endorsement{{ if ne $g.evidence.recognition 1 }}s{{ end }}, not counted</span>
           <span class="pgrade-span">Domains earned: {{ with $g.evidence.span_earned }}{{ delimit . ", " }}{{ else }}none{{ end }} of the {{ len $p.domains }} it spans</span>
+          {{- with $g.unread }}
+          <details class="ledger-history"><summary>{{ if eq (len .) 1 }}The source{{ else }}The {{ len . }} sources{{ end }} this grade could not open</summary><ol role="list">
+            {{- range $notread }}<li><span class="ledger-history-when">Not yet read{{ if not (or .pmid .url) }} · no link was recorded{{ end }}</span> {{ if .pmid }}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ .pmid }}/">{{ .name }}</a>{{ else if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</li>{{ end }}
+            {{- range $since }}<li><span class="ledger-history-when">Read since</span> <a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+          </ol></details>
+          {{- end }}
         </dd></div>
         <div><dt>What would prove it wrong</dt><dd>{{ $g.disproof }}</dd></div>
-        <div><dt>What the re-grade found</dt><dd>{{ $g.finding }}{{ if ne $g.passes "agreed" }} <span class="pgrade-passes">On the grade: {{ $g.passes }}.</span>{{ end }}</dd></div>
+        <div><dt>What the re-grade found</dt><dd>{{ $g.finding }}{{ if and $g.passes (ne $g.passes "agreed") }} <span class="pgrade-passes">On the grade: {{ $g.passes }}.</span>{{ end }}</dd></div>
       </dl>
-      <p class="pgrade-scope">A grade measures how certain the evidence we have assessed makes the claim as worded: its own sources and the settled evidence for its domains. Low means unproven, not implausible. <a href="/patterns/grading/#what-a-confidence-grade-does-and-does-not-mean">What a grade means →</a></p>
+      <p class="pgrade-scope">{{ with $g.searched }}We last looked for better evidence on this on {{ (time .).Format "2 January 2006" }}.{{ else }}We have not yet made a separate search for better evidence on this.{{ end }} A grade measures how certain the evidence we have assessed makes the claim as worded: its own sources and the settled evidence for its domains. Low means unproven, not implausible. <a href="/patterns/grading/#what-a-confidence-grade-does-and-does-not-mean">What a grade means →</a></p>
       <a class="pstand-how" href="/patterns/grading/">How we grade →</a>
     </section>
     {{- end }}
 
-    {{- with index (partialCached "evidence/pattern-links.html" "pl").by_pattern $p.id }}
+    {{- $pl := partialCached "evidence/pattern-links.html" "pl" }}
+    {{- with index $pl.by_pattern $p.id }}
     <section class="pat-claims" aria-labelledby="pat-claims-title">
-      <h2 class="pat-record__label" id="pat-claims-title">Claims on the domain pages that the same papers test</h2>
-      <p class="pat-claims__note">This pattern and these claims cite the same papers. The register grades the pattern each month; each claim moves when a scored paper and the review panel move it. Where the two disagree, the monthly scoring run sends the claim back to the panel.</p>
-      <ul class="pat-claims__list" role="list">
-      {{- range . }}{{ $parts := split . "-" }}{{ $dom := lower (index $parts 0) }}{{ $layer := index $parts 1 }}{{ $i := int (index $parts 2) }}
-        {{- with site.GetPage (printf "/domain/%s" $dom) }}{{ with index (.Params.foundations | default dict) $layer }}{{ with index . $i }}
-        <li><a href="/domain/{{ $dom }}/#{{ lower .id }}">{{ .claim | default .question | default .finding }}</a> {{ partial "patterns/confidence.html" .confidence }}</li>
-        {{- end }}{{ end }}{{ end }}
+      <h2 class="pat-record__label" id="pat-claims-title">The claims its papers bear on</h2>
+      <p class="pat-claims__note">Each square is a paper this pattern cites, joined to the claim it bears on. Sharing a paper does not show that the claim supports the pattern. The register grades the pattern each month; each claim moves when a scored paper and the review panel move it. Where the two disagree, the scoring run sends the claim back to the panel, once for each month's register.</p>
+      <ul class="pcl" role="list">
+      {{- range . }}{{ $shared := sort (partial "evidence/unique-papers.html" (index $pl.pairs (printf "%s|%s" $p.id .))) "date" }}
+        {{- with partial "evidence/claim.html" . }}
+        <li>
+          <span class="pcl-p">{{ range $shared }}{{ partial "marks/paper.html" (dict "r" . "link" true "does" .relation) }}{{ end }}</span>
+          {{ partial "marks/use.html" (dict "id" (printf "c-%s" .conf)) }}
+          <div><p class="pcl-n"><a href="{{ .url }}">{{ .name }}</a></p><p class="pcl-t">{{ .text }}</p><p class="pcl-c">{{ replace .conf "_" " " | humanize }} confidence · {{ len $shared }} shared paper{{ if ne (len $shared) 1 }}s{{ end }}</p></div>
+        </li>
+        {{- end }}
       {{- end }}
       </ul>
+      {{ partial "evidence/key.html" (dict) }}
     </section>
     {{- end }}
 
@@ -129,7 +156,7 @@
         {{- $move := "Reconfirmed" -}}
         {{- if eq $i 0 }}{{ $move = "Entered the register" }}
         {{- else if ne $s $prev }}
-          {{- if and $sd (eq $sd.direction "down") }}{{ $move = printf "Downgraded to %s" ($sd.label | lower) }}
+          {{- if and $sd (eq $sd.direction "down") }}{{ $move = printf "Downgraded: %s" ($sd.label | lower) }}
           {{- else if and $sd $pd (gt $sd.rank $pd.rank) }}{{ $move = printf "Promoted to %s" ($sd.label | lower) }}
           {{- else }}{{ $move = printf "Moved to %s" $s }}{{ end }}
         {{- end }}

@@ -20,7 +20,7 @@ The most consequential intelligence emerges at the intersections between domains
 
 ## What the site publishes
 
-- **Signals** — individual evidence items with national significance, labelled by evidence type and finding status; most papers are also [scored against ten written questions](https://thevalueforge.org/method/scoring/)
+- **Signals** — individual evidence items with national significance, labelled by evidence type and finding status; most studies also carry [two scores out of ten](https://thevalueforge.org/method/scoring/): can you trust it, and does it matter to the person
 - **Syntheses** — weekly cross-domain synthesis: where the evidence lines up and where it diverges
 - **Pattern register** — cross-domain patterns, their status and their evidence trail
 - **Evidence timeline** — how the evidence base has developed across the domains
@@ -29,7 +29,7 @@ The most consequential intelligence emerges at the intersections between domains
 
 ## How content arrives
 
-Content is produced by an automated weekly pipeline. A translator routine synthesises internal evidence outputs and writes public-register markdown to a dedicated Drive folder. A GitHub Action (`drive-sync.yml`) syncs new files into the Hugo content tree each day; Netlify rebuilds on commit. That happens in the private working repository. The copy of the Action here has its schedule removed and does not run. The translation rules — style charter, schema, and citation requirements — are in `docs/translation/`, where the highest version number is the newest and may not be in use yet.
+Content is produced by scheduled AI routines. One of them, the translator, writes each week's articles to a private Drive folder. Every day a GitHub Action in the private working repository runs `scripts/drive_sync.py`, which checks the new files and adds them to `content/` and `data/`. Netlify rebuilds the site from there.
 
 The articles are written by AI, and no person reads one before or after it is published. [How this publication is produced](https://thevalueforge.org/method/production/) sets out each step.
 
@@ -48,22 +48,26 @@ Hugo v0.147.0. Search is [Pagefind](https://pagefind.app/), indexing the built `
 ## Repository layout
 
 ```
-content/         signal, synthesis, patterns, monthly, domain pages, method, corrections, archive
-layouts/         Hugo templates and partials
-assets/css/      tvf-tokens.css (design tokens) + main.css
-data/            patterns.json (the pattern register), evidence_scores.json (the paper scores),
-                 corrections/ (one note for each correction)
-scripts/         drive_sync.py — Drive → repo sync used by the Action, and four smaller scripts
-docs/            foundation documents, design system reference, translation charter, and the
-                 translator and monthly routines with folder and channel ids removed
-.claude/skills/  the craft notes AI sessions work from when they change the site
+content/          signal, synthesis, monthly, domain pages, patterns, method, corrections, archive
+layouts/          Hugo templates and partials
+assets/css/       tvf-tokens.css (design tokens) + main.css
+data/             patterns.json (the pattern register), evidence_scores.json (the paper scores),
+                  known_errors.json (faults found and not yet put right), corrections/ (one note
+                  for each correction)
+scripts/          drive_sync.py, which publishes each cycle, and four smaller scripts
+docs/             the foundation documents and the design reference
+docs/translation/ the instructions two routines run on today: the translator, which writes every
+                  article and opens with the style charter, and the monthly review
+.claude/skills/   the craft notes AI sessions work from when they change the site
 ```
 
-To run the Action in a repository of your own it needs three secrets: `GDRIVE_SERVICE_ACCOUNT_KEY`, `GDRIVE_FOLDER_ID` and `ART_POOL_FOLDER_ID`.
+Folder ids, channel addresses and the names of local places are taken out of the instructions.
+
+The Action itself is not here, because a copy of it would run in this repository without its keys and fail. To publish from a repository of your own, run `scripts/drive_sync.py` and then `scripts/art_sync.py` on a schedule, with `GDRIVE_SERVICE_ACCOUNT_KEY`, `GDRIVE_FOLDER_ID` and `ART_POOL_FOLDER_ID` set, and commit what they change.
 
 ## What this repository is
 
-A snapshot of the working repository, refreshed every quarter and last refreshed on 23 December 2026. The working repository is private, so its day-to-day history is not here, and neither are the routines that gather the evidence.
+A copy of the working repository, made again by a program when the site's source changes, and last refreshed on 31 December 2026. The working repository is private, so its day-to-day history is not here, and neither are the routines that gather, score and check the evidence. The site can be a few days behind this copy.
 
 ## Licence
 

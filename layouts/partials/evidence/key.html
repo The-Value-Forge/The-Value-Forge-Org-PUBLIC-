@@ -1,25 +1,65 @@
-{{- /* The visual key to the rating blocks: what full, half and empty mean, and
-       which criterion each of the five blocks in a row stands for. Used on the
-       domain pages, the Signal block and the scoring page. Context: a dict with
-       optional "open" (bool) to show it expanded. */ -}}
-<details class="evk"{{ if .open }} open{{ end }}>
-  <summary class="evk-sum">How to read the blocks</summary>
-  <ul class="evk-states" role="list">
-    <li><span class="evc-bar" aria-hidden="true"><i class="s2"></i></span> <b>Full</b> met (2 of 2)</li>
-    <li><span class="evc-bar" aria-hidden="true"><i class="s1"></i></span> <b>Half</b> met in part (1 of 2)</li>
-    <li><span class="evc-bar" aria-hidden="true"><i class="s0"></i></span> <b>Empty</b> not met (0 of 2)</li>
-  </ul>
-  <div class="evk-rows">
-    {{- range slice (dict "k" "Evidence" "q" "Can the paper be trusted?" "c" (slice "Design fits the question" "Risk of bias" "Precision" "Consistency" "How we read it")) (dict "k" "Signal strength" "q" "Should it change what you think?" "c" (slice "Population and setting" "Was the person asked?" "Against the baseline" "Against what we have published" "Size that matters")) }}
-    <div class="evk-row">
-      <p class="evk-k">{{ .k }} <span>{{ .q }}</span></p>
-      <ol class="evk-list" role="list">
-        {{- range $i, $c := .c }}
-        <li><span class="evc-bar" aria-hidden="true">{{ range seq 0 4 }}<i{{ if eq . $i }} class="s2"{{ end }}></i>{{ end }}</span><span>{{ $c }}</span></li>
-        {{- end }}
-      </ol>
+{{- /* What every mark means, in one place: used on the domain pages, in a Signal's study review and on
+       /method/reading/. Context: a dict, optional "open" (true shows it unfolded). */ -}}
+{{- $u := "marks/use.html" }}{{ $V := site.Data.score_words.voice -}}
+<details class="mkey-d"{{ if .open }} open{{ end }}>
+  <summary class="mkey-sum">What every mark means</summary>
+  <div class="mkey">
+    <div class="mkey-g">
+      <p class="mkey-h">A square is a paper</p>
+      <ul role="list">
+        <li><span class="mp" aria-hidden="true">6</span>Its trust score, out of ten. Outlined: read from its abstract</li>
+        <li><span class="mp mp--full" aria-hidden="true">6</span>Solid: read in full</li>
+        <li><span class="mp mp--asked" aria-hidden="true">6</span>With a tail, like speech: the study asked the person</li>
+        <li><span class="mp mp--new" aria-hidden="true">6</span>Teal: new this week</li>
+      </ul>
     </div>
-    {{- end }}
+    <div class="mkey-g">
+      <p class="mkey-h">Above the line, it tests the claim</p>
+      <ul role="list">
+        <li>{{ partial $u (dict "id" "r-confirms") }}Confirms it</li>
+        <li>{{ partial $u (dict "id" "r-qualifies") }}Narrows it</li>
+        <li>{{ partial $u (dict "id" "r-answers_open") }}Answers it in part</li>
+        <li>{{ partial $u (dict "id" "r-contradicts") }}Contradicts it</li>
+      </ul>
+      <p class="mkey-n">Below the line, it is about the same care but doesn't test the claim.</p>
+    </div>
+    <div class="mkey-g">
+      <p class="mkey-h">A circle is a claim: how sure we are</p>
+      <ul role="list">
+        <li>{{ partial $u (dict "id" "c-very_low") }}Very low</li>
+        <li>{{ partial $u (dict "id" "c-low") }}Low</li>
+        <li>{{ partial $u (dict "id" "c-moderate") }}Moderate</li>
+        <li>{{ partial $u (dict "id" "c-high") }}High</li>
+      </ul>
+      <p class="mkey-n">Papers don't fill it as they arrive. Only a decision does.</p>
+    </div>
+    <div class="mkey-g">
+      <p class="mkey-h">A speech bubble is {{ lower $V.name }} of their life or health</p>
+      <ul role="list">
+        <li>{{ partial $u (dict "id" "v-shown") }}{{ strings.FirstUpper $V.shown }}</li>
+        <li>{{ partial $u (dict "id" "v-not_shown") }}{{ strings.FirstUpper $V.not_shown }}</li>
+        <li>{{ partial $u (dict "id" "v-unmeasured") }}{{ strings.FirstUpper $V.unmeasured }}</li>
+      </ul>
+    </div>
+    <div class="mkey-g">
+      <p class="mkey-h">A small circle on the line is a decision</p>
+      <ul role="list">
+        <li>{{ partial $u (dict "id" "d-raised") }}Raised</li>
+        <li>{{ partial $u (dict "id" "d-lowered") }}Lowered</li>
+        <li>{{ partial $u (dict "id" "d-narrowed") }}Narrowed</li>
+        <li>{{ partial $u (dict "id" "d-reworded") }}Reworded</li>
+        <li>{{ partial $u (dict "id" "d-unchanged") }}Stayed the same</li>
+        <li>{{ partial $u (dict "id" "d-waiting") }}Waiting</li>
+      </ul>
+    </div>
+    <div class="mkey-g">
+      <p class="mkey-h">A hexagon is a pattern: its status</p>
+      <ul role="list">
+        {{- range site.Data.pattern_lifecycle.states }}
+        <li>{{ partial $u (dict "id" (printf "p-%s" .key)) }}{{ .label }}</li>
+        {{- end }}
+      </ul>
+    </div>
   </div>
-  <p class="evk-note">Evidence also has a band and a total out of 10, shown after its blocks. Signal strength has no total: its five blocks are five separate questions, and a zero names its criterion and why. <a href="/method/scoring/">What each criterion asks</a>. <a href="/method/reading/">Every mark on one page</a>.</p>
+  <p class="mkey-note"><a href="/method/scoring/">How a paper is scored</a> · <a href="/method/reading/">Every mark and label on the site</a></p>
 </details>

@@ -17,7 +17,7 @@
             improved. It is judged for the person, and separately for those who care for them &mdash; never by
             how quickly the system moves them on. <a href="/method/value-added-time/">How each claim is read against it</a>.
           </div>
-          <div class="rk-vat-note">Value added time is not a metric; it is the standard every claim is read against. Each claim about the effect of care, and each scored paper, says whether the evidence asked the person: the <a href="/method/value-added-time/">value-added time</a> page explains how. On this site, <strong>gold marks VAT significance and nothing else</strong>: the gold VAT&nbsp;Signal callout inside an article names its single most consequential VAT implication, and a pattern on the front-page register carries a gold VAT tag only when it is editorially designated VAT&#8209;consequential. Gold is never decoration &mdash; its rarity is its meaning.</div>
+          <div class="rk-vat-note">Value added time is not a metric; it is the standard every claim is read against. Each claim about the effect of care, and each scored paper, says whether the evidence asked the person: the <a href="/method/value-added-time/">value-added time</a> page explains how. On this site, <strong>gold marks value-added time and nothing else</strong>: a claim where the person was asked and the care helped them, the VAT&nbsp;Signal callout inside an article, and the VAT tag on a pattern the editor has singled out for it. Gold is never decoration; its rarity is its meaning.</div>
         </div>
       </div>
 
@@ -78,7 +78,7 @@
            Provisional / Contested by study design) on 29 Oct 2026: no article
            carried it any more, and the pattern register uses the same three words
            with different rules, so a reader was taught one meaning and then met
-           another. The letters are the ones the domain evidence maps use. -->
+           another. The circles are the ones every claim carries (marks/sprite.html). -->
       <div class="rk-section">
         <div class="rk-section-label">
           <span class="q-eyebrow">Confidence &mdash; how sure the evidence makes us</span>
@@ -93,19 +93,19 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="dmap-cell dmap-cell--high" aria-hidden="true">H</span> High</td>
+              <td>{{ partial "marks/use.html" (dict "id" "c-high") }} High</td>
               <td><div class="rk-ev-label">We are very sure the claim is true as worded</div><div class="rk-ev-meaning">Further research is unlikely to change it.</div></td>
             </tr>
             <tr>
-              <td><span class="dmap-cell dmap-cell--moderate" aria-hidden="true">M</span> Moderate</td>
+              <td>{{ partial "marks/use.html" (dict "id" "c-moderate") }} Moderate</td>
               <td><div class="rk-ev-label">Probably true as worded</div><div class="rk-ev-meaning">Further research could change it.</div></td>
             </tr>
             <tr>
-              <td><span class="dmap-cell dmap-cell--low" aria-hidden="true">L</span> Low</td>
+              <td>{{ partial "marks/use.html" (dict "id" "c-low") }} Low</td>
               <td><div class="rk-ev-label">It may be true; the evidence does not yet pin it down</div><div class="rk-ev-meaning">Low is not the same as wrong. A claim can be plausible from first principles and still be low here.</div></td>
             </tr>
             <tr>
-              <td><span class="dmap-cell dmap-cell--very_low" aria-hidden="true">VL</span> Very low</td>
+              <td>{{ partial "marks/use.html" (dict "id" "c-very_low") }} Very low</td>
               <td><div class="rk-ev-label">Very uncertain</div><div class="rk-ev-meaning">Worth watching, not acting on alone.</div></td>
             </tr>
           </tbody>
@@ -181,5 +181,5 @@
         <span class="rk-foot-lead">Evidence labels used throughout:</span>
         [Meta&#8209;analysis] &middot; [Primary Study] &middot; [Guidance] &middot; [Audit/Data] &middot; [Synthesis] &middot; [Preprint] &middot; [Unverified]
         <br>
-        These appear inline and as badges wherever the type of evidence materially affects how strongly a finding should be held. A [Primary Study] and a [Meta&#8209;analysis] warrant different levels of confidence. DISCARDED findings stay named so that decisions built on them can be revisited &mdash; the site&rsquo;s public revision history is the audit trail.
+        These appear inline and as badges wherever the type of evidence materially affects how strongly a finding should be held. A [Primary Study] and a [Meta&#8209;analysis] warrant different levels of confidence. DISCARDED findings stay named so that decisions built on them can be revisited &mdash; each pattern&rsquo;s dated history and the <a href="/corrections/">corrections page</a> are the audit trail.
       </div>

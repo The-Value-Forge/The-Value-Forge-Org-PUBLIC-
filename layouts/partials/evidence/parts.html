@@ -1,0 +1,14 @@
+{{- /* The seven parts of a paper's two scores, in words (data/score_words.yaml). Context: a row of
+       data/evidence_scores.json. Returns a slice of dicts: c (the criterion), score (trust or matters), decides,
+       ask, mark, say, short (a few words, for a strong or a weak part), work (both readers' marks and the reason). */ -}}
+{{- $r := . }}{{ $W := site.Data.score_words }}{{ $k := .kind }}{{ $out := slice }}{{ $work := dict -}}
+{{- range .working }}{{ $work = merge $work (dict .c .) }}{{ end -}}
+{{- range $sc := slice "trust" "matters" }}{{ $S := index $W.scores $sc }}{{ range $c := $S.parts -}}
+  {{- $p := index $W.parts $c }}{{ $m := int (index $r.scores $c) }}{{ $capped := false -}}
+  {{- if and (eq $c "10") (eq $k "effect") }}{{ $c1 := int (index $r.scores "1") }}{{ if lt $c1 $m }}{{ $m = $c1 }}{{ $capped = true }}{{ end }}{{ end -}}
+  {{- $ask := $p.ask }}{{ if reflect.IsMap $ask }}{{ $ask = index $ask $k }}{{ end -}}
+  {{- $say := index (index $p.words $k | default $p.words.all) $m }}{{ if $capped }}{{ $say = $p.capped }}{{ end -}}
+  {{- $short := "" }}{{ if eq $m 2 }}{{ $short = index $p.good $k | default $p.good.all }}{{ else if eq $m 0 }}{{ $short = cond $capped ($p.capped_bad | default "") (index $p.bad $k | default $p.bad.all) }}{{ end -}}
+  {{- $out = $out | append (dict "c" $c "score" $sc "decides" (in $S.decide $c) "ask" $ask "mark" $m "say" $say "short" $short "work" (index $work $c)) -}}
+{{- end }}{{ end -}}
+{{- return $out -}}

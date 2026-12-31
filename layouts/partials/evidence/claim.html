@@ -1,0 +1,12 @@
+{{- /* One claim by its id (D01-settled-5): its short name, its words, its confidence and where it lives.
+       Context: the id. Returns a dict (id, name, text, conf, url, domain), or false where there is no such claim. */ -}}
+{{- $id := . }}{{ $out := false -}}
+{{- with $id }}{{ if ne . "NONE" }}{{ $p := split . "-" }}{{ $dom := lower (index $p 0) -}}
+  {{- with site.GetPage (printf "/domain/%s" $dom) }}{{ $pg := . -}}
+    {{- with index (.Params.foundations | default dict) (index $p 1) }}{{ $i := int (index $p 2) }}{{ if lt $i (len .) }}{{ with index . $i -}}
+      {{- $text := .claim | default .question | default .finding }}{{ with .country }}{{ $text = printf "%s: %s" . $text }}{{ end -}}
+      {{- $out = dict "id" $id "name" (index site.Data.vat_labels $id | default ($text | truncate 48)) "text" $text "conf" .confidence "url" (printf "%s#%s" $pg.RelPermalink (lower $id)) "domain" $pg.Title -}}
+    {{- end }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end }}{{ end -}}
+{{- return $out -}}

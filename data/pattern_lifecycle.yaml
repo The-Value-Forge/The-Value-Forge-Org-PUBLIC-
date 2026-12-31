@@ -10,6 +10,8 @@
 #
 # rank orders the climb; direction says whether a move INTO the state is a
 # promotion (up), an entry, or a published downgrade (down).
+# label is the word a reader sees. The register and the routines write the key: qualified is shown as Narrowed, because
+# the same sign on a claim says narrowed, and "qualified" can read as "passed" (January 2027).
 states:
   - key: emerging
     label: Emerging
@@ -30,10 +32,10 @@ states:
     short: Moderate or high confidence on every claim, read in two monthly reviews, every domain earned, the rival explanation answered.
     long: Promoted only when every one of those four tests is met, and the promotion names what earned it.
   - key: qualified
-    label: Qualified
+    label: Narrowed
     direction: down
     rank: 1
-    short: Narrowed — evidence limits where or how far it holds.
+    short: Evidence limits where or how far it holds.
     long: A published downgrade. The pattern stands, but on a narrower claim, and the narrowing is stated.
   - key: contested
     label: Contested

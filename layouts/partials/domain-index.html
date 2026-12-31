@@ -13,7 +13,7 @@
   {{- range $group := slice (dict "slugs" $live "head" "") (dict "slugs" $gone "head" "No longer covered") }}{{ if $group.slugs }}
   {{- with $group.head }}
   <h2 class="domidx-group" id="domidx-archived">{{ . }}</h2>
-  <p class="domidx-lede">Not covered from November 2026. Their assessments are kept as they stood, with any error still corrected; until the pipeline is rebuilt, new Signals in these fields may still appear.</p>
+  <p class="domidx-lede">Not covered from November 2026. Their assessments are kept as they stood, with any error still corrected. The last Signals in these fields were published on 13 November 2026.</p>
   {{- end }}
   <ol class="domidx" role="list">
     {{- range $slug := $group.slugs }}

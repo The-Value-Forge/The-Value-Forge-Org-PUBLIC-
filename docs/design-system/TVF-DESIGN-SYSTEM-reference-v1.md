@@ -36,7 +36,7 @@ change it in `tvf-tokens.css` and let every page consume it.
 | `--vf-teal` | `#167684` | Domain IDs, section labels, links — all analytical/navigational colour. Was `#1B8694` until 21 Nov 2026, which measured 3.84:1 on the page colour, so every body link failed 4.5:1 |
 | `--vf-teal-light` | `#E1F5EE` | Domain tag backgrounds, "Established" pill fill |
 | `--vf-teal-dark` | `#0F6E56` | Pattern status text, deep teal accents |
-| `--vf-gold` | `#B8945A` | VAT callout accent — **the single most consequential VAT moment per domain section. Nowhere else.** |
+| `--vf-gold` | `#B8945A` | Value-added time: the VAT callout accent, the VAT tag on a designated pattern row, and a claim where the person was asked and the care helped them. **Nowhere else.** |
 | `--vf-gold-light` | `#FAF0E0` | VAT callout block background |
 | `--vf-gold-dark` | `#8B6020` | VAT label text |
 | `--vf-contested` / `-light` | `#A32D2D` / `#FCEBEB` | "Contested" evidence pill |
@@ -72,13 +72,27 @@ Pill fills: NEW → teal-light/teal-dark; CONFIRMED → teal-light/teal-dark (no
 
 All pills: `font: --vf-font-mono; font-size: 11px; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px;`
 
+**The evidence marks** (January 2027): one set for every page that shows a paper, a claim or a pattern. Each is drawn once, in `layouts/partials/marks/`. The key readers see is `layouts/partials/evidence/key.html`, and `content/method/reading.md` defines every one.
+
+- **The shape says what it is.** A square is a paper, a circle a claim, a hexagon a pattern. No shape does a second job.
+- **What is inside says what we found.** A square holds the paper's trust score. A circle is filled to how sure we are of the claim. A hexagon holds the sign for the pattern's status. A small circle on a claim's line holds the sign for a decision.
+- **A dashed edge means not settled, or not asked.** Solid ink on a square means it was read in full; an outline, from its abstract.
+- **The person has one mark, a speech bubble:** on a claim, and as the small tail on the square of a paper that asked them.
+- **One sign, one word.** Two arrows meeting is *narrowed* on a paper, a claim and a pattern. A claim's speech bubble is *people's own account*: it helped, no benefit shown, or none in the evidence read (`data/score_words.yaml`). A pattern's words are the labels in `data/pattern_lifecycle.yaml`.
+- **The key stands over the row it explains,** in the same three columns. Before January's edit the marks were shown twice to readers who had not been told what they mean; the first time they could not tell which papers test a claim, what the tail was, or what the sign in a hexagon said. Show a new mark the same way before it goes in.
+- **Colour has one job each.** Gold: the person was asked and the care helped them. Teal: new this week. Red: it goes against a claim, or a claim was lowered.
+- **They read left to right as a chain:** papers, the claim they bear on, the patterns the same papers feed. On a phone the chain runs down the page.
+- **Every mark has words beside it or in its label.** None is ever the only sign of anything.
+
 ---
 
-## 4. The five domains (fixed)
+## 4. The domains
 
-`D01 Acute Frailty` · `D02 Clinical Psychology` · `D03 Palliative Care` · `D04 Therapies & AHPs` · `D05 OPAT`
+Covered: `D01 Acute Frailty` · `D03 Palliative Care` · `D04 Therapies & AHPs`
 
-Five perspectives on one population (the city & the surrounding county); the key insights live at their intersections.
+Archived in November 2026, pages kept and labelled: `D02 Clinical Psychology` · `D05 OPAT`
+
+Three perspectives on the care of older people; the key insights live at their intersections.
 
 ---
 
@@ -102,7 +116,7 @@ Page background `--vf-surface`. Order of blocks, top to bottom:
 - Definition: system-sans ~15–19px, `--vf-ink`; the term "Value added time" in `--vf-gold-dark`, weight 600.
 - Note line beneath in mono ~11–12px, `--vf-ink-muted`.
 
-**5.4 Five domains grid**
+**5.4 Domains grid** (all five, the two archived ones marked "to Nov 2026")
 - `display:grid; grid-template-columns: repeat(5,1fr); gap:12px` (collapse to 2-up under ~720px).
 - Each chip: `--vf-surface-raised`, 1px `--vf-rule` border, 2px `--vf-teal` top border, radius `0 0 4px 4px`, centered. Mono `D0n` ID in `--vf-teal`; domain name system-sans ~13px `--vf-ink`.
 

@@ -1,0 +1,17 @@
+{{- /* The papers on one claim, month by month, on a line that runs into the claim (26 December 2026). Takes the dict
+       lane-rows.html returns, and new (papers dated after this came in the latest week). A paper that tests the claim
+       stands above the line, under the sign for what it does. One about the same care that does not test it hangs
+       below. A decision is a small circle on the line, after the papers of its month. The line is dashed before the
+       claim was written. No score is added up: each square is one paper. */ -}}
+{{- $new := .new -}}
+<ol class="lane" role="list">
+  {{- range .rows }}{{ $any := or .a .b .d .wait }}
+  <li class="lane-m" data-m="{{ .m.name }}"{{ if not $any }} aria-hidden="true"{{ end }}>
+    {{- if $any }}<span class="sr-only">{{ .m.full }}: </span>{{ end }}
+    {{- with .a }}<span class="lane-up">{{ range . }}<span class="lane-t">{{ partial "marks/use.html" (dict "id" (printf "r-%s" .relation)) }}{{ partial "marks/paper.html" (dict "r" . "link" true "does" .relation "new" (gt .date $new)) }}</span>{{ end }}</span>{{ end }}
+    {{- with .b }}<span class="lane-dn">{{ range . }}{{ partial "marks/paper.html" (dict "r" . "link" true "does" .relation "new" (gt .date $new)) }}{{ end }}</span>{{ end }}
+    {{- if .wait }}<span class="lane-on" title="Waiting for a decision">{{ partial "marks/use.html" (dict "id" "d-waiting") }}<span class="sr-only">Waiting for a decision. </span></span>
+    {{- else }}{{ with .d }}{{ $f := index . 0 }}<span class="lane-on" title="{{ range $i, $x := . }}{{ if $i }} · {{ end }}{{ $x.label }}, {{ (time $x.date).Format "2 Jan 2006" }}{{ end }}">{{ partial "marks/use.html" (dict "id" (printf "d-%s" $f.outcome)) }}<span class="sr-only">{{ range . }}{{ .label }}, {{ (time .date).Format "2 January 2006" }}. {{ end }}</span></span>{{ end }}{{ end }}
+  </li>
+  {{- end }}
+</ol>

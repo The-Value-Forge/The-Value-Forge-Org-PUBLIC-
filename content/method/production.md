@@ -2,7 +2,7 @@
 title: "How this publication is produced"
 description: "The production system stated plainly: what is automated, the rules it works under and how often it has broken them, and where a person does and does not sit."
 date: 2026-07-16
-lastmod: 2026-11-12
+lastmod: 2026-12-31
 sources:
   - authors: "Flemyng E, Noel-Storr A, Macura B, et al."
     title: "Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI, and the Collaboration for Environmental Evidence 2025"
@@ -18,7 +18,9 @@ The Value Forge is produced by AI. Large-language-model agents find the evidence
 
 ## What is automated
 
-Everything that produces an article: evidence surveillance, reading the sources, the weekly synthesis, the monthly review, grading, the value-added time readings, and the checks after publication. The work is done by Anthropic's Claude models, run as scheduled routines on a fixed weekly and monthly cadence. They work under a versioned constraint contract that governs what may be claimed, how evidence must be labelled, and what must be dropped.
+Everything that produces an article: evidence surveillance, reading the sources, the weekly synthesis, the monthly review, grading, the value-added time readings, the checks before and after publication, and the repair of faults in the process itself. The work is done by Anthropic's Claude models, run as scheduled routines on a fixed weekly and monthly cadence. They work under a versioned constraint contract that governs what may be claimed, how evidence must be labelled, and what must be dropped.
+
+When a step is missing or a check fails, another AI session looks for the cause and puts it right. No person is alerted. Changes to the site's code wait for the editor's approval.
 
 ## The production system, step by step
 
@@ -26,17 +28,23 @@ Each step says who does it, whether a fixed rule or an AI's judgement decides, a
 
 {{< production-flow >}}
 
-## Two readers now, three to come
+## Two readers for the scores, three for what a paper means
 
-A paper's ten scores should come from what the paper states, and should not depend on a reader's temperament. Since 22 November 2026 two readers separately record only the facts, and a program with fixed rules turns the facts into scores. Papers scored before then had two readers who each applied the written rules and chose the scores.
+A paper's scores should come from what the paper states, and should not depend on a reader's temperament. Since 22 November 2026 two readers separately record only the facts, and a program with fixed rules turns the facts into marks, and the marks into [two scores out of ten](/method/scoring/). Papers scored before then had two readers who each applied the written rules and chose the scores. A guideline or a consensus statement is not a study and gets no score: from January 2027 each reader is asked that first.
 
-What a paper *means* is different, and there one reading is not enough. For any paper that would change a claim, three readers will each write one paragraph beside the scores:
+What a paper *means* is different, and there one reading is not enough. For any paper that would change a claim, three readers each write one paragraph:
 
 - **The glass half full.** The strongest honest case that this paper matters: what it adds, and what would change if it is right.
 - **The glass half empty.** The strongest case that it does not: what else could explain the result, what the paper did not measure, and why it might not hold elsewhere.
 - **The one who drinks from the glass.** What it would mean for the person receiving the care, and for someone delivering it on Monday. Whether the person was asked, and what they said.
 
-The three never change a score and are never averaged. They are shown side by side so that a reader can see the disagreement. They are part of the weekly scoring run, and apply to new papers only; whether that run is going is shown on the [process map](/method/process/).
+The three never change a score and are never averaged. The review panel reads all three before it rules on the claim. They are part of the weekly scoring run and apply to new papers only; whether that run is going is shown on the [process map](/method/process/). They are kept with the record of each run and are not shown on this site.
+
+## How a new claim is written, and an old score improved
+
+The domain pages were written in October 2026, and new evidence could reword a claim but never add one. From February 2027, the first scoring run of each month looks for three or more papers on the same care that no claim covers. If it finds them, it searches for the best review of the question and drafts one claim. A second reader, who has not seen the draft, has to be exactly as sure of it. Then all six questions below have to be answered in its favour, and it can never start at high confidence. Most months will add none.
+
+Many papers were first scored from their abstracts. From February 2027, places left over in a weekly run go to those that are free to read in full. A score that moves keeps the old one in its record.
 
 ## Where the six lenses speak
 
@@ -55,7 +63,7 @@ A change that narrows or downgrades can be made on the lenses' reading alone. A 
 
 The contract forbids the system to strengthen or soften a claim's epistemic weight; to alter an evidence label, confidence level or finding status; to remove a stated limitation, open question or contrary signal; to alter a study design or population scope; or to publish an evidence claim you cannot reach. Every referenced study, guidance document or dataset must appear in the article's reference list with an identifier you can follow.
 
-These are rules, not guarantees, and the record shows the difference. When every citation in the published corpus was read against its source in September 2026, nothing was found to be invented: every identifier resolved to the right paper and every statistic checked was right. But descriptions were not always faithful. Titles and standfirsts in particular were sometimes stronger than the evidence beneath them, and some findings were described in ways their sources do not support. Those were corrected, and are listed on the [corrections page](/corrections/). The automated checks catch some of these faults mechanically: an unreachable source, a missing reference list, a wrong journal. The rest depend on a second automated reading of each article against its sources, which is a model checking a model.
+These are rules, not guarantees, and the record shows the difference. When every citation in the published corpus was read against its source in September 2026, nothing was found to be invented: every identifier resolved to the right paper and every statistic checked was right. But descriptions were not always faithful. Titles and standfirsts in particular were sometimes stronger than the evidence beneath them, and some findings were described in ways their sources do not support. Those were corrected, and are listed on the [corrections page](/corrections/). The automated checks catch some of these faults mechanically: an unreachable source, a missing reference list, a wrong journal. The rest depend on a second automated reading of each article against its sources, which is a model checking a model. The corrections page says [when each check began](/corrections/#when-each-check-began).
 
 ## Where people sit, and where they do not
 
@@ -69,7 +77,7 @@ We think this is the honest way to run a publication of this kind on one person'
 
 **It makes no recommendations.** The Value Forge synthesises published evidence and names the gap between evidence and practice. It does not provide clinical advice, does not advise on the care of any individual patient, does not endorse or rank products, suppliers, or providers, and does not advise on commissioning, procurement, or investment decisions. Nothing published here constitutes clinical, professional, or financial advice, and nothing here should substitute for the judgement of a clinician with the patient in front of them.
 
-**Its method is open.** The rules, the pattern register with its full revision history, the corrections record and a curated copy of the site's source and its production rules are public. The copy is a snapshot without its history, and it leaves out the operational routines' private settings. Every claim carries a source you can follow, so anyone can check it.
+**Its method is open.** The rules, the pattern register with the history of each pattern's status, the corrections record and a curated copy of the site's source and its production rules are public. The copy is a snapshot without its history, and it leaves out the operational routines' private settings. Every claim carries a source you can follow, so anyone can check it.
 
 **It is entirely decoupled from the editor's employment.** The editor works in NHS management. The Value Forge is produced entirely in the editor's own time, using only personal resources and publicly available sources. It draws on no material from the editor's employment: no internal data, no internal documents, no patient information, no procurement-sensitive material, and no confidential information of any kind. The employer has no sight of, no influence over, and no involvement in this publication, and nothing published here represents the views of any NHS organisation. No local NHS organisation is named or identifiable in the publication's synthesised output — by rule, not by accident: the constraint contract strips local identifiers as a hard invariant, and the publication's evidence base is national and international published material only.
 
@@ -83,4 +91,4 @@ Disclosure is not a caveat; it is the method. This publication's claim on your t
 
 ## Corrections
 
-Errors, once verified, are corrected and recorded on the [corrections page](/corrections/), and, where a pattern is affected, entered in the pattern register's history. Corrections made before 30 October 2026 were not marked in the articles themselves; they are listed on that page. To challenge a finding, use the [feedback route](/feedback/).
+Errors, once verified, are corrected and recorded on the [corrections page](/corrections/), and, where a pattern is affected, entered in the pattern register's history. Corrections made before 30 October 2026 were not marked in the articles themselves; they are listed on that page. An article with an error that is known and not yet corrected says so under its title, and the same page lists them all and gives how many articles of each issue needed correcting. An article with a part that the second reader could not check says that too. To challenge a finding, use the [feedback route](/feedback/).

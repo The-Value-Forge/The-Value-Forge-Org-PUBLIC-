@@ -4,7 +4,7 @@ domain_code: D05
 description: Oral treatment is non-inferior to intravenous for complex bone and joint infection and, at lower certainty, beyond it; home treatment has not been shown less safe than hospital but has never been compared by trial; nothing has been studied in frail older people
 archived:
   since: "2026-11"
-  note: "Not covered from November 2026, when this publication narrowed to acute frailty, palliative care and therapies. The assessment and evidence below are kept as they stood in October 2026 and will not be re-assessed, but an error found in them is still corrected and listed on the corrections page. Like the other domains, its evidence was read mostly from abstracts and guidelines; unlike them, it will not be re-read against full papers, so an outcome a study reported only in its full text may be recorded here as not measured. Until the pipeline is rebuilt, new Signals in this field may still be published and listed below."
+  note: "Not covered from November 2026, when this publication narrowed to acute frailty, palliative care and therapies. The assessment and evidence below are kept as they stood in October 2026 and will not be re-assessed, but an error found in them is still corrected and listed on the corrections page. Like the other domains, its evidence was read mostly from abstracts and guidelines; unlike them, it will not be re-read against full papers, so an outcome a study reported only in its full text may be recorded here as not measured. The last Signal in this field was published on 13 November 2026."
 assessment:
   version: 3
   assessed: '2026-10-21'
@@ -612,6 +612,62 @@ sources:
     container: "NICE"
     year: 2015
     url: "https://www.nice.org.uk/guidance/ng15"
+  - authors: "Antimicrobial Resistance Collaborators"
+    title: "Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis"
+    container: "Lancet (London, England)"
+    year: 2022
+    detail: "399(10325):629-655"
+    pmid: "35065702"
+    doi: "10.1016/S0140-6736(21)02724-0"
+  - authors: "Peter S, Oberröhrmann C, Pfaff H, et al."
+    title: "Exploring patients' perspectives: a mixed methods study on Outpatient Parenteral Antimicrobial Therapy (OPAT) experiences"
+    container: "BMC health services research"
+    year: 2024
+    detail: "24(1):544"
+    pmid: "38685017"
+    doi: "10.1186/s12913-024-11017-9"
+  - authors: "Maaskant JM, de Vries T, Volle L, et al."
+    title: "Clinical and patient-reported outcomes of self-administered outpatient parenteral antimicrobial treatment (S-OPAT): a scoping review"
+    container: "Infection"
+    year: 2025
+    detail: "53(5):2083-2102"
+    pmid: "40354030"
+    doi: "10.1007/s15010-025-02549-1"
+  - authors: "Chapman AL, Seaton RA, Cooper MA, et al."
+    title: "Good practice recommendations for outpatient parenteral antimicrobial therapy (OPAT) in adults in the UK: a consensus statement"
+    container: "The Journal of antimicrobial chemotherapy"
+    year: 2012
+    detail: "67(5):1053-62"
+    pmid: "22298347"
+    doi: "10.1093/jac/dks003"
+  - authors: "Norris AH, Shrestha NK, Allison GM, et al."
+    title: "2018 Infectious Diseases Society of America Clinical Practice Guideline for the Management of Outpatient Parenteral Antimicrobial Therapy"
+    container: "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America"
+    year: 2019
+    detail: "68(1):e1-e35"
+    pmid: "30423035"
+    doi: "10.1093/cid/ciy745"
+  - authors: "Alsowaida YS, Benitez G, Bin Saleh K, et al."
+    title: "Effectiveness and Safety of Ceftriaxone Compared to Standard of Care for Treatment of Bloodstream Infections Due to Methicillin-Susceptible Staphylococcus aureus: A Systematic Review and Meta-Analysis"
+    container: "Antibiotics (Basel, Switzerland)"
+    year: 2022
+    detail: "11(3)"
+    pmid: "35326838"
+    doi: "10.3390/antibiotics11030375"
+  - authors: "Maraolo AE, Nobile M, Gentile I"
+    title: "Ceftriaxone for methicillin-susceptible Staphylococcus aureus bloodstream infections is associated with increased short-term mortality: a systematic review and meta-analysis"
+    container: "Annals of medicine"
+    year: 2026
+    detail: "58(1):2667672"
+    pmid: "42112603"
+    doi: "10.1080/07853890.2026.2667672"
+  - authors: "Onorato L, De Luca I, Ferrante M, et al."
+    title: "Oral Stepdown Therapy for Gram-Negative Bloodstream Infections: A Systematic Review and Meta-Analysis"
+    container: "European journal of clinical investigation"
+    year: 2026
+    detail: "56(8):e70244"
+    pmid: "42593719"
+    doi: "10.1111/eci.70244"
 ---
 
 ## The standing claim

@@ -19,7 +19,7 @@
 {{- $fu := 0 }}{{ range first 8 $syns }}{{ if findRE `(?i)follows? up|follow-up` .RawContent 1 }}{{ $fu = add $fu 1 }}{{ end }}{{ end -}}
 {{- /* Loop C: the register's moves in the month of the latest monthly review. */ -}}
 {{- $mon := index $mons 0 }}{{ $monAge := div ($now.Sub $mon.Date).Hours 24 }}{{ $mk := $mon.Date.Format "2006-01" -}}
-{{- $rank := dict "discarded" 0 "contested" 0 "provisional" 1 "emerging" 1 "qualified" 2 "confirmed" 3 "established" 3 -}}
+{{- $rank := dict "discarded" 0 "contested" 0 "emerging" 1 "provisional" 2 "qualified" 3 "confirmed" 4 "established" 4 -}}
 {{- $graded := 0 }}{{ $up := 0 }}{{ $down := 0 }}{{ $pats := site.Data.patterns.patterns | default slice -}}
 {{- range $pats }}{{ $prev := "" -}}
   {{- range .history }}{{ $s := lower (.status | default "") -}}
@@ -32,7 +32,7 @@
 {{- $papers := site.Data.evidence_scores.readings | default slice -}}
 {{- $sc := "" }}{{ range $papers }}{{ if gt .date $sc }}{{ $sc = .date }}{{ end }}{{ end -}}
 {{- $scAge := 9999 }}{{ with $sc }}{{ $scAge = div ($now.Sub (time .)).Hours 24 }}{{ end -}}
-{{- $dec := 0 }}{{ $lastDec := "" }}{{ range partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" .) }}{{ range $k, $v := .Params.foundations }}{{ if reflect.IsSlice $v }}{{ range $v }}{{ range .confidence_history }}{{ $dec = add $dec 1 }}{{ if gt (string .date) $lastDec }}{{ $lastDec = string .date }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $dec := 0 }}{{ $lastDec := "" }}{{ range $code := partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" $code) }}{{ range $k, $v := .Params.foundations }}{{ if reflect.IsSlice $v }}{{ range $i, $e := $v }}{{ range partial "evidence/claim-decisions.html" (dict "id" ($e.id | default (printf "%s-%s-%d" (upper $code) $k $i)) "history" $e.confidence_history) }}{{ $dec = add $dec 1 }}{{ if gt .date $lastDec }}{{ $lastDec = .date }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
 {{- /* Loop E: corrections. */ -}}
 {{- $nc := 0 }}{{ $lc := "" }}{{ range site.Data.corrections }}{{ $nc = add $nc 1 }}{{ if gt .date $lc }}{{ $lc = .date }}{{ end }}{{ end -}}
 {{- $lcAge := 9999 }}{{ with $lc }}{{ $lcAge = div ($now.Sub (time .)).Hours 24 }}{{ end -}}
@@ -60,7 +60,7 @@
 
   <section id="week" class="proc-sec">
     <h2>1 · The week</h2>
-    <p class="proc-p">When each routine is asked to run, in UTC. A run can start hours late. Where a routine leaves something on the site, the date it last did so is shown beside it.</p>
+    <p class="proc-p">When each routine is asked to run, in UTC. The cycle review, Monday's repairs and the email keep UK time, so in summer they run an hour earlier than shown. A run can start hours late. Where a routine leaves something on the site, the date on the latest is shown beside it.</p>
     {{- $lastD := dict "synthesis" $syn.Date "monthly" $mon.Date -}}
     {{- with $sc }}{{ $lastD = merge $lastD (dict "scored" (time .)) }}{{ end }}{{ with $lc }}{{ $lastD = merge $lastD (dict "correction" (time .)) }}{{ end }}
     <div class="proc-week" role="img" aria-label="A week, Monday to Sunday, with each routine's scheduled times; listed in full beneath.">
@@ -72,20 +72,20 @@
         {{- end }}
       </div>
     </div>
-    <ul class="proc-week__list">{{ range site.Data.production_flow.schedule }}<li><b>{{ .name }}</b>: {{ $n := len .days }}{{ if eq $n 7 }}daily{{ else if eq $n 5 }}weekdays{{ else }}{{ index (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday") (index .days 0) }}{{ end }} at {{ .at }}{{ with .note }}, {{ . }}{{ end }}.</li>{{ end }}</ul>
+    <ul class="proc-week__list">{{ range site.Data.production_flow.schedule }}<li><b>{{ .name }}</b>: {{ $n := len .days }}{{ if eq $n 7 }}daily{{ else if eq $n 5 }}weekdays{{ else }}{{ $names := slice }}{{ range .days }}{{ $names = $names | append (index (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday") .) }}{{ end }}{{ delimit $names ", " " and " }}{{ end }} at {{ .at }}{{ with .note }}, {{ . }}{{ end }}.</li>{{ end }}</ul>
   </section>
 
   <section id="chain" class="proc-sec">
     <h2>2 · The chain, from a paper to a page</h2>
-    <p class="proc-p">The steps in order. Up to the translator, each is an AI routine on a schedule; from the publishing run on, it is code. The articles wait for no one: each week publishes when it arrives, and is reviewed after. A scoring run that a program refuses waits for a person.</p>
+    <p class="proc-p">The steps in order. Up to the translator, each is an AI routine on a schedule; from the publishing run on, it is code. The articles wait for no person. From 9 January 2027 each week waits on Saturday to be read against its sources, until 18:00 at the latest, and is read again on Monday. A scoring run that a program refuses waits until its cause is repaired.</p>
     <ol class="proc-chain" role="list">
       <li><b>Morning brief</b><span>National bodies, Parliament and journals, every weekday. Internal.</span></li>
       <li><b>Evidence watch</b><span>PubMed, guidance and journals for the three domains, Friday. Each item labelled.</span></li>
       <li><b>Weekly synthesis</b><span>Reads the week and the published record; says what each item confirms, narrows or contradicts.</span></li>
       <li><b>Translator</b><span>Writes the public Signals and synthesis under a written charter.</span></li>
-      <li><b>Publishing run</b><span>A program checks every article and publishes it to the site.</span></li>
+      <li><b>Publishing run</b><span>Once the drafts have been read against their sources, a program checks every article and publishes it.</span></li>
       <li class="proc-chain__site"><b>The site</b><span>Signals, synthesis, archive, feed and front page change together.</span></li>
-      <li><b>Scoring and review</b><span>Sunday the week's papers are scored and claims moved; Monday the week is read against its sources.</span></li>
+      <li><b>Scoring and review</b><span>Sunday the week's papers are scored and claims moved; Monday the week is read a second time against its sources.</span></li>
     </ol>
   </section>
 
@@ -107,16 +107,16 @@
         <p>Each week checks the forecasts in the latest monthly review whose date has arrived, a vote or a publication, and records what happened.</p>
         <p class="proc-fig">A follow-up appears in {{ $fu }} of the last {{ len (first 8 $syns) }} syntheses.</p></article>
       <article class="proc-loop proc-loop--{{ $sC }}"><p class="proc-state">{{ index $word $sC }}</p><h3>C · The monthly pattern register</h3>
-        <p>On the first Sunday the monthly review reads the month and the domain pages, grades every pattern against <a href="/patterns/grading/">written rules</a>, and records each change. Next week's look-back reads them.</p>
+        <p>On the first Monday evening the monthly review reads the month and the domain pages, grades every pattern against <a href="/patterns/grading/">written rules</a>, and records each change. Next week's look-back reads them.</p>
         <p class="proc-fig">In {{ $mon.Date.Format "January 2006" }}: {{ $graded }} pattern grading{{ if ne $graded 1 }}s{{ end }} recorded, {{ $down }} downgrade{{ if ne $down 1 }}s{{ end }}, {{ $up }} upgrade{{ if ne $up 1 }}s{{ end }}.</p></article>
       <article class="proc-loop proc-loop--{{ $sD }}"><p class="proc-state">{{ index $word $sD }}</p><h3>D · Each paper moves the claims</h3>
-        <p>Each week's Signals are scored on the <a href="/method/scoring/">ten criteria</a> and linked to the domain claim they bear on. A paper that narrows or contradicts a claim goes to the review panel; its decision can change the claim, under rules a program enforces: down or narrower on the panel's reading, up only if every lens agrees, never to the top grade, and every change listed on the <a href="/corrections/">corrections page</a>.</p>
+        <p>The week's Signals that report a study with a PubMed number or a DOI get <a href="/method/scoring/">two scores out of ten</a>, up to seventeen papers a week, and are linked to the domain claim they bear on. A paper that narrows or contradicts a claim goes to the review panel; its decision can change the claim, under rules a program enforces: down or narrower on the panel's reading, up only if every lens agrees, never to the top grade, and every change listed on the <a href="/corrections/">corrections page</a>.</p>
         <p class="proc-fig">{{ len (uniq (apply $papers "index" "." "slug")) }} of {{ len $sigs }} Signals scored; the newest scored paper is from {{ with $sc }}{{ (time .).Format "2 January 2006" }}{{ else }}none yet{{ end }}. {{ $dec }} claim decision{{ if ne $dec 1 }}s{{ end }} recorded{{ with $lastDec }}, the latest on {{ (time .).Format "2 January 2006" }}{{ end }}.</p></article>
       <article class="proc-loop proc-loop--{{ $sE }}"><p class="proc-state">{{ index $word $sE }}</p><h3>E · Corrections</h3>
-        <p>Each Monday a reviewer reads the week's articles against their sources. A confirmed error is corrected at source and a note is published with it.</p>
-        <p class="proc-fig">{{ $nc }} correction note{{ if ne $nc 1 }}s{{ end }} published by the review{{ with $lc }}, the latest on {{ (time .).Format "2 January 2006" }}{{ end }}. All corrections, including those made by hand, are on the <a href="/corrections/">corrections page</a>.</p></article>
+        <p>Each Saturday, from 9 January 2027, a reviewer reads the drafts against their sources before they are published, and puts right what is wrong. Each Monday another reads the week's articles against their sources. A confirmed error is corrected at source and a note is published with it. Until then the article says that it has one.</p>
+        <p class="proc-fig">{{ $nc }} correction note{{ if ne $nc 1 }}s{{ end }} published with the article{{ if ne $nc 1 }}s{{ end }} they correct{{ with $lc }}, the latest on {{ (time .).Format "2 January 2006" }}{{ end }}. All corrections, including those to the site's own pages, are on the <a href="/corrections/">corrections page</a>.</p></article>
       <article class="proc-loop proc-loop--built"><p class="proc-state">Leaves no trace to read</p><h3>F · Recovery when a step fails</h3>
-        <p>On Friday, Saturday and Sunday evenings a watcher checks that each step's output exists, restarts the earliest one missing, and alerts the editor. The publishing run itself fails, and alerts, if a week has not arrived by Monday or arrives with no Signals. Neither leaves anything on the site to read, so this card cannot show whether they have acted.</p></article>
+        <p>On Friday, Saturday and Sunday evenings a watcher checks that each step left its output and that no publishing run or test has failed. What is wrong goes to a repair session, another AI run, which finds the cause and puts it right or does the missing step itself. On Mondays a repair session also works through a list of known faults. No person is alerted, and a change to the site's code waits for the editor's approval. None of this leaves anything on the site to read, so this card cannot show whether it has acted.</p></article>
       <article class="proc-loop proc-loop--{{ $sG }}"><p class="proc-state">{{ index $word $sG }}</p><h3>G · Patterns and claims read each other</h3>
         <p>The register grades patterns from the articles; the domain claims move with scored papers. The two are joined through the papers both cite: each claim names its patterns and each pattern page lists its claims. Where the two differ by two steps or more, the claim goes back to the panel with the weekly scoring.</p>
         <p class="proc-fig">{{ $linked }} of {{ len $pats }} patterns are linked to claims through shared papers.</p></article>
@@ -160,7 +160,7 @@
   <section id="rests" class="proc-sec">
     <h2>8 · What this page rests on</h2>
     <p class="proc-p">Everything on this page is read from the site's own published data when the site is built: the Signals, syntheses and monthly reviews, the pattern register, the evidence ledger's scores, each claim's history and the correction notes. Last built {{ $now.Format "2 January 2006, 15:04 UTC" }}.</p>
-    <p class="proc-p">It cannot see the routines' own run records, their internal briefs, or the drafts they pass between them, because none of those is published. A step that leaves no trace on the site is shown by its schedule, never as running. The watcher reads those records on the weekly cycle's three days, repairs what it can, and tells the editor what only he can fix.</p>
+    <p class="proc-p">It cannot see the routines' own run records, their internal briefs, or the drafts they pass between them, because none of those is published. A step that leaves no trace on the site is shown by its schedule, never as running. The watcher reads those records on the weekly cycle's three days and hands what is wrong to a repair session. What only the editor can fix goes on a list.</p>
   </section>
 </div>
 {{ end }}

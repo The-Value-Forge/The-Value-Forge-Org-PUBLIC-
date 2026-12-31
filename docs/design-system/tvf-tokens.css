@@ -23,7 +23,7 @@
   --vf-teal-light:  #E1F5EE;  /* domain tags, "established" pill fill */
   --vf-teal-dark:   #0F6E56;  /* pattern status text, deep accents */
 
-  /* — Gold: VAT callout only. Rarity is the meaning. — */
+  /* — Gold: value-added time only. Rarity is the meaning. — */
   --vf-gold:        #B8945A;  /* VAT callout accent */
   --vf-gold-light:  #FAF0E0;  /* VAT callout block background */
   --vf-gold-dark:   #8B6020;  /* VAT label text */

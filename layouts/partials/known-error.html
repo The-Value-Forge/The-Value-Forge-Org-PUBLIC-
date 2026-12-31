@@ -1,0 +1,17 @@
+{{- /* Under an article's title: we have found an error in it and have not corrected it yet (January 2027). The daily
+       sync writes data/known_errors.json from the review's own record (scripts/review_cycle.py --readers) in the same
+       commit as the articles, so the note goes when the correction arrives. Beneath it, the passages that the second
+       reader could not check, from the same file (30 December 2026). Nothing to show, nothing drawn.
+       Context: the Page. */ -}}
+{{- with .File }}{{ with index (site.Data.known_errors.waiting | default dict) .Path }}
+<aside class="known-error" aria-label="Error not yet corrected" data-pagefind-ignore>
+  <p><strong>Error not yet corrected.</strong> We found an error in this article on {{ (time .found).Format "2 January 2006" }} and have not put it right yet.{{ if .serious }} It could mislead you about what the evidence shows.{{ end }}</p>
+  {{- with .says }}<p>{{ delimit . " " }}</p>{{ end }}
+  <p>Check anything you rely on against its source. <a href="/corrections/#not-yet-corrected">All errors waiting to be corrected</a></p>
+</aside>
+{{- end }}
+{{- with index (site.Data.known_errors.unchecked | default dict) .Path }}
+<aside class="known-error known-error--unchecked" aria-label="Not fully checked" data-pagefind-ignore>
+  <p><strong>Not fully checked.</strong> After we publish, a second AI reader checks each article against its sources. Here it could not check {{ . }}. That part rests on the first reading alone.</p>
+</aside>
+{{- end }}{{ end -}}

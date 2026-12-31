@@ -1,10 +1,7 @@
 {{ define "main" }}
-{{- /* The evidence timeline (/patterns/timeline/), rebuilt 18 Oct 2026 (T-83).
-       The full-size Loom (partials/loom.html), built from the archive at build
-       time like the front page, then the same record as text, month by month:
-       editions, syntheses, cross-domain signals and every move in the pattern
-       register, including the October 2026 re-grade. Replaces a client-drawn
-       chart that rendered differently on each load. */ -}}
+{{- /* The evidence timeline (/patterns/timeline/), built from the archive: the weeks as a picture, then the same record as
+       text, month by month: editions, syntheses, cross-domain signals and every move in the pattern register, including the
+       October 2026 re-grade. */ -}}
 {{- $signals := where site.RegularPages "Section" "signal" -}}
 {{- $synths := where site.RegularPages "Section" "synthesis" -}}
 {{- $monthlies := where site.RegularPages "Section" "monthly" -}}
@@ -18,12 +15,10 @@
   {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
 </div>
 
-{{- /* The weekly grid (rebuilt 20 November 2026, replacing the Loom, which
-       the front page had already dropped on 7 November). One column per weekly cycle, one row
-       per domain in scope, one muted row for the two archived domains. A cell's
-       fill steps with the number of Signals that week; a ring marks a Signal
-       that also spans another domain. The column header links to that week's
-       synthesis. Rows above carry the monthly editions and the pattern moves. */ -}}
+{{- /* The weekly picture (20 November 2026; in the marks every page uses since January 2027). One column per weekly
+       cycle, read downwards: the papers that came in, one small square each, a row for every domain in scope and a muted
+       one for the two archived; the claims decided; the patterns moved; the monthly review. The date links to that week's
+       synthesis. */ -}}
 {{- /* One lane per live domain, and one muted lane for every archived one,
        all from the shared domain list. */ -}}
 {{- $lanes := slice -}}
@@ -33,6 +28,13 @@
 {{- /* every Signal is filed under its cycle's Friday */ -}}
 {{- $wk := dict -}}
 {{- range $signals }}{{ $wd := int .Date.Weekday }}{{ $off := mod (add (sub $wd 5) 7) 7 }}{{ $k := (.Date.AddDate 0 0 (int (mul -1 $off))).Format "2006-01-02" }}{{ $wk = merge $wk (dict $k ((index $wk $k | default slice) | append .)) }}{{ end -}}
+{{- /* how each Signal's paper was read, and what was decided about the claims each week */ -}}
+{{- $read := dict -}}
+{{- range site.Data.evidence_scores.readings | default slice }}{{ $read = merge $read (dict .slug (cond (eq (int .read) 2) "full" "abstract")) }}{{ end -}}
+{{- $decs := dict -}}
+{{- range $code := partial "domains/live-slugs.html" . }}{{ with site.GetPage (printf "/domain/%s" $code) }}{{ range $k, $v := .Params.foundations }}{{ if reflect.IsSlice $v }}{{ range $i, $e := $v }}{{ if reflect.IsMap $e }}{{ $cid := $e.id | default (printf "%s-%s-%d" (upper $code) $k $i) }}
+  {{- range partial "evidence/claim-decisions.html" (dict "id" $cid "history" $e.confidence_history) }}{{ $dd := time .date }}{{ $dk := ($dd.AddDate 0 0 (int (mul -1 (mod (add (sub (int $dd.Weekday) 5) 7) 7)))).Format "2006-01-02" }}{{ $decs = merge $decs (dict $dk ((index $decs $dk | default slice) | append .)) }}{{ end }}
+{{- end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
 {{- $synByWk := dict -}}
 {{- range $synths }}{{ $wd := int .Date.Weekday }}{{ $off := mod (add (sub $wd 5) 7) 7 }}{{ $synByWk = merge $synByWk (dict ((.Date.AddDate 0 0 (int (mul -1 $off))).Format "2006-01-02") .) }}{{ end -}}
 {{- $sortedS := $signals.ByDate -}}
@@ -47,13 +49,13 @@
 <div class="container">
   <section class="tlg" aria-labelledby="tlg-title">
     <h2 id="tlg-title" class="tlg-title">Week by week</h2>
-    <p class="tlg-lede">Each column is one weekly cycle; open its date for that week's synthesis. Each square counts the Signals published in a domain that week. A ring marks a week in which a Signal in that domain also spanned another.</p>
+    <p class="tlg-lede">Each column is one weekly cycle; open its date for that week's synthesis. Read it downwards: the papers that came in, one small square each, then the claims decided, the patterns that moved and the monthly review. A Signal filed under two domains has a square in both.</p>
     {{- /* The latest year (up to 52 cycles) stands open; each earlier calendar
            year folds below it, newest first, in the same grid. Past about 36
-           columns the count leaves the squares and stays in each title. */ -}}
+           columns the counts beside the marks stay only in each title. */ -}}
     {{- $recent := $weeks }}{{ $older := slice }}
     {{- if gt (len $weeks) 52 }}{{ $recent = last 52 $weeks }}{{ $older = first (sub (len $weeks) 52) $weeks }}{{ end }}
-    {{- $args := dict "wk" $wk "syn" $synByWk "monthlies" $monthlies "pmoves" $pmoves "lanes" $lanes }}
+    {{- $args := dict "wk" $wk "read" $read "decs" $decs "newest" ($f1.Format "2006-01-02") "syn" $synByWk "monthlies" $monthlies "pmoves" $pmoves "lanes" $lanes }}
     <p class="tlg-hint" hidden>The latest week is on the right. Scroll sideways for earlier weeks.</p>
     {{ partial "patterns/timeline-grid.html" (merge $args (dict "weeks" $recent "dense" (gt (len $recent) 36))) }}
     <script>(function(){var s=document.querySelector('.tlg > .tlg-scroll');if(s&&s.scrollWidth>s.clientWidth){s.scrollLeft=s.scrollWidth;s.classList.add('tlg-scroll--cut');var h=document.querySelector('.tlg-hint');if(h)h.hidden=false;}})();</script>
@@ -111,7 +113,7 @@
         <div><dt>Signals across domains</dt><dd><ul role="list">{{ range sort . "Date" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="tl-move">{{ delimit (apply (partial "as-slice.html" .Params.domain) "upper" ".") " · " }}</span></li>{{ end }}</ul></dd></div>
         {{- end }}
         {{- /* One line per pattern per month: its register moves that month, then
-               the October 2026 re-grade where it changed the status shown. */ -}}
+               its latest re-grade where it changed the status shown. */ -}}
         {{- $moves := slice -}}
         {{- range partial "patterns/by-id.html" $patterns }}{{ $p := . }}
           {{- $labels := slice -}}{{- $down := false -}}
@@ -119,13 +121,13 @@
           {{- range $hi, $h := $p.history }}{{ $s := lower $h.status }}
             {{- if eq $h.date $key }}
               {{- if eq $hi 0 }}{{ $labels = $labels | append (printf "entered as %s" $s) }}
-              {{- else if ne $s $prev }}{{ $sd := index $sk $s }}{{ if and $sd (eq $sd.direction "down") }}{{ $labels = $labels | append (printf "downgraded to %s" $s) }}{{ $down = true }}{{ else }}{{ $labels = $labels | append (printf "moved to %s" $s) }}{{ end }}
+              {{- else if ne $s $prev }}{{ $sd := index $sk $s }}{{ if and $sd (eq $sd.direction "down") }}{{ $labels = $labels | append (printf "downgraded: %s" (lower $sd.label)) }}{{ $down = true }}{{ else }}{{ $labels = $labels | append (printf "moved to %s" $s) }}{{ end }}
               {{- else }}{{ $labels = $labels | append "reconfirmed" }}{{ end }}
             {{- end }}
             {{- $prev = $s -}}
           {{- end }}
-          {{- with $grades }}{{ if eq (substr .graded 0 7) $key }}{{ with $p.grade }}{{ if and $p.grade_current (ne .status .register_status) }}
-            {{- $labels = $labels | append (printf "re-graded %s → %s" .register_status .status) }}{{ $down = true }}
+          {{- with $grades }}{{ $gd := .graded }}{{ with $p.grade }}{{ if eq (substr (.graded | default $gd) 0 7) $key }}{{ if and $p.grade_current (ne .status .register_status) }}
+            {{- $labels = $labels | append (printf "re-graded %s → %s" (lower (index $sk .register_status).label) (lower (index $sk .status).label)) }}{{ $down = true }}
           {{- end }}{{ end }}{{ end }}{{ end }}
           {{- with $labels }}{{ $moves = $moves | append (dict "p" $p "label" (delimit . "; ") "down" $down) }}{{ end }}
         {{- end }}

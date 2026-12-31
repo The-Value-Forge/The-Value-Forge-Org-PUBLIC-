@@ -60,7 +60,7 @@ is exactly the error the foundation forbids.
 
 ### The synthesis is the USP
 
-The five domains (D01–D05) are five lenses on one question — *where does NHS practice
+The three domains covered (D01, D03, D04) are lenses on one question — *where does NHS practice
 stand against world best practice?* The most consequential intelligence lives at the
 **intersections**, not within a single domain. Write toward those crossings.
 

@@ -1,0 +1,69 @@
+{{- /* The study review on a Signal (26 December 2026): the paper's two scores out of ten and what made them, then where
+       it sits: the claim it bears on and the patterns it feeds, joined as one chain. The other half of the link a
+       domain page makes. A guideline or a consensus statement has no score, and says why in the same place
+       (30 December 2026). Context: the Page. Renders nothing for any other Signal with no score. */ -}}
+{{- $slug := "" }}{{ with .File }}{{ $slug = .ContentBaseName }}{{ end }}{{ $r := false -}}
+{{- range site.Data.evidence_scores.readings | default slice }}{{ if eq .slug $slug }}{{ $r = . }}{{ end }}{{ end -}}
+{{- with $r -}}
+{{- $W := site.Data.score_words }}{{ $full := eq (int .read) 2 }}{{ $parts := partial "evidence/parts.html" . -}}
+{{- $rel := index $W.relations .relation }}{{ $claim := partial "evidence/claim.html" .claim }}{{ $pats := partial "patterns/of-article.html" $ -}}
+<aside class="rv" aria-labelledby="rv-t">
+  <h2 class="rv-k" id="rv-t">Study review</h2>
+  <div class="rv-two">
+    {{- range $sc := slice "trust" "matters" }}{{ $S := index $W.scores $sc }}{{ $n := int (index $r $sc) }}{{ $band := index $r (printf "%s_band" $sc) }}
+    <div class="rv-score">
+      <p class="rv-tile{{ if $full }} rv-tile--full{{ end }}{{ if and (eq $sc "matters") (eq (int $r.asked) 2) }} rv-tile--asked{{ end }}"><b>{{ $n }}</b><span>of 10</span></p>
+      <p class="rv-say"><b>{{ $S.ask }}</b><span>{{ index $S $band }}</span></p>
+    </div>
+    {{- end }}
+  </div>
+  {{- $good := slice }}{{ $weak := slice }}{{ range $parts }}{{ $s := .short }}{{ if eq .mark 2 }}{{ $good = $good | append $s }}{{ else if eq .mark 0 }}{{ $weak = $weak | append $s }}{{ end }}{{ end }}
+  <dl class="rv-gw">
+    <div><dt>Good</dt><dd>{{ with $good }}{{ delimit . "; " }}{{ else }}nothing met in full{{ end }}</dd></div>
+    <div><dt>Weak</dt><dd>{{ with $weak }}{{ delimit . "; " }}{{ else }}nothing missed altogether{{ end }}</dd></div>
+  </dl>
+  <details class="rv-all">
+    <summary>How it got these scores</summary>
+    {{- range $sc := slice "trust" "matters" }}{{ $S := index $W.scores $sc }}{{ $n := int (index $r $sc) }}
+    {{- $mine := where $parts "score" $sc }}{{ $sum := 0 }}{{ range $mine }}{{ $sum = add $sum .mark }}{{ end }}
+    {{- $raw := int (math.Floor (add (div (mul $sum 5.0) (len $mine)) 0.5)) }}
+    <section class="rv-part">
+      <h3>{{ $S.ask }} <span>{{ $n }} of 10</span></h3>
+      <ul role="list">
+        {{- range $mine }}
+        <li><span class="pip pip--{{ .mark }}" role="img" aria-label="{{ index $W.levels .mark }}"><i></i><i></i></span>
+          <div><p class="rv-q">{{ .ask }}</p><p>{{ .say }}</p>
+          {{- with .work }}{{ with .why }}<p class="rv-why">{{ delimit . " · " }}</p>{{ end }}{{ if ne (int .first) (int .second) }}<p class="rv-why">The two readers differed here, {{ int .first }} and {{ int .second }} out of 2. The lower stands.</p>{{ end }}{{ end }}</div></li>
+        {{- end }}
+      </ul>
+      {{- if gt $raw $n }}{{ $by := slice }}{{ $key := where $mine "decides" true }}{{ $low := cond (eq $n 4) 0 1 }}
+      {{- range $key }}{{ if le .mark $low }}{{ $by = $by | append (printf "“%s”" .ask) }}{{ end }}{{ end }}{{ if not $by }}{{ range $mine }}{{ if eq .mark 0 }}{{ $by = $by | append (printf "“%s”" .ask) }}{{ end }}{{ end }}{{ end }}
+      <p class="rv-held">The marks add up to {{ $raw }}. It is held at {{ $n }} by {{ delimit $by ", " " and " }}, because a strength elsewhere can't make up for that.</p>
+      {{- end }}
+    </section>
+    {{- end }}
+    <section class="rv-part">
+      <h3>About our reading, not the study</h3>
+      <p>{{ if $full }}The scores rest on the full paper.{{ else }}The scores rest on its abstract alone. The full paper may answer more than this does.{{ end }} Two AI readers marked it, each without seeing the other's marks, and no person has checked them.{{ if eq (int (index .scores "9")) 0 }} This site had already published this paper.{{ end }} <a href="/method/scoring/">How the scores work</a></p>
+    </section>
+  </details>
+  <h2 class="rv-k rv-k--2">Where it sits</h2>
+  <ol class="rv-chain" role="list">
+    <li>{{ partial "marks/paper.html" (dict "r" . "does" .relation) }}<div><p class="rv-c1">{{ if $rel.tests }}{{ partial "marks/use.html" (dict "id" (printf "r-%s" .relation)) }}{{ end }}{{ if $claim }}{{ if eq .relation "bears_on" }}About the care in this claim, but doesn't test it{{ else if eq .relation "source" }}Already part of the evidence for this claim{{ else }}{{ replace $rel.word "it" "this claim" 1 }}{{ end }}{{ else }}{{ $rel.word }}{{ end }}</p></div></li>
+    {{- with $claim }}{{ $np := len (partial "evidence/unique-papers.html" (where site.Data.evidence_scores.readings "claim" .id)) }}
+    <li>{{ partial "marks/use.html" (dict "id" (printf "c-%s" .conf)) }}<div><p class="rv-c1"><a href="{{ .url }}">{{ .name }}</a></p><p>{{ .text }}</p><p class="rv-c3">{{ replace .conf "_" " " | humanize }} confidence · {{ $np }} paper{{ if ne $np 1 }}s{{ end }} since May 2026</p></div></li>
+    {{- else }}
+    <li>{{ partial "marks/use.html" (dict "id" "d-waiting") }}<div><p class="rv-c1">{{ if eq .relation "out_of_scope" }}No claim to set it beside{{ else }}No claim covers this yet{{ end }}</p></div></li>
+    {{- end }}
+    {{- range $pats }}
+    <li>{{ partial "marks/use.html" (dict "id" (printf "p-%s" (lower .status))) }}<div><p class="rv-c1"><a href="/patterns/{{ lower .id }}/">{{ .title }}</a></p><p class="rv-c3">{{ .id }} · {{ partial "patterns/word.html" .status }}</p></div></li>
+    {{- end }}
+  </ol>
+  {{ partial "evidence/key.html" (dict "for" "signal") }}
+</aside>
+{{- else }}{{ if in (site.Data.evidence_scores.guidance | default slice) $slug }}
+<aside class="rv" aria-labelledby="rv-t">
+  <h2 class="rv-k" id="rv-t">Why there is no score</h2>
+  <p class="rv-say"><b>This is a set of recommendations, not a study</b><span>Our scores ask how a study was done. A guideline or a consensus statement says what an organisation or a panel of experts recommends, from studies that others have done and from its own judgement. <a href="/method/scoring/">How papers are scored</a></span></p>
+</aside>
+{{- end }}{{ end -}}

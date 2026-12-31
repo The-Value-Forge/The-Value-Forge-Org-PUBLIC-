@@ -1,0 +1,15 @@
+{{- /* Every decision on one claim, newest first (22 December 2026). Takes a dict:
+       id, and history (the claim's confidence_history, if any). A decision that
+       changed the claim is read from its history; one that left it as it was has
+       its reason in data/evidence_scores.json (from the decisions queue). Returns
+       a slice of dicts: date, outcome (its mark in marks/sprite.html), label, note,
+       slugs, patterns, kept. */ -}}
+{{- $id := .id -}}
+{{- $rows := where (site.Data.evidence_scores.decisions | default slice) "claim" $id -}}
+{{- $word := dict "raised" "Confidence raised" "lowered" "Confidence lowered" "narrowed" "Narrowed" -}}
+{{- $out := slice -}}
+{{- range .history }}{{ $d := string .date }}{{ $label := "Reworded" }}{{ $oc := "reworded" }}{{ $slugs := slice -}}
+  {{- range $rows }}{{ if and (eq .date $d) (ne .outcome "unchanged") }}{{ $label = index $word .outcome }}{{ $oc = .outcome }}{{ $slugs = .slugs }}{{ end }}{{ end -}}
+  {{- $out = $out | append (dict "date" $d "outcome" $oc "label" $label "note" .note "slugs" $slugs "patterns" slice "kept" false) }}{{ end -}}
+{{- range $rows }}{{ if eq .outcome "unchanged" }}{{ $out = $out | append (dict "date" .date "outcome" "unchanged" "label" "Stayed the same" "note" .note "slugs" .slugs "patterns" .patterns "kept" true) }}{{ end }}{{ end -}}
+{{- return (sort $out "date" "desc") -}}

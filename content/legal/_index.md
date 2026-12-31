@@ -6,7 +6,7 @@ layout: "simple"
 date: 2026-07-17
 ---
 
-*Last updated 27 July 2026. Material changes to this page are dated.*
+*Last updated 30 December 2026. Material changes to this page are dated.*
 
 *This page sets out what this publication is, what it promises, and how its content may be used. The [terms of use](/terms/) set out the terms on which the site is offered — what you may and may not do with it. Read them together.*
 
@@ -56,20 +56,20 @@ Cited studies, guidance, and policy documents remain the property of their publi
 
 This is a static site, and you can read all of it without giving us anything.
 
-**We do not track you. There is no analytics of any kind** — no Google Analytics, no Plausible, Fathom, Matomo or equivalent, no tag manager, no advertising or social pixels, and no "anonymised" measurement either. **This site sets no cookies.** Search runs entirely inside your browser; typing a query sends nothing to us. Fonts are served from this site rather than a font network. There are no third-party scripts, trackers, or embedded images, with one exception: the [feedback page](/feedback/) embeds Google's form, described below. On every other page the only external addresses are ordinary links you can choose to click.
+**This site does not track you. There is no analytics of any kind** — no Google Analytics, no Plausible, Fathom, Matomo or equivalent, no tag manager, no advertising or social pixels, and no "anonymised" measurement either. **This site sets no cookies.** Search runs entirely inside your browser; typing a query sends nothing to us. Fonts are served from this site rather than a font network. There are no third-party scripts, trackers, or embedded images, with one exception: the [feedback page](/feedback/) embeds Google's form, described below. On every other page the only external addresses are ordinary links you can choose to click.
 
-That is a deliberate position, not an oversight, and it is checkable — the site's full source is public.
+That is a deliberate position, not an oversight, and it is checkable: a copy of the site's source is [public](/method/open-source/).
 
 **Who does touch anything, and what they get:**
 
 - **Netlify** hosts the site and provides its DNS. Serving a page necessarily involves your IP address and browser reaching their servers, and they process standard server logs under [Netlify's privacy policy](https://www.netlify.com/privacy/). We do not receive, request, or store those logs.
 - **GoDaddy** is the domain registrar and nothing more. The domain's nameservers are Netlify's, so no visit to this site — and not even a DNS lookup for it — reaches GoDaddy. They hold the registration record, not your data.
 - **Google** provides the feedback form. Opening the [feedback page](/feedback/) loads that form from Google, so Google receives your visit to that page and may set its own cookies there, under [Google's privacy policy](https://policies.google.com/privacy). If you send feedback, Google processes what you submit. No other page loads anything from Google. (Until 30 October 2026 this paragraph said the form was not yet live; it had been live since August, and the paragraph was corrected.)
-- **MailerLite** stores your email address, and only if you choose to subscribe.
+- **MailerLite** stores your email address and the record described under "The email edition" below, and only if you choose to subscribe.
 
 If you never subscribe and never send feedback, the complete record of you held by this publication is nothing at all.
 
-**The email edition.** If you subscribe, we hold the email address you give us, and nothing else. The lawful basis is your consent, given by subscribing — UK direct-marketing rules require an opt-in for email of this kind, and subscribing is that opt-in. The address is used solely to send you this publication: never sold, rented, or shared for anyone else's marketing, and never used to profile you. There is no subscriber list at all until you join one.
+**The email edition.** If you subscribe, MailerLite holds for us the email address you give, when you subscribed, how many emails we have sent you, and which links you followed in them. It can also hold the internet address you subscribed from. We have switched off the tracking of who opens an email. MailerLite offers no way to switch off the record of links, and we do not use it. (Until January 2027 this paragraph said that we held your address and nothing else, and the front page said "no tracking". Neither was true of the emails.) The lawful basis is your consent, given by subscribing — UK direct-marketing rules require an opt-in for email of this kind, and subscribing is that opt-in. The address is used solely to send you this publication: never sold, rented, or shared for anyone else's marketing, and never used to profile you. There is no subscriber list at all until you join one.
 
 Emails are sent using [MailerLite](https://www.mailerlite.com/legal/privacy-policy), which stores and sends on our behalf as our **data processor**, under their terms. That arrangement governs what MailerLite does with the data; it does not transfer any responsibility away from this publication. We remain the controller, and requests about your data are ours to answer.
 
@@ -81,7 +81,7 @@ Emails are sent using [MailerLite](https://www.mailerlite.com/legal/privacy-poli
 
 We do not write back. Where something sent to us changes what we do, we may record the theme and the outcome, anonymised — most submissions will not appear. We never publish your identity or any identifying detail. The full handling is on the [feedback page](/feedback/) and in the [terms of use](/terms/).
 
-**Your rights.** Under UK data protection law you may ask what we hold about you, ask us to correct or erase it, or withdraw consent at any time. There is very little to ask about — an email address, or nothing at all — but the route is real: use the [feedback route](/feedback/) and we will action it. Using a processor does not move these obligations; they remain ours.
+**Your rights.** Under UK data protection law you may ask what we hold about you, ask us to correct or erase it, or withdraw consent at any time. There is very little to ask about — an email address and the record kept with it, or nothing at all — but the route is real: use the [feedback route](/feedback/) and we will action it. Using a processor does not move these obligations; they remain ours.
 
 **This is the one thing the feedback disclaimer does not touch.** Elsewhere we say plainly that we do not reply to feedback and are not obliged to act on it. That is about suggestions and editorial judgement. It has no application to a data protection request: those are your rights in law, not requests for a favour, and they are answered whether or not we agree with anything else you sent.
 

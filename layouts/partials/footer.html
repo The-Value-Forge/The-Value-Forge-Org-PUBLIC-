@@ -12,9 +12,9 @@
       {{- with site.Params.repo_url }}<li><a href="{{ . }}" rel="noopener">Source</a></li>{{- end }}
       <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC&nbsp;BY&nbsp;4.0</a></li>
     </ul>
-    <span class="footer-codes">{{ delimit (partial "domains/live-codes.html" .) " · " }} — 2026</span>
+    <span class="footer-codes">{{ delimit (partial "domains/live-codes.html" .) " · " }} — {{ now.Format "2006" }}</span>
     {{- if ne site.Params.alpha_phase false }}
-    <p class="footer-alpha">Alpha — this site is in early build; some elements (the email edition, the feedback form) are still being finished. <a href="/method/">Read the method</a>.</p>
+    <p class="footer-alpha">Alpha — this site is in early build, and its method is still being tested. <a href="/method/">Read the method</a>.</p>
     {{- end }}
   </div>
 </footer>

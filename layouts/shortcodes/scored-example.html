@@ -1,0 +1,8 @@
+{{- /* One published Signal's study review, as the worked example on /method/scoring/. Argument: the Signal's file name
+       without .md. Renders nothing if that Signal is ever withdrawn or unscored. */ -}}
+{{- with site.GetPage (printf "/signal/%s" (.Get 0)) }}
+<figure class="rv-eg">
+  <figcaption>An example: <a href="{{ .RelPermalink }}">{{ .Title }}</a></figcaption>
+  {{ partial "evidence/review.html" . }}
+</figure>
+{{- end }}

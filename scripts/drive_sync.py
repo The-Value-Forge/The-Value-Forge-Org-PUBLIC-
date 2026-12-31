@@ -34,16 +34,13 @@ Required env vars:
   GDRIVE_FOLDER_ID            ID of the Drive folder to sync from.
 """
 import calendar
+import datetime
 import io
 import json
 import os
 import re
 import sys
 from pathlib import Path
-
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaIoBaseDownload
 
 ROUTING = {
     "signal--":    Path("content/signal"),
@@ -387,12 +384,86 @@ def discard_blocked(pid: str, grades: dict) -> str | None:
         return "it has no grade card, so nobody has recorded that its sources were read"
     if card.get("status") != "discarded":
         return f"its grade card says {card.get('status')}"
-    evidence = card.get("evidence") or {}
-    if evidence.get("favours_opposite"):
+    if (card.get("evidence") or {}).get("favours_opposite"):
         return None
-    unread = evidence.get("unverified")
-    if unread != 0:
-        return f"its grade card counts {unread} source(s) nobody has read"
+    unread = card.get("unread")
+    if unread is None:
+        return "its grade card does not say which of its sources were read"
+    if unread:
+        return f"its grade card lists {len(unread)} source(s) that no grade has weighed"
+    return None
+
+
+CARDS_FROM = "2027-01"  # the first month whose monthly was asked to write its own cards
+CARD_VERDICTS = {"confirms", "qualifies", "contradicts", "silent"}
+
+
+def card_problems(card) -> list[str]:
+    """What stops the monthly's own grade card going on a pattern's page; [] if nothing."""
+    if not isinstance(card, dict):
+        return ["not an object"]
+    bad = [f"no {k}" for k in ("claim", "disproof", "finding")
+           if not (isinstance(card.get(k), str) and card[k].strip())]
+    ev = card.get("evidence")
+    if not isinstance(ev, dict) or any(type(ev.get(k)) is not int or ev[k] < 0
+                                       for k in ("fitting", "not_testing", "recognition")):
+        bad.append("evidence needs fitting, not_testing and recognition as whole numbers")
+    elif not isinstance(ev.get("span_earned"), list):
+        bad.append("evidence needs span_earned as a list")
+    for k in ("unread", "read_now"):
+        rows = card.get(k, [] if k == "read_now" else None)
+        if not isinstance(rows, list) or not all(isinstance(r, dict) and r.get("name") for r in rows):
+            bad.append(f"{k} must be a list of sources, each with a name")
+    if not isinstance(card.get("starting"), list) or not all(
+            isinstance(s, dict) and re.fullmatch(r"D\d\d", str(s.get("d"))) and s.get("v") in CARD_VERDICTS
+            for s in card["starting"]):
+        bad.append("starting must be a list of domains, each with one of " + ", ".join(sorted(CARD_VERDICTS)))
+    if card.get("searched") and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(card["searched"])):
+        bad.append("searched is not a date")
+    return bad
+
+
+def newest_card(cp: dict, grades: dict) -> dict:
+    """The card the page shows: the monthly's own if it covers a later month than the session's."""
+    own, hand = cp.get("card") or {}, grades.get(cp.get("id")) or {}
+    return own if str(own.get("graded_through") or "") > str(hand.get("graded_through") or "") else hand
+
+
+def card_allows_discard(card: dict, before: dict) -> bool:
+    """The published rule, asked of the monthly's own card. A source the last card
+    listed as unread must be named as read now: leaving it out is not reading it."""
+    if card_problems(card):
+        return False
+    if card["evidence"].get("favours_opposite") is True:
+        return True
+    done = {str(r.get("pmid") or r["name"]) for r in card.get("read_now") or []}
+    owed = {str(r.get("pmid") or r.get("name")) for r in before.get("unread") or []}
+    return not card["unread"] and card["evidence"]["fitting"] == 0 and owed <= done
+
+
+def file_card(cp: dict, dp: dict, before: dict, month: str, generated: str | None) -> str | None:
+    """Put the monthly's card on the pattern. Returns a warning if it could not."""
+    card = dp.get("card")
+    if card is None:
+        return (f"patterns: {cp['id']} was reviewed for {month} with no grade card, so its page "
+                f"says that the card is out of date") if dp.get("history") else None
+    bad = card_problems(card)
+    if not dp.get("confidence") and not cp.get("confidence"):
+        bad.append("the pattern has no confidence")
+    if bad:
+        return f"patterns: {cp['id']} has a grade card for {month} that cannot be used: {'; '.join(bad)}"
+    keep = {k: card[k] for k in ("claim", "starting", "evidence", "unread", "read_now", "disproof", "finding")
+            if card.get(k) is not None}
+    searched = card.get("searched") or before.get("searched")
+    if searched:
+        keep["searched"] = str(searched)
+    claims = [{"text": v["claim"], "confidence": v["confidence"]} for v in cp.get("vat") or []
+              if isinstance(v, dict) and v.get("claim") and v.get("confidence")]
+    if len(claims) > 1:
+        keep["claims"] = claims
+    cp["card"] = dict(keep, status=cp.get("status"), register_status=cp.get("status"),
+                      confidence=cp.get("confidence"), graded_through=month,
+                      graded=str(generated or f"{month}-01"), by="the monthly review")
     return None
 
 
@@ -426,14 +497,15 @@ def merge_patterns_delta(current: dict, delta: dict, month: str | None = None,
             if not dp.get("first_appeared") or not dp.get("history"):
                 errors.append(f"patterns-delta: new pattern {pid} missing first_appeared/history — entry skipped")
                 continue
-            merged.setdefault("patterns", []).append(dp)
-            by_id[pid] = dp
-            continue
-        if dp.get("first_appeared") and dp["first_appeared"] != cp.get("first_appeared"):
+            cp = by_id[pid] = json.loads(json.dumps(dp))
+            merged.setdefault("patterns", []).append(cp)
+        born = {dp.get("first_appeared"), cp.get("first_appeared")}
+        if dp.get("first_appeared") and len(born) > 1 and born != {typed_month(dp.get("history") or [], month), month}:
             errors.append(
                 f"patterns-delta: {pid} attempts to change first_appeared "
                 f"{cp.get('first_appeared')} → {dp['first_appeared']} — ignored (immutable)"
             )
+        before = newest_card(cp, grades)
         seen_dates = {h.get("date") for h in cp.get("history", [])}
         newest = max((d for d in seen_dates if d), default="")
         when = month or max((h.get("date") or "" for h in dp.get("history") or []), default="")
@@ -443,11 +515,13 @@ def merge_patterns_delta(current: dict, delta: dict, month: str | None = None,
         last = max(cp.get("history") or [{}], key=lambda h: h.get("date") or "")
         why = (discard_blocked(pid, grades)
                if dp.get("status") == "discarded" and last.get("status") != "discarded" else None)
+        if why and card_allows_discard(dp.get("card"), newest_card(cp, grades)):
+            why = None
         if why:
             if when >= newest:
                 held.append(f"patterns: {pid} was proposed as discarded for {when or 'this month'} and is held at "
                             f"'{cp.get('status')}': {why}")
-            dp = dict(dp, status=None, confirmation_level=None, confidence=None, vat=None, title=None,
+            dp = dict(dp, status=None, confirmation_level=None, confidence=None, vat=None, title=None, card=None,
                       history=[h for h in dp.get("history") or [] if h.get("status") != "discarded"])
         misdated += file_history(cp, dp.get("history") or [], month)
         cp["history"] = sorted(cp["history"], key=lambda h: h.get("date", ""))
@@ -460,6 +534,10 @@ def merge_patterns_delta(current: dict, delta: dict, month: str | None = None,
         for field in ("status", "confirmation_level", "domains", "title", "confidence", "vat"):
             if dp.get(field):
                 cp[field] = dp[field]
+        if when:
+            note = file_card(cp, dp, before, when, delta.get("generated"))
+            if note and (dp.get("card") is not None or when >= CARDS_FROM):
+                misdated.append(note)
     for field in ("generated", "source", "intelligence_window"):
         if delta.get(field):
             merged[field] = delta[field]
@@ -480,6 +558,13 @@ def merge_patterns_delta(current: dict, delta: dict, month: str | None = None,
     return merged, errors, reference_warnings(delta, current) + held + misdated + mismatched
 
 
+def typed_month(entries: list[dict], month: str | None) -> str | None:
+    """The wrong month typed in a delta's entries, or None if one carries the delta's own."""
+    if not month or not entries or any(h.get("date") == month for h in entries):
+        return None
+    return max(h.get("date") or "" for h in entries)
+
+
 def _entry_words(h: dict) -> str:
     return re.sub(r"\W+", " ", str(h.get("note") or "")).strip().lower()
 
@@ -498,11 +583,15 @@ def file_history(pattern: dict, entries: list[dict], month: str | None) -> list[
     this pattern is left alone, whatever its words: that entry may have been
     corrected since (VF-P5 and VF-P6 were, in December 2026), and the delta still
     carries the uncorrected one.
+
+    A pattern that is new in such a delta has the wrong month as its first too, so
+    that moves with the entry, unless the register holds something from it.
     """
     history = pattern.setdefault("history", [])
     dates = {h.get("date") for h in history}
     warnings = []
-    if month and entries and all(h.get("date") != month for h in entries):
+    typed = typed_month(entries, month)
+    if typed is not None:
         entry = max(entries, key=lambda h: h.get("date") or "")
         entries = [h for h in entries if h is not entry]
         if month not in dates:
@@ -516,6 +605,8 @@ def file_history(pattern: dict, entries: list[dict], month: str | None) -> list[
             else:
                 history.append(dict(entry, date=month))
             dates = {h.get("date") for h in history}
+        if typed and pattern.get("first_appeared") == typed and typed not in dates:
+            pattern["first_appeared"] = month
     for h in entries:
         if h.get("date") not in dates:
             history.append(h)
@@ -845,12 +936,45 @@ def resolve_dest(name: str) -> Path | None:
     return None
 
 
+WAITS_FROM = "2027-01-08"  # the first week that has a Saturday check
+WAIT_UNTIL = 18  # UTC. From this hour on Saturday the week publishes, checked or not.
+
+
+def waits_for_check(names, published, now) -> str | None:
+    """Why this run should publish nothing yet, or None.
+
+    the editor, 30 December 2026: "before anything gets published we check and double
+    check before it's published". The Saturday check reads the drafts in Drive and
+    files checked-<Friday>.json there when it has repaired them. Until then, on
+    Saturday before 18:00, the sync leaves everything where it is. It never waits
+    longer: a check that was refused for usage must not stop a week, as a gate did
+    for nine days in September 2026."""
+    if now.weekday() != 5 or now.hour >= WAIT_UNTIL:
+        return None
+    friday = (now.date() - datetime.timedelta(days=1)).isoformat()
+    if friday < WAITS_FROM:
+        return None
+    drafts = [n for n in names if n.startswith(f"synthesis--{friday}")]
+    if not drafts or any(p.startswith(friday) for p in published):
+        return None
+    if f"checked-{friday}.json" in names:
+        return None
+    return (f"the week of {friday} has not been checked yet. This run publishes nothing; "
+            f"the next one after the check, or after {WAIT_UNTIL}:00 UTC, publishes it")
+
+
 def main():
     key_json = os.environ.get("GDRIVE_SERVICE_ACCOUNT_KEY")
     folder_id = os.environ.get("GDRIVE_FOLDER_ID")
     if not key_json or not folder_id:
         print("ERROR: GDRIVE_SERVICE_ACCOUNT_KEY and GDRIVE_FOLDER_ID must be set.", file=sys.stderr)
         sys.exit(1)
+
+    # Here, not at the top: the review checks its correction notes with check_correction()
+    # on a machine that has none of these.
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaIoBaseDownload
 
     creds = service_account.Credentials.from_service_account_info(
         json.loads(key_json),
@@ -878,6 +1002,12 @@ def main():
             break
     if not files:
         print("No files found in Drive output folder — nothing to sync.")
+        return
+    published = [p.name for p in Path("content/synthesis").glob("*.md")]
+    waiting = waits_for_check({f["name"] for f in files}, published,
+                              datetime.datetime.now(datetime.timezone.utc))
+    if waiting:
+        print(f"::notice::WAITING FOR THE SATURDAY CHECK: {waiting}.")
         return
 
     def download(file_id: str) -> bytes:

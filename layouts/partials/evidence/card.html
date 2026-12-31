@@ -1,31 +1,15 @@
-{{- /* One scored paper (docs/method/EVIDENCE-RUBRIC.md). PREVIEW ONLY.
-       Context: one record from data/evidence_scores.json. The paper is scored,
-       never the care; the two ratings are shown side by side, never combined. */ -}}
-{{- $r := . -}}
-{{- $rel := dict "contradicts" "Contradicts it" "qualifies" "Narrows it" "answers_open" "Answers it in part" "confirms" "Confirms it" "bears_on" "About this care; does not test the claim" "new_ground" "New ground" "out_of_scope" "Outside the three domains" -}}
-{{- $asked := dict "2" "The person was asked" "1" "Measured what the person lives through; did not ask them" "0" "System measures only" -}}
-<li class="evc{{ if in (slice "contradicts" "qualifies" "answers_open") $r.relation }} evc--moves{{ end }}">
-  <p class="evc-head"><time datetime="{{ $r.date }}">{{ (time $r.date).Format "2 Jan 2006" }}</time><span class="evc-rel evc-rel--{{ $r.relation }}">{{ index $rel $r.relation }}</span></p>
-  <p class="evc-title"><a href="/signal/{{ $r.slug }}/">{{ $r.title }}</a></p>
-  <p class="evc-scores">{{ partial "evidence/profile.html" $r }}</p>
-  <p class="evc-facts"><span class="evc-asked evc-asked--{{ int $r.asked }}">{{ index $asked (string (int $r.asked)) }}</span><span>{{ if eq (int $r.read) 2 }}Read in full{{ else }}Read from the abstract{{ end }}</span>{{ if $r.split }}<span class="evc-split">The two readers differed</span>{{ end }}</p>
-  {{- with $r.working }}
-  {{- $cn := dict "1" "Design fits the question" "2" "Risk of bias" "3" "Precision" "4" "Consistency" "5" "How we read it" "6" "Population and setting" "7" "Was the person asked?" "8" "Against the baseline" "9" "Against what we have published" "10" "Size that matters" -}}
-  <details class="evc-work">
-    <summary>How this score was made</summary>
-    <p class="evc-work-note">Two AI readers scored this paper separately, each criterion from 0 to 2, and gave a reason. Where they differed the lower score stands. No person has checked it. <a href="/method/scoring/">The rules</a>.</p>
-    <table class="evc-work-table">
-      <thead><tr><th scope="col">Criterion</th><th scope="col">Score</th><th scope="col">The reader's reason</th></tr></thead>
-      <tbody>
-        {{- range . }}
-        <tr{{ if eq .c "6" }} class="evc-work-split"{{ end }}>
-          <th scope="row">{{ index $cn .c }}</th>
-          <td class="evc-work-score">{{ int .score }}{{ if ne (int .first) (int .second) }}<span class="evc-work-diff" title="The two readers gave {{ int .first }} and {{ int .second }}"> ({{ int .first }} and {{ int .second }})</span>{{ end }}</td>
-          <td>{{ .why }}</td>
-        </tr>
-        {{- end }}
-      </tbody>
-    </table>
-  </details>
-  {{- end }}
+{{- /* One scored paper in a list (docs/method/EVIDENCE-RUBRIC.md). Context: one record from
+       data/evidence_scores.json. The paper is scored, never the care. Its two scores are shown side by side and
+       never combined; the study review on its Signal shows how each was made. */ -}}
+{{- $r := . }}{{ $rel := index site.Data.score_words.relations .relation }}{{ $parts := partial "evidence/parts.html" . -}}
+{{- $good := slice }}{{ $weak := slice }}{{ range $parts }}{{ $s := .short }}{{ if eq .mark 2 }}{{ $good = $good | append $s }}{{ else if eq .mark 0 }}{{ $weak = $weak | append $s }}{{ end }}{{ end -}}
+<li class="pc{{ if eq .relation "contradicts" }} pc--against{{ end }}">
+  {{ partial "marks/paper.html" (dict "r" . "size" "m") }}
+  <div class="pc-b">
+    <p class="pc-h"><time datetime="{{ .date }}">{{ (time .date).Format "2 Jan 2006" }}</time><span class="pc-rel">{{ if $rel.tests }}{{ partial "marks/use.html" (dict "id" (printf "r-%s" .relation)) }}{{ end }}{{ $rel.word }}</span></p>
+    <p class="pc-t"><a href="/signal/{{ .slug }}/">{{ .title }}</a></p>
+    <p class="pc-s">Trust {{ int .trust }} of 10 · matters to the person {{ int .matters }} of 10 · read {{ if eq (int .read) 2 }}in full{{ else }}from its abstract{{ end }}</p>
+    {{- with $good }}<p class="pc-gw"><b>Good</b><span>{{ delimit . "; " }}</span></p>{{ end }}
+    {{- with $weak }}<p class="pc-gw"><b>Weak</b><span>{{ delimit . "; " }}</span></p>{{ end }}
+  </div>
 </li>

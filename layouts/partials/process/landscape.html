@@ -24,9 +24,9 @@
   <line class="pl-spine" x1="740" y1="210" x2="1150" y2="210"/>
   <circle class="pl-node" cx="757" cy="210" r="11"/><text class="pl-nm" x="690" y="176">Evidence watch</text><text class="pl-sm" x="690" y="160">Friday</text>
   <circle class="pl-node" cx="822" cy="210" r="11"/><text class="pl-nm" x="838" y="252">Synthesis</text><text class="pl-sm" x="838" y="268">Friday</text>
-  <circle class="pl-node" cx="926" cy="210" r="11"/><text class="pl-nm" x="898" y="176">Translator</text><text class="pl-sm" x="898" y="160">Saturday</text>
+  <circle class="pl-node" cx="926" cy="210" r="11"/><text class="pl-nm" x="898" y="176">Translator, check</text><text class="pl-sm" x="898" y="160">Saturday</text>
   <circle class="pl-node pl-node--site" cx="1000" cy="210" r="14"/><text class="pl-nm" x="976" y="252">The site</text><text class="pl-sm" x="976" y="268">weekend</text>
-  <circle class="pl-node pl-node--plan" cx="1100" cy="210" r="11"/><text class="pl-nm" x="1062" y="252">Score, decide</text><text class="pl-sm" x="1062" y="268">Sunday</text>
+  <circle class="pl-node" cx="1100" cy="210" r="11"/><text class="pl-nm" x="1062" y="252">Score, decide</text><text class="pl-sm" x="1062" y="268">Sunday</text>
 
   <!-- review on Monday -->
   <circle class="pl-node" cx="135" cy="210" r="11"/><text class="pl-nm" x="122" y="176">Cycle review</text><text class="pl-sm" x="122" y="160">Monday</text>
@@ -47,7 +47,7 @@
   <!-- month band -->
   <rect class="pl-month" x="1044" y="470" width="146" height="34" rx="4"/>
   <text class="pl-nm" x="1052" y="492">Monthly review</text>
-  <text class="pl-sm" x="128" y="560">Week 1 · week 2 · week 3 · week 4 → on the first Sunday the monthly review reads the month's Signals and syntheses and the domain pages, and grades every pattern.</text>
+  <text class="pl-sm" x="128" y="560">Week 1 · week 2 · week 3 · week 4 → on the first Monday the monthly review reads the month's Signals and syntheses and the domain pages, and grades every pattern.</text>
   <text class="pl-sm" x="128" y="578">Its pattern changes reach the register and the timeline with the next weekly publishing run.</text>
   <!-- LOOP C: monthly -> register -> read by synthesis -->
   <path class="pl-arc pl-arc--{{ .C }}" d="M 1060 480 C 760 480, 760 320, 814 222" marker-end="url(#pl-a-{{ .C }})"/>
@@ -56,22 +56,16 @@
   <path class="pl-arc pl-arc--{{ .G }}" d="M 1111 214 C 1192 240, 1192 400, 1160 466" marker-end="url(#pl-a-{{ .G }})"/>
   <text class="pl-tag pl-tag--{{ .G }}" x="1176" y="340">G</text>
 
-  <!-- safety lane -->
+  <!-- safety lane: the watcher, 17:23 on Friday, Saturday and Sunday -->
   <g>
-    <line class="pl-wtick" x1="185" y1="420" x2="185" y2="440"/><line class="pl-wtick" x1="231" y1="420" x2="231" y2="440"/>
-    <line class="pl-wtick" x1="339" y1="420" x2="339" y2="440"/><line class="pl-wtick" x1="385" y1="420" x2="385" y2="440"/>
-    <line class="pl-wtick" x1="493" y1="420" x2="493" y2="440"/><line class="pl-wtick" x1="539" y1="420" x2="539" y2="440"/>
-    <line class="pl-wtick" x1="647" y1="420" x2="647" y2="440"/><line class="pl-wtick" x1="693" y1="420" x2="693" y2="440"/>
-    <line class="pl-wtick" x1="801" y1="420" x2="801" y2="440"/><line class="pl-wtick" x1="847" y1="420" x2="847" y2="440"/>
-    <line class="pl-wtick" x1="955" y1="420" x2="955" y2="440"/><line class="pl-wtick" x1="1001" y1="420" x2="1001" y2="440"/>
-    <line class="pl-wtick" x1="1109" y1="420" x2="1109" y2="440"/><line class="pl-wtick" x1="1155" y1="420" x2="1155" y2="440"/>
-    <text class="pl-sm" x="185" y="458">F · a watcher, Friday to Sunday, finds a missing step, restarts it once and alerts the editor; the publishing run alerts too if a week is missing or empty.</text>
-    <path class="pl-arc pl-arc--built" d="M 801 420 C 806 330, 812 300, 818 224" marker-end="url(#pl-a-built)"/>
-    <path class="pl-arc pl-arc--built" d="M 955 420 C 950 330, 935 300, 928 224" marker-end="url(#pl-a-built)"/>
+    <line class="pl-wtick" x1="847" y1="420" x2="847" y2="440"/><line class="pl-wtick" x1="1001" y1="420" x2="1001" y2="440"/><line class="pl-wtick" x1="1155" y1="420" x2="1155" y2="440"/>
+    <text class="pl-sm" x="185" y="458">F · a watcher, Friday to Sunday, finds a missing step or a failed run and hands it to a repair session, another AI run; no person is alerted.</text>
+    <path class="pl-arc pl-arc--built" d="M 847 420 C 846 340, 836 300, 825 224" marker-end="url(#pl-a-built)"/>
+    <path class="pl-arc pl-arc--built" d="M 1001 420 C 992 340, 952 300, 930 224" marker-end="url(#pl-a-built)"/>
   </g>
 
   <defs><marker id="pl-a-turns" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pl-head pl-head--turns" d="M0 0 L10 5 L0 10 z"/></marker><marker id="pl-a-partly" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pl-head pl-head--partly" d="M0 0 L10 5 L0 10 z"/></marker><marker id="pl-a-stopped" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pl-head pl-head--stopped" d="M0 0 L10 5 L0 10 z"/></marker><marker id="pl-a-built" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pl-head pl-head--built" d="M0 0 L10 5 L0 10 z"/></marker><marker id="pl-a-plain" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pl-head pl-head--plain" d="M0 0 L10 5 L0 10 z"/></marker></defs>
 </svg>
 
-  <figcaption class="pl-key"><span><i class="pl-k pl-k--turns"></i>turning, measured</span><span><i class="pl-k pl-k--partly"></i>partly</span><span><i class="pl-k pl-k--built"></i>built, not yet running</span><span><i class="pl-k pl-k--stopped"></i>not turning</span></figcaption>
+  <figcaption class="pl-key"><span><i class="pl-k pl-k--turns"></i>turning, measured</span><span><i class="pl-k pl-k--partly"></i>partly</span><span><i class="pl-k pl-k--built"></i>not yet running, or leaves no trace</span><span><i class="pl-k pl-k--stopped"></i>not turning</span></figcaption>
 </figure>

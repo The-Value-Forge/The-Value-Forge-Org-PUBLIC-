@@ -1,0 +1,314 @@
+{
+ "issues": [
+  {
+   "issue": "2026-11-27",
+   "wrong": 4,
+   "published": 11
+  },
+  {
+   "issue": "2026-12-04",
+   "wrong": 9,
+   "published": 15
+  },
+  {
+   "issue": "2026-12-11",
+   "wrong": 8,
+   "published": 16
+  },
+  {
+   "issue": "2026-12-18",
+   "wrong": 9,
+   "published": 10
+  },
+  {
+   "issue": "2026-12-25",
+   "wrong": 13,
+   "published": 25
+  }
+ ],
+ "waiting": {
+  "monthly/2026-08-deprivation-rurality-ai-equity-risk.md": {
+   "found": "2026-09-13",
+   "serious": true,
+   "says": []
+  },
+  "monthly/2026-12-palliative-care-gates-built-for-cancer.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-06-12-corridor-care-first-national-data.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-06-12-specialist-palliative-care-coding.md": {
+   "found": "2026-12-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-07-10-carer-resourcing-advance-care-planning-dementia.md": {
+   "found": "2026-09-13",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-07-17-reablement-home-rehabilitation-evidence-gap.md": {
+   "found": "2026-09-13",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-07-24-csp-survey-rehabilitation-space-loss.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-07-31-early-palliative-referral-pancreatic-cancer.md": {
+   "found": "2026-09-13",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-07-31-germot-case-finding-rule-frailty.md": {
+   "found": "2026-09-13",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-08-07-ivr-frailty-screening-validation.md": {
+   "found": "2026-09-13",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-08-07-sdec-outcomes-two-site-cohort.md": {
+   "found": "2026-12-25",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-08-14-blood-biomarkers-memory-clinic-diagnosis.md": {
+   "found": "2026-09-13",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-08-14-csp-national-workforce-survey-rehab-capacity.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-08-14-multicomponent-acp-interventions-primary-care.md": {
+   "found": "2026-09-13",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-08-14-sdec-triage-tool-deprived-urban-ed.md": {
+   "found": "2026-09-13",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-08-28-opioid-safety-consensus-older-adults.md": {
+   "found": "2026-12-30",
+   "serious": true,
+   "says": [
+    "It says that this consensus applies wherever older people take opioids for chronic pain. It does not say that NICE advises against strong opioids for osteoarthritis, and against starting any opioid for chronic primary pain."
+   ]
+  },
+  "signal/2026-08-28-stroke-rehabilitation-roundtable-consensus.md": {
+   "found": "2026-12-30",
+   "serious": false,
+   "says": [
+    "It does not say that UK guidance already recommends a high dose. NICE has said since 2023 that rehabilitation after stroke should be offered for at least three hours a day, on at least five days a week."
+   ]
+  },
+  "signal/2026-09-11-nao-hospital-flow-national-audit.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-09-18-canada-hospital-at-home-workshop-series.md": {
+   "found": "2026-12-30",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-09-25-methylphenidate-palliative-care-depression-meta-analysis.md": {
+   "found": "2026-11-20",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-13-days-in-acute-care-after-discharge-veterans-affairs.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-13-guideline-based-stroke-rehabilitation-adherence-meta-analysis.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-dementia-care-models-no-added-days-at-home.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-digital-versus-in-person-physiotherapy-osteoarthritis.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-homebound-living-alone-end-of-life-us.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-japan-hip-fracture-payment-reform-outcomes.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-lived-experience-dying-with-frailty-review.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-nurse-led-advance-care-planning-parkinsonism-trial.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-polypharmacy-inappropriate-prescribing-end-of-life-meta-analysis.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-21-pulmonary-rehabilitation-timing-lung-cancer-surgery-meta-analysis.md": {
+   "found": "2026-11-23",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-11-27-resistance-training-failure-frail-any-intensity-trial.md": {
+   "found": "2026-11-29",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-12-04-geriatric-ed-accreditation-admission-mortality-association.md": {
+   "found": "2026-12-24",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-12-04-geriatric-team-emergency-department-admissions-trial.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-12-18-acute-frailty-services-uk-day-of-care-audit.md": {
+   "found": "2026-12-24",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-12-18-carer-frailty-hospice-death-late-referral-italy.md": {
+   "found": "2026-12-24",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-12-18-enhanced-dysphagia-bundle-older-inpatients-trial.md": {
+   "found": "2026-12-24",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-12-18-function-lost-after-discharge-japan-cohort.md": {
+   "found": "2026-12-24",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-12-18-geriatric-emergency-programmes-dementia-days-at-home.md": {
+   "found": "2026-12-24",
+   "serious": true,
+   "says": []
+  },
+  "signal/2026-12-18-virtual-wards-rapid-realist-review.md": {
+   "found": "2026-12-24",
+   "serious": false,
+   "says": []
+  },
+  "signal/2026-12-25-cardiac-rehabilitation-frailty-european-guideline.md": {
+   "found": "2026-12-30",
+   "serious": false,
+   "says": [
+    "It does not say what UK guidance already recommends. NICE has said since 2007 that everyone who has had a heart attack should be offered cardiac rehabilitation, whatever their age."
+   ]
+  },
+  "signal/2026-12-25-stroke-rehabilitation-us-guideline-early-supported-discharge.md": {
+   "found": "2026-12-30",
+   "serious": false,
+   "says": [
+    "Both recommendations in the title were already in UK guidance, and the article does not say so. NICE has recommended early supported discharge since 2013, and since 2019 has advised against high-intensity mobilisation in the first 24 hours for people who need help to move."
+   ]
+  },
+  "signal/2026-12-25-telemedicine-hospital-home-cost-trial-economic-evaluation.md": {
+   "found": "2026-12-30",
+   "serious": false,
+   "says": []
+  },
+  "synthesis/2026-06-12-week-ending-12-june.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "synthesis/2026-06-27-week-ending-27-june.md": {
+   "found": "2026-12-23",
+   "serious": false,
+   "says": []
+  },
+  "synthesis/2026-07-10-week-ending-10-july.md": {
+   "found": "2026-09-13",
+   "serious": false,
+   "says": []
+  },
+  "synthesis/2026-07-17-week-ending-17-july.md": {
+   "found": "2026-12-23",
+   "serious": false,
+   "says": []
+  },
+  "synthesis/2026-07-24-week-ending-24-july.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "synthesis/2026-08-14-week-ending-14-august.md": {
+   "found": "2026-09-13",
+   "serious": true,
+   "says": []
+  },
+  "synthesis/2026-09-11-week-ending-11-september.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "synthesis/2026-09-25-week-ending-25-september.md": {
+   "found": "2026-12-22",
+   "serious": true,
+   "says": []
+  },
+  "synthesis/2026-11-20-week-ending-20-november.md": {
+   "found": "2026-12-23",
+   "serious": false,
+   "says": []
+  },
+  "synthesis/2026-11-27-week-ending-27-november.md": {
+   "found": "2026-11-29",
+   "serious": false,
+   "says": []
+  },
+  "synthesis/2026-12-04-week-ending-4-december.md": {
+   "found": "2026-12-23",
+   "serious": true,
+   "says": []
+  },
+  "synthesis/2026-12-18-week-ending-18-december.md": {
+   "found": "2026-12-22",
+   "serious": true,
+   "says": []
+  }
+ },
+ "unchecked": {
+  "signal/2026-12-25-cardiac-rehabilitation-frailty-european-guideline.md": "the description and the second, third and fourth paragraphs",
+  "signal/2026-12-25-stroke-rehabilitation-us-guideline-early-supported-discharge.md": "the title, the description and the second and third paragraphs",
+  "synthesis/2026-12-25-week-ending-25-december.md": "the paragraphs that begin “Two guidelines published earlier in the year” and “Two national frameworks followed since the summer”"
+ }
+}

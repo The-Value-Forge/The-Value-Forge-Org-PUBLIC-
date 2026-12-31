@@ -1,11 +1,11 @@
 ---
-title: "Emergency-department-embedded geriatric assessment discharges most older patients home with hospital-at-home support rather than admission"
+title: "In three Italian emergency departments, 63% of older patients with disability or dementia who were being considered for admission went home with hospital-at-home support"
 date: 2026-08-28
 domains: ["Frailty"]
 domain: ["d01"]
 evidence_label: ["Primary Study"]
 finding_status: ["NEW"]
-description: "A retrospective cohort study of over 8,000 emergency department attendances finds that comprehensive geriatric assessment embedded at first contact converts most encounters into home discharge with hospital-at-home support, rather than admission."
+description: "A retrospective study describes 8,113 older people with disability or moderate-to-severe dementia seen by a geriatric service within three emergency departments: 63% went home with hospital-at-home support, 14% to intermediate care and 22% were admitted. There was no comparison group."
 sources:
   - authors: "Verga et al."
     title: "Integrating comprehensive geriatric care into emergency departments: the GIROT-ED model"
@@ -17,8 +17,8 @@ sources:
     url: ""
 ---
 
-A retrospective cohort study of 8,113 emergency department patients (median age 88) evaluated the GIROT-ED model, which integrates comprehensive geriatric assessment (CGA) directly into emergency department workflow rather than after an admission decision has already been made [Primary Study]. 63% of patients were discharged home with hospital-at-home support instead of being admitted, with low 72-hour revisit and mortality rates recorded (Verga et al., DOI: 10.1007/s11739-026-04452-5, PMID: 42629536).
+A retrospective study described the GIROT-ED model, a geriatric service integrated into three emergency departments in Italy [Primary Study]. It covered 8,113 older patients (median age 88) who had disability, moderate-to-severe dementia or both, and who were being considered for admission. Of these, 63% were discharged home with hospital-at-home support, 14% were referred to intermediate care and 22% were admitted. Within 72 hours, 3.4% had returned to the emergency department and 3.8% had died (Verga et al., DOI: 10.1007/s11739-026-04452-5, PMID: 42629536).
 
-The model tests a specific design choice: performing geriatric assessment and disposition planning at the point of first contact, rather than treating hospital-at-home as a downstream alternative considered only once a patient has already been admitted. This is retrospective, single-model cohort data rather than a randomised comparison, so causal claims about the 63% conversion rate should be read with that design limitation in mind.
+The 63% belongs to the people the service assessed, not to older emergency department patients in general. The abstract reports no comparison group, so it cannot show how many would have gone home without the service. The authors ask for cautious interpretation, and for further studies of long-term outcomes and cost-effectiveness.
 
-For services designing or auditing front-door frailty pathways, the finding offers a concrete comparator for the proportion of ED-CGA-assessed patients who can be safely diverted to home-based support at first contact, rather than an estimate of what any specific service should expect to achieve.
+For services designing or auditing front-door frailty pathways, the finding is a comparator only for a similar group: people with disability or dementia, already being considered for admission, in a place where hospital at home and intermediate care are both available. It was read in abstract.

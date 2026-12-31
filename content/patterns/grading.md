@@ -60,7 +60,7 @@ So we rebuilt the grading. The test we set ourselves was simple: would the metho
 
 ## Start from what we already said
 
-No pattern is graded from nothing. Each of the five domains has a written assessment of what the evidence in that field shows, with its own sources and its own limits. A pattern's grade starts from the assessments of the domains it spans. It then says whether it **confirms**, **qualifies** or **contradicts** them.
+No pattern is graded from nothing. Each of the three domains we cover, and the two archived in November 2026, has a written assessment of what the evidence in that field shows, with its own sources and its own limits. A pattern's grade starts from the assessments of the domains it spans. It then says whether it **confirms**, **qualifies** or **contradicts** them.
 
 Beneath each assessment sits a **baseline** built to a fixed standard, so its depth does not depend on what the person building it happened to think of. It has nine layers. The first is a one-paragraph reading of the whole. The others are: what happens to these patients in the care setting; what the setting itself does to them; what works; how patients and carers experience it; what national standards ask and measure; which systems abroad do better, judged on outcomes; what practitioners take as self-evident, tested part by part; and what is genuinely unsettled. Each entry says which kind of claim it is and is graded by that kind's own test. A domain whose baseline is not yet built says so.
 
@@ -120,7 +120,7 @@ The reverse guard matters as much. Peer review is not proof, and the absence of 
 | **Emerging** | One fitting source, at any confidence. Noticed, not yet a pattern. |
 | **Provisional** | On the register but not yet meeting the tests for established. Every pattern enters here; its confidence is usually low or very low, and it states the result that would prove it wrong. Most patterns live here, and that is honest, not a failure. |
 | **Established** | Moderate or high confidence on every kind of claim it makes; read in at least two monthly reviews; every domain earned; the rival explanation addressed. |
-| **Qualified** | Confidence holds only for a narrower claim, and the narrower wording replaces the original. |
+| **Narrowed** | Confidence holds only for a narrower claim, and the narrower wording replaces the original. Until January 2027 this was called Qualified, and earlier reviews use that word. |
 | **Contested** | A source at least as strong points the other way, and has not been answered within a month. |
 | **Discarded** | The evidence now favours the opposite, or every outside source it cites has been read and none fits. A source nobody has read is a reason to read it, never to discard. It stays on the register. |
 | **Superseded** | Replaced by a later pattern, to which it points. |
@@ -129,7 +129,7 @@ A pattern climbs one step at a time and only when it passes a stated test. Downg
 
 ## How we keep our own judgement in check
 
-Grading is judgement, and two careful readers can disagree. The full re-grade of the register in October 2026 was done twice, by two independent passes that could not see each other. Where they disagreed, the disagreement is shown on the pattern's page rather than smoothed over, and we publish how often the two agreed overall. Judgement is also noisy from day to day; the second pass is how we find out how noisy ours is. Each month after that, the monthly review grades every pattern in one pass and reads every proposed change of status a second time against the opposite case. That second reading is not blind, and we do not call it independent. Every step of the grading, with which steps are rules and which are judgements, is written out on [the workings](/method/workings/).
+Grading is judgement, and two careful readers can disagree. The full re-grade of the register in October 2026 was done twice, by two independent passes that could not see each other. Where they disagreed, the disagreement is shown on the pattern's page rather than smoothed over, and we publish how often the two agreed overall. Judgement is also noisy from day to day; the second pass is how we find out how noisy ours is. Each month after that, the monthly review grades every pattern in one pass and reads every proposed change of status a second time against the opposite case. That second reading is not blind, and we do not call it independent. Eight patterns were graded again in December 2026, after a search found better evidence than they rested on. One reader drafted each change and [the review panel](/method/workings/) read the papers and corrected it, so that was not a blind second pass either. Every step of the grading, with which steps are rules and which are judgements, is written out on [the workings](/method/workings/).
 
 ## The point of all of it
 

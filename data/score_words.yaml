@@ -1,0 +1,101 @@
+# What each mark on a paper means, in plain words: the study review on a Signal, and the Good and Weak lines on a card.
+# Each sentence says only what the rule behind the mark says (docs/method/EVIDENCE-RUBRIC.md, scripts/rubric_score.py),
+# so it is true of every paper with that mark. The reader's own reason for this paper is shown beneath it.
+# Order: mark 0, mark 1, mark 2. A part whose meaning turns on the kind of question has a list for that kind; "all"
+# covers the rest. "decide" lists the parts that hold a whole score down.
+scores:
+  trust:
+    ask: "Can you trust it?"
+    parts: ["1", "2", "3", "4"]
+    decide: ["1", "2"]
+    strong: "Solid, for one paper."
+    moderate: "Worth weighing. It doesn't settle the matter."
+    weak: "A lead to follow, not an answer."
+  matters:
+    ask: "Does it matter to the person?"
+    parts: ["6", "7", "10"]
+    decide: ["7"]
+    strong: "It asked the person, and says how much."
+    moderate: "It tells you part of what matters."
+    weak: "It tells you little about the person."
+parts:
+  "1":
+    ask: "The right kind of study?"
+    good: { all: "the right kind of study" }
+    bad:
+      effect: "no fair comparison"
+      prognosis: "can't show what happens next"
+      practice: "too narrow to show how care stands"
+      experience: "not built to hear people"
+      measurement: "not tested"
+    words:
+      effect: ["It makes no fair comparison, so it can't show whether the care works.", "It compares groups, but not purely at random, so something else could explain the difference.", "People were put into groups at random, or it reviews studies that did this."]
+      prognosis: ["It looked only once, or at a handful of cases, so it can't show what happens next.", "It looked back through records.", "It followed people over time, or reviews studies that did."]
+      practice: ["One place, whoever was easiest to reach, or a broad review.", "It covers several places, or reviews studies that do.", "It draws on a national audit or register."]
+      experience: ["It doesn't set out how people were heard, or isn't built to hear them.", "One study, or a broad review, with its method set out.", "It draws many interview studies together, or used a tested questionnaire."]
+      measurement: ["The measure is proposed, not tested.", "The measure was tested once.", "The measure was tested in more than one group."]
+  "2":
+    ask: "Could it be one-sided?"
+    good: { all: "guards against bias" }
+    bad: { all: "could be one-sided" }
+    words:
+      all: ["Nothing we read rules it out.", "It guards against this in part.", "It shows how it guards against this."]
+  "3":
+    ask: "Enough people?"
+    good: { all: "enough people" }
+    bad: { all: "too few people, or no clear figure" }
+    words:
+      all: ["Too few people, or no clear figure, to say.", "Too few people, or too little detail, to be sure.", "Enough people for a clear result."]
+      prognosis: ["Fewer than 100 people, too few services, or it doesn't say.", "Hundreds of people, or dozens of services or studies.", "At least 1,000 people."]
+      practice: ["Fewer than 100 people, too few services, or it doesn't say.", "Hundreds of people, or dozens of services or studies.", "At least 1,000 people."]
+      experience: ["It doesn't say who was heard, or how sure its figures are.", "Some detail on who was heard, not enough to say how common their views are.", "Enough people for a clear result."]
+  "4":
+    ask: "Do other studies agree?"
+    good: { all: "other studies agree" }
+    bad: { all: "the studies disagree" }
+    words:
+      all: ["No. The studies disagree.", "Not shown. It is one study, or a review that agrees in part or doesn't say.", "Yes. Its studies agree, or others have found the same."]
+  "6":
+    ask: "People like yours?"
+    good: { all: "people like yours" }
+    bad: { all: "not shown to be people like yours" }
+    words:
+      all: ["Not shown to be older people, nor a health system open to everyone.", "Older people, or a health system open to everyone, but not shown to be both.", "Older people, or people near the end of life, in a health system open to everyone."]
+  "7":
+    ask: "Was the person asked?"
+    good: { all: "asked the person" }
+    bad: { all: "didn't ask the person", experience: "not the patients' own account" }
+    words:
+      all: ["No. It measured only what serves the system.", "In part. It measured what they live through, or what they think of a service, not how they judge their own life.", "Yes. They judged their own life or health."]
+      experience: ["No. It didn't hear from the people receiving the care, or too few of them.", "In part. It measured what they live through, or what they think of a service, not how they judge their own life.", "Yes. They spoke for themselves."]
+  "10":
+    ask: { effect: "How big was the difference?", prognosis: "How strong was the link?", practice: "How big is the gap?", experience: "How many felt this way?", measurement: "How well does it measure?" }
+    good: { effect: "clear on how big the difference is", prognosis: "clear on how strong the link is", practice: "a wide gap", experience: "clear on how many felt this way", measurement: "measures well" }
+    bad: { effect: "gives no size", prognosis: "gives no size", practice: "gives no size, or nothing to compare it with", experience: "doesn't say how many felt this way", measurement: "measures poorly, or gives no figure" }
+    # In a study of whether care works, size counts no further than its kind can show that the care caused it.
+    capped: "It gives a size, but this kind of study can't show the care caused it."
+    capped_bad: "can't show the care caused the difference"
+    words:
+      effect: ["It gives no size.", "Small, or not clear that it matters.", "Big enough to matter, or no difference and sure of it."]
+      prognosis: ["It gives no size.", "A weaker link, or its size isn't clear.", "A strong link, or none and sure of it."]
+      practice: ["It gives no size, or a count with nothing to set it against.", "A small gap, or a share with no standard to set it against.", "A wide gap."]
+      experience: ["It doesn't say.", "It gives a share, or says that most agreed.", "Large enough to matter."]
+      measurement: ["It measures poorly, or gives no figure.", "It measures fairly well.", "It measures well."]
+levels: ["Weak", "In between", "Strong"]
+# A claim's speech bubble: what people said about their own life or health, in the evidence behind the claim. The three
+# answers, in the same words on every page (January 2027; until then the site worded each answer three ways).
+voice:
+  name: "People's own account"
+  shown: "it helped"
+  not_shown: "no benefit shown"
+  unmeasured: "none in the evidence read"
+# What a paper does to a claim. "tests" says whether it stands above the line on a claim's row.
+relations:
+  confirms: { word: "Confirms it", tests: true }
+  contradicts: { word: "Contradicts it", tests: true }
+  qualifies: { word: "Narrows it", tests: true }
+  answers_open: { word: "Answers it in part", tests: true }
+  source: { word: "Already part of the evidence for it", tests: false }
+  bears_on: { word: "About this care, but doesn't test it", tests: false }
+  new_ground: { word: "New ground", tests: false }
+  out_of_scope: { word: "Outside the three domains", tests: false }

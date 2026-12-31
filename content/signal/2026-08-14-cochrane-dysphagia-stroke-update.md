@@ -1,11 +1,11 @@
 ---
-title: "Major Cochrane update on stroke dysphagia therapy adds 140 trials, reaffirms behavioural and electrical stimulation as first line"
+title: "Major Cochrane update on stroke dysphagia therapy adds 140 trials: electrical stimulation probably reduces swallowing impairment, and the effect of behavioural therapy is uncertain"
 date: 2026-08-14
 domains: ["Therapies & AHPs"]
 domain: ["d04"]
 evidence_label: ["Meta-analysis"]
 finding_status: ["NEW"]
-description: "A major update of the Cochrane review on swallowing therapy for dysphagia in acute and subacute stroke, now spanning 181 randomised trials and 11,500 participants, finds moderate-certainty evidence for behavioural interventions and neuromuscular electrical stimulation."
+description: "A major update of the Cochrane review on swallowing therapy for dysphagia in acute and subacute stroke, now spanning 181 randomised trials and 11,500 participants, finds moderate-certainty evidence that neuromuscular electrical stimulation reduces swallowing impairment and very low-certainty evidence for behavioural interventions. The authors say small trials, bias and inconsistent results limit the conclusions."
 sources:
   - authors: "Wilkinson G, Everton LF, Bath PM, Benfield JK"
     title: "Swallowing therapy for dysphagia in acute and subacute stroke"
@@ -17,8 +17,8 @@ sources:
     url: ""
 ---
 
-A major update of the Cochrane systematic review on swallowing therapy for dysphagia in acute and subacute stroke now incorporates 181 randomised controlled trials and 11,500 participants, adding 140 new trials since the previous edition [Meta-analysis]. Behavioural interventions and neuromuscular electrical stimulation (NMES) show moderate-certainty evidence for reducing swallowing impairment. Acupuncture and pharyngeal electrical stimulation show benefit on chest infection and decannulation outcomes specifically. Overall certainty across the review remains low to moderate.
+A major update of the Cochrane systematic review on swallowing therapy for dysphagia in acute and subacute stroke now incorporates 181 randomised controlled trials and 11,500 participants, adding 140 new trials since the previous edition [Meta-analysis]. Neuromuscular electrical stimulation (NMES) probably reduces swallowing impairment, on moderate-certainty evidence. Behavioural interventions may reduce it, but the certainty is very low; they may also reduce chest infection or pneumonia, on low certainty. Acupuncture probably reduces dysphagia at the end of the trial (moderate certainty) and may reduce chest infection (low). Pharyngeal electrical stimulation probably makes removal of a tracheostomy tube more likely (moderate) and may reduce chest infection (low). Certainty across the review ranges from very low to moderate.
 
-As a Cochrane systematic review, this is by design the strongest available evidence base on stroke dysphagia therapy internationally, and the scale of this update — more than doubling the trial base since 2018 — substantially strengthens confidence in the direction of the findings, even though overall certainty ratings remain capped at moderate.
+The update more than doubles the number of trials since 2018, but the added trials did not settle the question. The authors say their conclusions are limited by small trials at high or unclear risk of bias, publication bias and inconsistent results, and that large, high-quality trials of specific interventions are needed.
 
-This is worth checking against current stroke speech and language therapy protocols to confirm behavioural therapy and NMES remain first-line interventions. The acupuncture and pharyngeal electrical stimulation findings are newer and narrower in scope, and carry the same low-to-moderate certainty as the rest of the evidence base, so they are better read as worth monitoring than as an immediate protocol change.
+The review does not rank treatments or name a first-line one. For stroke speech and language therapy services, it is a reason to record swallowing, chest infection and return to eating for the people treated, whichever therapy is used, and not a reason to change protocols by itself. This summary was read from the review's abstract.

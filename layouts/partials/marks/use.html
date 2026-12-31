@@ -1,0 +1,4 @@
+{{- /* One mark from the sprite. Context: dict "id" (c-moderate, d-unchanged, p-qualified …), optional "class". The word it
+       stands for is always written beside it, so the drawing is hidden from a screen reader. */ -}}
+<svg class="mk mk-{{ .id }}{{ with .class }} {{ . }}{{ end }}" aria-hidden="true" focusable="false"><use href="#mk-{{ .id }}"/></svg>
+{{- /**/ -}}

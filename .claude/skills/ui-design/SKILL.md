@@ -43,7 +43,9 @@ its ship order, rather than reintroducing techniques it has already ranked or SK
    `--vf-font-body`; editorial headlines → `--vf-font-head` (Georgia); all data,
    labels, dates, nav, tags → `--vf-font-mono` (IBM Plex Mono). Never blur them, and
    never fake hierarchy with size alone.
-3. **Gold is VAT-only.** `--vf-gold*` appears only in `.vat-callout` and
+3. **Gold is VAT-only.** `--vf-gold*` appears only in `.vat-callout`, the VAT tag on a
+   designated pattern row, a claim whose evidence asked the person and favoured the care
+   (its speech mark, and its tile on the value-added time page), and
    Provisional/Updated pills — the single most consequential VAT moment per view.
    Decorative gold is forbidden.
 4. **No NHS blue anywhere.** "Confirmed" maps to `--vf-teal-dark`.
@@ -185,7 +187,7 @@ mandatory render-and-verify loop. For the Lucide side:
 
 - [ ] No new hex values, fonts, or weights; every colour is a `--vf-*` token.
 - [ ] Registers intact: mono for data/labels, Georgia for editorial heads, sans body.
-- [ ] Gold appears only in VAT callouts / Provisional–Updated pills; no NHS blue.
+- [ ] Gold appears only for value-added time (hard rule 3) and Provisional–Updated pills; no NHS blue.
 - [ ] Structure encodes content (labels, IDs, states) — no decorative devices.
 - [ ] One boldness moment per view; hairlines not shadows; radius 4px / 999px only.
 - [ ] Motion: compositor-only, ≤ 200ms feedback, reduced-motion respected.

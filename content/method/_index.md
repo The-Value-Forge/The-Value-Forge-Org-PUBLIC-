@@ -14,7 +14,7 @@ sources:
     pmid: "28898390"
 ---
 
-The Value Forge reads the evidence on three areas of older people's care every week (until the pipeline is rebuilt it also reads two it no longer covers), sets each finding against what it has already published, and keeps a running record of what the weeks add up to. This page shows how those pieces fit together. The key at the foot of the page explains every label you will meet on the site.
+The Value Forge reads the evidence on three areas of older people's care every week, sets each finding against what it has already published, and keeps a running record of what the weeks add up to. This page shows how those pieces fit together. The key at the foot of the page explains every label you will meet on the site.
 
 {{< how-it-links >}}
 
@@ -22,7 +22,7 @@ The Value Forge reads the evidence on three areas of older people's care every w
 
 {{< workflow >}}
 
-**The week** produces findings. A scan of new research, guidance and official reports across the three domains (and, until the pipeline is rebuilt, the two it no longer covers) is cut down to the items that clear the evidence bar. Each becomes a **Signal**: one finding, its design, what it does and does not show. The week's **Synthesis** then reads them together, across the domains, because the most useful findings are often the ones where two fields meet. It also reads them against what this publication has already said, and states for each whether it confirms, qualifies, contradicts or extends it. A thin week is used for that look back rather than padded.
+**The week** produces findings. A scan of new research, guidance and official reports across the three domains is cut down to the items that clear the evidence bar. Each becomes a **Signal**: one finding, its design, what it does and does not show. The week's **Synthesis** then reads them together, across the domains, because the most useful findings are often the ones where two fields meet. It also reads them against what this publication has already said, and states for each whether it confirms, qualifies, contradicts or extends it. A thin week is used for that look back rather than padded.
 
 **The month** asks what the weeks add up to. The **Monthly review** takes the month's evidence in depth and sets it against systems abroad, chosen on their outcomes rather than their reputations. It is also where the **pattern register** is updated. A pattern is a claim that the same thing is happening across more than one domain and has gone on happening over time. Patterns move only on [written tests](/patterns/grading/), and a downgrade is published with its reason. The month is also when the [value-added time profile](/method/value-added-time/) is recorded.
 
@@ -46,7 +46,7 @@ Nothing published is quietly rewritten. A correction is made at source, publishe
 - **The archive.** Every Signal, Synthesis and Monthly review, by date and by domain. [Archive](/archive/).
 - **The look back.** Each week's Synthesis links the earlier findings it confirms, narrows or contradicts. Each earlier Signal and Synthesis lists, under *Read again later*, every later Synthesis or Monthly review that links to it, so a finding can be followed forward from where it first appeared.
 - **The register's history.** Every pattern keeps a dated entry for each month it was graded, and every change of status names the evidence behind it. Since October 2026 every pattern is graded every month; before that, a month has an entry only for the patterns its evidence touched. The [evidence timeline](/patterns/timeline/) shows the whole register as it grew.
-- **Each claim's history.** On each domain page, every claim shows the scored papers that bear on it, on the week each was published, and every decision that changed it, with its date and reason. A claim and a pattern that rest on the same papers link to each other.
+- **Each claim's history.** On each domain page, every claim shows the scored papers that bear on it, on the week each was published, and every decision on it, whether or not it changed the claim, with its date and reason. A claim and a pattern that rest on the same papers link to each other.
 - **The assessments' versions.** Each domain page links its earlier assessments, kept as they were published, with the reason each was replaced.
 - **The value-added time profile.** A snapshot is taken each month and never rewritten once the month has closed. A rising count means the evidence is reaching the person more often. It says nothing about whether anyone's care improved, and is never offered as a verdict on any service.
 
@@ -54,7 +54,7 @@ Since 29 October 2026 the weekly routine is asked to give each new Signal about 
 
 ## When it happens
 
-Each week's evidence is gathered and drafted at the end of the week, prepared for publication at the weekend, and live on the site within about a day. Once published, each cycle is read again against its sources, by AI and not by a person. Anything wrong is corrected at source, republished and listed on the [corrections page](/corrections/); anything it cannot repair, or that needs an editorial judgement, goes to the editor. No person reads an article before or after it is published. The Monthly review is written in the first week of each month and published with the next weekly cycle, so a month whose first weekend falls late publishes late. Every Signal, Synthesis and Monthly review is produced by AI, under published rules. What those rules forbid, how often they have been broken, and where a person does and does not sit are set out in [how this publication is produced](/method/production/). Every step is drawn as a process map, showing from the site's own data when each last ran, on the [process map](/method/process/).
+Each week's evidence is gathered and drafted at the end of the week, prepared for publication on Saturday, and live on the site within about a day. From 9 January 2027 each cycle is read against its sources twice, by AI and not by a person: on Saturday before it is published, and again on Monday. The first reading has until six in the evening; if it has not finished, the cycle is published without it. A fault found before publication is put right before anyone reads it. Anything found wrong afterwards is corrected at source, republished and listed on the [corrections page](/corrections/), and until then the article says under its title that it has an error; anything it cannot repair, or that needs an editorial judgement, goes to the editor. No person reads an article before or after it is published. The Monthly review is written in the first week of each month and published with the next weekly cycle, so a month whose first weekend falls late publishes late. Every Signal, Synthesis and Monthly review is produced by AI, under published rules. What those rules forbid, how often they have been broken, and where a person does and does not sit are set out in [how this publication is produced](/method/production/). Every step is drawn as a process map, showing from the site's own data when each last ran, on the [process map](/method/process/).
 
 ## What it can and cannot do
 

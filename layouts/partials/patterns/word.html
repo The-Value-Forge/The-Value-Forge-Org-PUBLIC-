@@ -1,0 +1,2 @@
+{{- /* The word a reader sees for a pattern's status, from data/pattern_lifecycle.yaml. Context: the status string. */ -}}
+{{- $w := . | title }}{{ $k := lower . }}{{ range site.Data.pattern_lifecycle.states }}{{ if eq .key $k }}{{ $w = .label }}{{ end }}{{ end }}{{ return $w -}}

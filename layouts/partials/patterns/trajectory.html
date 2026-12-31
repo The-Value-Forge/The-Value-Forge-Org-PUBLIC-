@@ -1,5 +1,5 @@
 {{- /* A pattern's path through the register, one cell per month: blank before
-       it existed, a status mark in each month it was read, a thin line in
+       it existed, the hexagon of its status in each month it was read, a thin line in
        months it stood on the register unrevisited. Context:
        dict "p" <pattern> "months" <slice of "YYYY-MM">. */ -}}
 {{- $p := .p -}}
@@ -12,7 +12,7 @@
 <span class="ptraj" role="img" aria-label="Status by month: {{ delimit $said "; " }}">
   {{- range .months -}}
   {{- $s := index $byMonth . -}}
-  {{- if $s }}<i class="ptraj-cell ptraj-cell--read pstat--{{ $s }}" title="{{ . }}: {{ $s | title }}"></i>
+  {{- if $s }}<i class="ptraj-cell ptraj-cell--read pstat--{{ $s }}{{ if ne . $born }} ptraj-cell--on{{ end }}" title="{{ . }}: {{ $s | title }}">{{ partial "marks/use.html" (dict "id" (printf "p-%s" $s)) }}</i>
   {{- else if ge . $born }}<i class="ptraj-cell ptraj-cell--held" title="{{ . }}: on the register, not revisited"></i>
   {{- else }}<i class="ptraj-cell"></i>{{ end -}}
   {{- end -}}

@@ -1,4 +1,4 @@
-{{- /* One pattern with its October 2026 grade applied (T-85). Takes a register
+{{- /* One pattern with its latest grade applied (T-85). Takes a register
        entry from data/patterns.json and returns it with:
          .status          — the graded status while the grade is current,
                             otherwise the register's own
@@ -11,6 +11,9 @@
        by hand. */ -}}
 {{- $p := . -}}
 {{- $g := index (site.Data.pattern_grades.patterns | default dict) $p.id -}}
+{{- /* From January 2027 the monthly review writes the card itself, and the sync puts it on
+       the register entry as .card. The one that covers the later month is shown. */ -}}
+{{- with $p.card }}{{ if gt .graded_through (($g | default dict).graded_through | default "") }}{{ $g = . }}{{ end }}{{ end -}}
 {{- $last := "" -}}{{- with $p.history }}{{ $last = (index (last 1 .) 0).date }}{{ end -}}
 {{- $reg := lower ($p.status | default "provisional") -}}
 {{- $current := false -}}

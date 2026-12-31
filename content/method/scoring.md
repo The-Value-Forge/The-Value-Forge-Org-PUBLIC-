@@ -1,64 +1,94 @@
 ---
 eyebrow: "Reference"
 title: "How papers are scored"
-description: "Research papers in the three domains this publication covers are scored on ten written criteria, twice, and shown against the claim they bear on. What the scores mean, how they are made, and what they cannot tell you."
-date: 2026-11-12
+description: "Studies in the three domains this publication covers get two scores out of ten: can you trust it, and does it matter to the person? How each is made, and what it cannot tell you."
+date: 2026-12-31
 ---
 
-Research papers published here as Signals, in the three domains this publication covers, are scored on ten criteria. Not every Signal is: one that reached this site without a PubMed identifier has not been scored, and each domain page lists those. Five say how far the paper can be trusted. Five say how much it should change what a reader thinks. Each criterion is scored 0, 1 or 2.
+Studies published here as Signals get two scores out of ten. Guidelines and consensus statements are not studies, and get none.
+
+- **Can you trust it?** How far the study can be relied on.
+- **Does it matter to the person?** How much it tells you about the life or health of the person receiving the care.
+
+{{< scored-example "2026-09-11-virtual-hospital-carer-roles-australia" >}}
 
 ## Three rules
 
-- **The paper is scored. The care is not.** A low score says the paper is weak or adds little. It says nothing about whether the care works, and nothing about any service.
+- **The paper is scored. The care is not.** A low score says the paper is weak, or says little about the person. It says nothing about whether the care works, and nothing about any service.
 - **Scores are never added up across papers.** There are no totals for a domain and no comparison between domains.
-- **Evidence and signal are shown side by side, never combined.** A paper that can be trusted and changes nothing is a confirmation. A paper that would change a claim, on evidence that cannot yet be trusted, is something to watch.
+- **The two scores are shown side by side, never combined.** A study can be sound and say nothing about the person. Another can ask the person and prove little.
 
-## The ten criteria
+## What makes each score
 
-**Evidence: can the paper be trusted?**
+A score is made from written questions. Each is marked strong, in between or weak, which count 2, 1 and 0.
 
-1. **Design fits the question.** A randomised trial for a question about what care does; a prospective cohort for a question about what happens to people; a national audit for a question about what is provided.
-2. **Risk of bias,** as the paper itself reports it. A randomised trial that says nothing either way scores 1; any other paper that says nothing scores 0.
-3. **Precision.** The size of the study and the width of its interval.
-4. **Consistency.** Whether studies agree; for a single study, whether it has been repeated.
-5. **How we read it.** The full paper scores 2. An abstract scores 1 at most.
+### Can you trust it?
 
-**Signal: should it change what you think?**
+- **The right kind of study?** A trial that puts people into groups at random, for whether care works. A study that follows people over time, for what happens to them. A national audit, for how care stands. Interviews or a tested questionnaire, for what people say about it.
+- **Could it be one-sided?** Each kind of study goes wrong in its own way, so each is asked its own question. A trial: were the groups alike, and did people stay in it? A survey: who did not answer? A count: who is missing from it? Interviews: who was not heard, and did more than one person do the analysis? A review: did it weigh how sound its studies were?
+- **Enough people?** How many took part, and how sure the figures are.
+- **Do other studies agree?** For a review, whether its studies agree. For one study, whether others have found the same.
 
-6. **Population and setting.** Older people, or people with life-limiting illness, in a health system like the NHS.
-7. **Was the person asked?** 2 where the paper measured the person's own judgement of their life or health. 1 where it measured something the person lives through, such as symptoms, function or survival, without asking them. 0 where it measured only what serves the system, such as length of stay.
-8. **Against the baseline.** Each domain page lists the claims the evidence supports. A paper that contradicts or narrows one, or answers a question listed as open, scores 2. One that confirms a claim, covers the same care without testing a claim, or is on ground no claim covers scores 1. One outside the three domains scores 0.
-9. **Against what we have published.** New ground scores higher than a repeat.
-10. **Size that matters.** Whether the effect is large enough to matter, by stated thresholds.
+The first two decide the score.
 
-The five evidence criteria are added into a total out of 10, with a band beside it: strong is 8 to 10, moderate 5 to 7, weak 0 to 4. The five signal criteria are not added up. Until 15 November 2026 they were, and the total was withdrawn for the reasons below.
+### Does it matter to the person?
 
-## Read the criteria before the total
+- **People like yours?** Older people, or people near the end of life, in a health system open to everyone.
+- **Was the person asked?** Strong where the study asked people to judge their own life or health. In between where it measured what they live through, such as symptoms, function or survival, without asking them. Weak where it measured only what serves the system, such as length of stay.
+- **How big was the difference?** Whether it is large enough to matter, by stated thresholds. In a study of whether care works, this can be marked no higher than the kind of study: a big difference means little if nothing shows that the care caused it.
 
-{{< block-key >}}
+Whether the person was asked decides the score.
 
-Each rating is drawn as five blocks, one for each criterion: full for 2, half for 1, empty for 0. Any criterion scored 0 is named beside them. The evidence band and total come after, because a total is a weak summary. We tested both totals on the 90 Signals scored by 12 November 2026 (87 separate studies; three were published here twice).
+### From marks to a score
 
-- **The five criteria in a rating do not measure one thing.** If they did, they would rise and fall together. For evidence they do so loosely (Cronbach's alpha 0.57). For signal they hardly do at all (0.25). Signal is five separate questions: who was studied, whether they were asked, what the paper does to a claim, whether it is new, and how large the effect is.
-- **The same total hides different papers.** Of the 60 papers rated moderate or strong on evidence, 16 scored 0 on design or on risk of bias.
-- **Two criteria hardly vary.** Consistency is 1 for 76 of the 90, because most are single studies. "Against the baseline" is 1 for 81 of the 90, so the words beside a paper (confirms, narrows, contradicts) tell you more than that number does.
-- **Most signal totals landed in the middle.** 62 of the 90 were moderate and 6 were strong. A number that puts seven papers in ten in one band tells a reader little, so the signal total is no longer shown: the five blocks and the words beside them are the signal.
+The marks are added up and set out of ten. Then a strength is not allowed to hide a flaw:
 
-This is a known weakness of scores made by adding up a checklist. The PEDro scale rates physiotherapy trials by adding up ten scored items. A study of 345 trials by a group independent of it found low internal consistency (Cronbach's alpha 0.56) and evidence that the items relate to more than one underlying trait. It concluded that the summary score should not be used, and that the field "should consider working with the individual items" ([Albanese and colleagues, 2020](https://doi.org/10.1002/jrsm.1385)).
+- a weak mark on a question that decides holds the score at 4 or below;
+- an in-between mark on one of those, or a weak mark on any other, holds it at 7 or below.
+
+| Score | Can you trust it? | Does it matter to the person? |
+|---|---|---|
+| **8 to 10** | Solid, for one paper. | It asked the person, and says how much. |
+| **5 to 7** | Worth weighing. It doesn't settle the matter. | It tells you part of what matters. |
+| **0 to 4** | A lead to follow, not an answer. | It tells you little about the person. |
+
+Few papers reach 8. Of the 163 scored by 20 December 2026, two did for trust and nine for what matters to the person.
+
+### What is shown beside the scores
+
+Whether we read the paper in full or from its abstract, what it does to the claim it bears on, and whether we had published the same paper before. These describe our reading and our record, not the study, so they add nothing to either score.
+
+## Read what is good and weak before the number
+
+A score out of ten is a summary, and the questions behind it do not measure one thing. So every score names what the paper does well and badly beside it, and opens to show every question.
+
+The caution is a general one. The PEDro scale rates physiotherapy trials by adding up ten scored items. A study of 345 trials by a group independent of it found low internal consistency (Cronbach's alpha 0.56) and evidence that the items relate to more than one underlying trait. It concluded that the summary score should not be used, and that the field "should consider working with the individual items" ([Albanese and colleagues, 2020](https://doi.org/10.1002/jrsm.1385)).
 
 ## How a score is made
 
-Two readers, working separately and unable to see each other's work, each score the paper on the ten criteria and give a reason for every score, quoting the paper where they can. Where the two differ, the lower score stands and the page says the scorings differed.
+Two readers work separately, and neither sees the other's work. Each first says whether the paper is a study or guidance: recommendations made in the name of an organisation or a panel of experts. If either says guidance, there is no score. For a study, each records what the paper states: its design, its size, its interval, who was asked. They quote the paper where they can. A program with fixed rules turns those facts into marks, and the marks into scores, so two readers who agree on the facts cannot disagree on a score. Where the two differ on a question, the lower mark stands and the page says so.
 
 The readers are AI models, two different ones. No person has checked each score.
 
-**Every score shows its working.** Under each paper, "How this score was made" lists the ten criteria, the score on each, and the reader's reason. Where the two readers gave different scores, both are shown.
+**Every score shows its working.** Under a Signal's scores, "How it got these scores" lists each question, its mark, what that mark means and what the reader found.
 
-**How this changed.** Until 22 November 2026 each reader applied the written rules and chose the score. Since then each reader only records what the paper states (its design, its size, its interval, who was asked) and a program with fixed rules turns those facts into the scores, so two readers who agree on the facts cannot disagree on a score. The method was tested on twenty papers first. Papers scored the earlier way keep those scores. The full written rules and the program are kept in this publication's repository; they are not yet part of its [public copy](/method/open-source/).
+The full written rules and the program are kept in this publication's repository; they are not yet part of its [public copy](/method/open-source/).
+
+## What changed in January 2027
+
+Until then each paper was scored on ten criteria in two groups of five: evidence, which had a total out of ten, and signal, which from November had none. Three things were wrong with that.
+
+- **A total could hide a flaw.** Of the 163 papers, 30 were rated moderate or strong on evidence with nothing for the kind of study, or nothing for bias. Now none is.
+- **Three of the ten were about us, not the study:** how we had read the paper, how it stood against our claims, and whether we had published on it before. They are now shown as facts and add nothing.
+- **The question about bias was written for trials.** It gave interviews and national counts nothing for the protections they do have. Two readers marked it again, by its new wording, on the 45 papers about people's experience or how care is provided. They gave the same mark on 37.
+
+Nothing else was read again. The marks already given to all 163 papers were put through the new rules.
+
+**Guidelines and consensus statements lost their scores.** This page said that guidance was not scored. The rules for scoring did not say so, and four had been marked as if they were studies. Each got 1 out of 10 for trust, because the questions ask how a study was done. Those scores have been taken off, and [the corrections page](/corrections/) names the four.
 
 ## What the scores cannot tell you
 
-- **Agreement is not correctness.** Before any score was shown here, the method was tested on papers already published: two models scoring separately gave the same score on at least seven papers in ten on every criterion. That shows the rules can be applied the same way twice. It does not show the scores are right.
-- **A paper read only from its abstract scores lower than it deserves.** An abstract often leaves out the bias assessment and the heterogeneity. Each card says whether the paper was read in full or from the abstract.
-- **Most papers do not test a claim.** Many are about care a claim covers, without testing it. The card says so.
-- **Some Signals carry no score.** National reports, guidance and surveys, and research that reached this site without a PubMed identifier, have not been scored. Each domain page lists them.
+- **Agreement is not correctness.** Before any score was shown here, two models scored the same papers separately, and gave the same mark on at least seven papers in ten on every question. That shows the rules can be applied the same way twice. It does not show the scores are right.
+- **A paper read only from its abstract scores lower than it may deserve.** An abstract often leaves out how the study guarded against bias. Each paper says whether it was read in full or from the abstract.
+- **Most papers do not test a claim.** Many are about care a claim covers, without testing it. The page says so.
+- **Some Signals carry no score.** Guidelines and consensus statements, national reports and surveys, and research that reached this site without a PubMed identifier. Each domain page lists them.

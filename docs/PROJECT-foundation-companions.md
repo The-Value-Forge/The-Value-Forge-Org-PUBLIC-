@@ -6,6 +6,8 @@ Third companion `VALUE-FORGE-GOVERNANCE-v1` (Drive) — **decoupled essentials i
 Sibling: `docs/PROJECT-intellectual-foundation-v3.md` (the *why*); this file is the *how* and the *why-built-this-way*.
 
 > Decoupled: the originals are grounded in a named, specific deprived population and contain internal Drive folder IDs; both are rendered/omitted here so the repo stays decoupled and public-safe.
+>
+> **Scope since:** five domains were covered when this was written. Since 6 November 2026 three are: acute frailty, palliative care, and therapies and AHPs. Clinical psychology and OPAT are archived.
 
 ---
 

@@ -159,7 +159,7 @@ A pattern is never stronger than its weakest claim. Its page shows every claim w
 
 {{< rule kind="rule" >}}provisional(P) = on the register  AND  falsifier stated  AND  NOT established(P){{< /rule >}}
 
-{{< rule kind="mixed" >}}qualified(P): the confidence holds only for a narrower claim, which replaces the wording<br>contested(P): a source at least as strong points the other way, unanswered within a month<br>discarded(P): the evidence favours the opposite, or every outside source it cites has been read and none fits{{< /rule >}}
+{{< rule kind="mixed" >}}narrowed(P): the confidence holds only for a narrower claim, which replaces the wording<br>contested(P): a source at least as strong points the other way, unanswered within a month<br>discarded(P): the evidence favours the opposite, or every outside source it cites has been read and none fits{{< /rule >}}
 
 A pattern moves one status at a time, and every downgrade is published with its reason.
 
@@ -182,9 +182,9 @@ A correction is made at source and appears in the next month, with a note of wha
 ## Who checks the judgements
 
 Every step marked as a judgement can be wrong. Three things contain that, and **all three are done by AI**: no person checks the judgements, which is stated plainly on [how this publication is produced](/method/production/).
-- **Two independent passes.** The October 2026 re-grade of the register was done twice, by passes that could not see each other, and they agreed on 15 of the 18 pattern statuses. In a domain's evidence, anything that moves a grade is checked by a second pass that cannot see the first. Where they disagreed, the disagreement is shown on the pattern's page. For a value-added time reading, the more cautious reading stands.
+- **Two independent passes.** The October 2026 re-grade of the register was done twice, by passes that could not see each other, and they agreed on 15 of the 18 pattern statuses. Eight patterns graded again in December 2026 had one reader and then the review panel, which saw that reader's draft. In a domain's evidence, anything that moves a grade is checked by a second pass that cannot see the first. Where they disagreed, the disagreement is shown on the pattern's page. For a value-added time reading, the more cautious reading stands.
 - **A second reading each month.** The monthly review grades in one pass. Its rules require it, before proposing a change of status, to argue the opposite case from the same evidence and keep the change only if it survives. That reading is not blind, and it is not described as one.
-- **A read after publication.** Each published cycle is read again against its sources, and anything wrong is corrected at source and listed on the [corrections page](/corrections/).
+- **A read before publication, and one after.** From 9 January 2027 each cycle is read against its sources on Saturday, before it is published, unless that reading has not finished by six in the evening. It is read afresh on Monday, by a reader who is not told what the first one found. A fault found on Saturday is put right before anyone reads it, so it is not on the [corrections page](/corrections/), which lists only what readers could have seen. Both readers are the same kind of AI, so a fault that both miss is in neither count.
 
 ## What is running, counted from the site
 

@@ -1,14 +1,13 @@
-{{- /* One block of the weekly grid on /patterns/timeline/. Takes a dict:
-       weeks (the cycle Fridays to draw, oldest first), wk (Signals filed by
-       Friday), syn (syntheses by Friday), monthlies, pmoves (register moves
-       by month), lanes, dense (true when there are too many columns for the
-       count to fit inside a square; the count stays in the title and the
-       caption). Used for the latest year and for each earlier year. */ -}}
-{{- $weeks := .weeks -}}{{- $wk := .wk -}}{{- $syn := .syn -}}{{- $monthlies := .monthlies -}}{{- $pmoves := .pmoves -}}
+{{- /* One block of the week-by-week picture on /patterns/timeline/, in the marks every page uses. Takes a dict: weeks (the
+       cycle Fridays to draw, oldest first), wk (Signals filed by Friday), read (how each Signal's paper was read, by slug),
+       decs (decisions on claims by Friday), syn (syntheses by Friday), monthlies, pmoves (register moves by month), lanes,
+       newest (the latest cycle's Friday), dense (true when the columns are too narrow for a count; it stays in each title),
+       part (an earlier year). Read downwards: papers, claims, patterns, the monthly review. */ -}}
+{{- $weeks := .weeks -}}{{- $wk := .wk -}}{{- $read := .read -}}{{- $decs := .decs -}}{{- $syn := .syn -}}{{- $monthlies := .monthlies -}}{{- $pmoves := .pmoves -}}
 {{- $f0 := index $weeks 0 -}}{{- $f1 := index $weeks (sub (len $weeks) 1) -}}
-<div class="tlg-scroll" tabindex="0" role="region" aria-label="Signals per domain per week, {{ $f0.Format "January 2006" }} to {{ $f1.Format "January 2006" }}">
+<div class="tlg-scroll" tabindex="0" role="region" aria-label="What came in and what was decided each week, {{ $f0.Format "January 2006" }} to {{ $f1.Format "January 2006" }}">
   <table class="tlg-grid{{ if .dense }} tlg-grid--dense{{ end }}{{ if lt (len $weeks) 52 }}{{ if .part }} tlg-grid--part{{ end }}{{ end }}" style="--tlg-n: {{ len $weeks }}">
-    <caption class="sr-only">Signals published each week, by domain, from {{ $f0.Format "2 January 2006" }} to {{ $f1.Format "2 January 2006" }}</caption>
+    <caption class="sr-only">Signals published each week, by domain, and the claims, patterns and reviews of that week, from {{ $f0.Format "2 January 2006" }} to {{ $f1.Format "2 January 2006" }}</caption>
     <colgroup><col class="tlg-col-head">{{ range $weeks }}<col>{{ end }}</colgroup>
     <thead>
       <tr class="tlg-months">
@@ -16,29 +15,36 @@
         {{- $prevM := "" }}{{ range $weeks }}{{ $m := .Format "2006-01" }}
         <td>{{ if ne $m $prevM }}<a href="#m-{{ $m }}">{{ if and (not $.part) (eq (.Format "01") "01") }}{{ .Format "Jan 06" }}{{ else }}{{ .Format "Jan" }}{{ end }}</a>{{ end }}</td>{{ $prevM = $m }}{{ end }}
       </tr>
-      <tr class="tlg-row tlg-row--ed">
-        <th scope="row" class="tlg-rowhead">Monthly review</th>
-        {{- range $w := $weeks }}{{ $wkEnd := $w.AddDate 0 0 7 }}{{ $hit := false }}{{ range $monthlies }}{{ if and (ge .Date.Unix $w.Unix) (lt .Date.Unix $wkEnd.Unix) }}{{ $hit = . }}{{ end }}{{ end }}
-        <td>{{ with $hit }}<a class="tlg-ed" href="{{ .RelPermalink }}" title="Monthly review: {{ .Title }}"><span class="sr-only">Monthly review: {{ .Title }}</span></a>{{ end }}</td>{{ end }}
+    </thead>
+    <tbody>
+      {{- range $L := .lanes }}
+      <tr class="tlg-row tlg-lane{{ if $L.muted }} tlg-row--muted{{ end }}">
+        <th scope="row" class="tlg-rowhead"><b>{{ $L.code }}</b> <span class="tlg-lab">{{ $L.label }}</span></th>
+        {{- range $w := $weeks }}{{ $k := $w.Format "2006-01-02" }}
+        {{- $full := slice }}{{ $abs := slice }}{{ $none := slice }}{{ $x := 0 }}
+        {{- range (index $wk $k | default slice) }}{{ $ds := partial "as-slice.html" .Params.domain }}{{ $in := false }}{{ range $L.slugs }}{{ if in $ds . }}{{ $in = true }}{{ end }}{{ end }}
+        {{- if $in }}{{ if gt (len $ds) 1 }}{{ $x = add $x 1 }}{{ end }}{{ $r := index $read .File.ContentBaseName | default "none" }}{{ if eq $r "full" }}{{ $full = $full | append . }}{{ else if eq $r "abstract" }}{{ $abs = $abs | append . }}{{ else }}{{ $none = $none | append . }}{{ end }}{{ end }}{{ end }}
+        {{- $n := add (len $full) (len $abs) (len $none) }}
+        {{- $say := printf "%d Signal%s" $n (cond (eq $n 1) "" "s") }}{{ with len $full }}{{ $say = printf "%s, %d read in full" $say . }}{{ end }}{{ with $x }}{{ $say = printf "%s, %d also filed under another domain" $say . }}{{ end }}
+        <td class="tlg-c{{ if eq $k $.newest }} tlg-c--new{{ end }}"{{ if $n }} title="{{ $L.label }}, week ending {{ $w.Format "2 Jan 2006" }}: {{ $say }}"{{ end }}><span class="sr-only">{{ $say }}</span><span class="tlg-u" aria-hidden="true">{{ range $full }}<i class="tlg-s tlg-s--full"></i>{{ end }}{{ range $abs }}<i class="tlg-s"></i>{{ end }}{{ range $none }}<i class="tlg-s tlg-s--none"></i>{{ end }}</span></td>
+        {{- end }}
+      </tr>
+      {{- end }}
+      <tr class="tlg-row tlg-row--dec">
+        <th scope="row" class="tlg-rowhead">Claims decided</th>
+        {{- range $w := $weeks }}{{ $k := $w.Format "2006-01-02" }}{{ $here := index $decs $k | default slice }}
+        <td>{{ range $o := slice "raised" "narrowed" "reworded" "unchanged" "lowered" }}{{ $m := where $here "outcome" $o }}{{ with $m }}<span class="tlg-d" title="{{ (index . 0).label }}: {{ len . }} claim{{ if gt (len .) 1 }}s{{ end }}, week ending {{ $w.Format "2 Jan 2006" }}">{{ partial "marks/use.html" (dict "id" (printf "d-%s" $o)) }}<span class="sr-only">{{ (index . 0).label }}: </span><span{{ if eq (len .) 1 }} class="sr-only"{{ end }}>{{ len . }}</span></span>{{ end }}{{ end }}</td>{{ end }}
       </tr>
       <tr class="tlg-row tlg-row--pat">
         <th scope="row" class="tlg-rowhead">Pattern moves</th>
         {{- $prevM = "" }}{{ range $weeks }}{{ $m := .Format "2006-01" }}
-        <td>{{ if and (ne $m $prevM) (index $pmoves $m) }}<a class="tlg-pm" href="#m-{{ $m }}" title="{{ index $pmoves $m }} moves in the pattern register in {{ .Format "January 2006" }}">{{ index $pmoves $m }}</a>{{ end }}</td>{{ $prevM = $m }}{{ end }}
+        <td>{{ if and (ne $m $prevM) (index $pmoves $m) }}<a href="#m-{{ $m }}" title="{{ index $pmoves $m }} moves in the pattern register in {{ .Format "January 2006" }}">{{ partial "patterns/count.html" (index $pmoves $m) }}</a>{{ end }}</td>{{ $prevM = $m }}{{ end }}
       </tr>
-    </thead>
-    <tbody>
-      {{- range $L := .lanes }}
-      <tr class="tlg-row{{ if $L.muted }} tlg-row--muted{{ end }}">
-        <th scope="row" class="tlg-rowhead"><b>{{ $L.code }}</b> <span class="tlg-lab">{{ $L.label }}</span></th>
-        {{- range $w := $weeks }}{{ $k := $w.Format "2006-01-02" }}
-        {{- $n := 0 }}{{ $x := false }}
-        {{- range (index $wk $k | default slice) }}{{ $ds := partial "as-slice.html" .Params.domain }}{{ $in := false }}{{ range $L.slugs }}{{ if in $ds . }}{{ $in = true }}{{ end }}{{ end }}{{ if $in }}{{ $n = add $n 1 }}{{ if gt (len $ds) 1 }}{{ $x = true }}{{ end }}{{ end }}{{ end }}
-        {{- $lv := cond (eq $n 0) 0 (cond (le $n 1) 1 (cond (le $n 3) 2 3)) }}
-        <td class="tlg-c tlg-c--{{ $lv }}{{ if $x }} tlg-c--x{{ end }}" title="{{ $L.label }}, week ending {{ $w.Format "2 Jan 2006" }}: {{ $n }} Signal{{ if ne $n 1 }}s{{ end }}{{ if $x }}, one or more spanning another domain{{ end }}">{{ if $n }}<span class="tlg-n">{{ $n }}</span>{{ end }}</td>
-        {{- end }}
+      <tr class="tlg-row tlg-row--ed">
+        <th scope="row" class="tlg-rowhead">Monthly review</th>
+        {{- range $w := $weeks }}{{ $wkEnd := $w.AddDate 0 0 7 }}{{ $hit := false }}{{ range $monthlies }}{{ if and (ge .Date.Unix $w.Unix) (lt .Date.Unix $wkEnd.Unix) }}{{ $hit = . }}{{ end }}{{ end }}
+        <td>{{ with $hit }}<a href="{{ .RelPermalink }}" title="Monthly review: {{ .Title }}"><i class="tlg-ed"></i><span class="sr-only">Monthly review: {{ .Title }}</span></a>{{ end }}</td>{{ end }}
       </tr>
-      {{- end }}
     </tbody>
     <tfoot>
       <tr class="tlg-weeks">

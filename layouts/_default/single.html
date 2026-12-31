@@ -51,7 +51,8 @@
       </div>
       {{ end }}
     </header>
-    {{- if eq .Section "signal" }}{{ partial "evidence/where-this-sits.html" . }}{{ end }}
+    {{- partial "known-error.html" . }}
+    {{- if eq .Section "signal" }}{{ partial "evidence/review.html" . }}{{ end }}
     {{ if .Params.vat_signal_text }}
       <aside class="vat-callout" aria-label="VAT signal">
         <strong>VAT Signal ({{ .Params.vat_signal_domain | upper }}):</strong>

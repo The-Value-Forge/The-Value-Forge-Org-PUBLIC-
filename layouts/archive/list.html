@@ -87,7 +87,7 @@
         <summary class="arc-mrow">
           <span class="arc-mname">{{ $d.Format "January 2006" }}</span>
           <span class="arc-sigwrap"><span class="arc-bar" style="--w: {{ div (mul (len $ms) 100) $max }}%" aria-hidden="true"></span><span>{{ len $ms }}<span class="sr-only"> Signals</span></span></span>
-          <span class="arc-n">{{ len $mw }}<span class="sr-only"> weekly syntheses</span></span>
+          <span class="arc-n">{{ len $mw }}<span class="sr-only"> weekly {{ if eq (len $mw) 1 }}synthesis{{ else }}syntheses{{ end }}</span></span>
           <span class="arc-ed">{{ range $j, $e := $mm }}{{ if $j }}<br>{{ end }}{{ $e.Title }}{{ else }}<span class="arc-none">None</span>{{ end }}</span>
         </summary>
         <ul class="latest__list arc-items" role="list">
